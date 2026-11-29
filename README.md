@@ -47,6 +47,8 @@ This repository is a registered module of the Vasquez Index. Stable references, 
 
 **PROVED_SCOPED / COMPUTATION_PASS — [electric power-law EMD principal constraints](research/5d/EMD_POWER_LAW_PRINCIPAL_STATUS.md).** The nonzero-momentum auxiliary block is invertible in the stated gauge. All nine physical polarizations have positive kinetic coefficients and luminal principal gradients. The separate fixed-flux homogeneous diagonal modes are bounded forward from positive initial time. Lower-order coupled spectra and all-sector stability remain open.
 
+**PROVED_SCOPED / COMPUTATION_PASS — [global homogeneous electric tilt](research/5d/EMD_HOMOGENEOUS_TILT_STATUS.md).** The aligned electric solution admits arbitrarily small homogeneous perturbations with the same spatial product topology for which the electric direction approaches a right angle to the compact circle. This is a global instability in the stated homogeneous perturbation class. Localized finite-energy and nonzero-momentum lower-order stability remain open.
+
 ## Technical Notes
 * **Integration:** This module is designed to interface with `urf-core` and `urf-axioms`.
 * **Reproducibility:** See [Python dependencies](requirements.txt) and the [cosmology CI workflow](.github/workflows/cosmology-check.yml).

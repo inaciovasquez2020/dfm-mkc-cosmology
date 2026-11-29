@@ -4,6 +4,9 @@ on:
     paths:
       - 'research/5d/emd_power_law_principal_audit.py'
       - 'research/5d/EMD_POWER_LAW_PRINCIPAL_STATUS.md'
+      - 'research/5d/emd_homogeneous_tilt_audit.py'
+      - 'research/5d/EMD_HOMOGENEOUS_TILT_STATUS.md'
+      - 'research/5d/RADION_SPECTRAL_CHECKPOINT.md'
       - '.github/workflows/5d-emd-power-law-principal.yml'
 permissions:
   contents: read
@@ -17,3 +20,4 @@ jobs:
           persist-credentials: false
       - run: python3 -m pip install sympy==1.14.0
       - run: python3 -B research/5d/emd_power_law_principal_audit.py
+      - run: python3 -B research/5d/emd_homogeneous_tilt_audit.py
