@@ -39,6 +39,12 @@ This repository is a registered module of the Vasquez Index. Stable references, 
 
 ---
 
+## Verified growth and constraint checkpoints — 2026-11-29 UTC
+
+**PROVED_SCOPED / COMPUTATION_PASS — [restricted cooperative growth injectivity](https://github.com/inaciovasquez2020/dfm-mkc-cosmology/blob/15972b775e47edd946240135dcc4ae2aed835083/research/certificates/dfm_global_injectivity_20261128/PROOF.md).** For the specified known-background two-component growth model, common normalized initial data and cooperative pressure interval, the two-scale growth cross-ratio S is strictly increasing in the normalized inverse-mass parameter theta, with derivative at least `(3/20)(k2^4-k1^4)G'(0) > 0`. The [Mac receipt](research/certificates/dfm_global_injectivity_20261128/MAC_VERIFICATION_RECEIPT.md) records 10,000 exact rational cover cells and compilation/axiom audit PASS for nine selected arithmetic declarations in `DFMGlobalExact.lean` (Lean 4.29.0). The full analytical ODE proof is not Lean-formalized. Unknown-background inference, physical mass inference, radiation perturbations, fundamental action and empirical validation remain OPEN.
+
+**COMPUTATION_PASS — archival [PR #363](https://github.com/inaciovasquez2020/dfm-mkc-cosmology/pull/363), unmerged at this dated checkpoint.** Five original SymPy scripts passed fresh Mac replay at `29bced530707d042d559586f3fdd55b0cb7b9ac1` (Python 3.9.6, SymPy 1.14.0). Restricted results: positive temporal Maxwell Schur complement, rank-one principal gravitational scalar-shift Hessian with a null momentum constraint, geometric null projection, Maxwell normal momentum source and necessary lapse reconstruction under stated Fourier/Codazzi conventions. Eleven archival files were preserved without production solver changes. Full ADM second variation, Hamiltonian and complementary shift reduction, physical kinetic/gradient/mass matrices, complete 5D stability and observational validation remain OPEN. Lean replay of this archival package NOT_RUN; no physical-model validation or novelty claim.
+
 ## Technical Notes
 * **Integration:** This module is designed to interface with `urf-core` and `urf-axioms`.
 * **Reproducibility:** See [Python dependencies](requirements.txt) and the [cosmology CI workflow](.github/workflows/cosmology-check.yml).
