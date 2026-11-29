@@ -8,12 +8,12 @@ For V(b) = Λ/b + A/b³ + C/bᵖ + D/bᑫ with b>0, A>0 and 3<p<q, eliminate Λ 
 ```text
 L(b) = -3A/b² - pC/b^(p-1) - qD/b^(q-1)
 E(b) = -2A/b³ - (p-1)C/b^p - (q-1)D/b^q
-L'(b) = E'(b) = b V''(b) at Λ = L(b)
+L'(b) = b E'(b) = b² V''(b) at Λ = L(b)
 b E'(b) = -2(p-3)A/b³ - p E(b) + (q-p)(q-1)D/b^q
 ```
 Positive energy and curvature require D>0. Write E=(p-1)b⁻ᵖ(-C-H), with H=[2Ab^(p-3)+(q-1)Db^(p-q)]/(p-1). Differentiation gives the unique minimum at b₀=[(q-p)(q-1)D/(2A(p-3))]^(1/(q-3)). Its value is 2A(q-3)b₀^(p-3)/[(p-1)(q-p)]. A de Sitter minimum for some Λ exists exactly when -C exceeds this value. At equality E=E'=0 at the unique nonnegative-energy stationary radius.
 
-Above threshold, E>0 between two roots b₋ and b₊. The sign of E' is the sign of G=6Ab^(q-3)+p(p-1)Cb^(q-p)+q(q-1)D. Since C<0, G' has one positive zero, with sign changing from negative to positive. Also G(b₋)>0>G(b₊). Thus G has exactly one simple zero bₘ in the positive-energy interval. Since L'=E', a unique positive-energy minimum with positive curvature exists exactly for L(b₋)<Λ<L(bₘ). The lower endpoint is a positive-curvature Minkowski minimum. The upper endpoint has positive energy and V'''=E''(bₘ)/bₘ<0, so it is a stationary inflection.
+Above threshold, E>0 between two roots b₋ and b₊. The sign of E' is the sign of G=6Ab^(q-3)+p(p-1)Cb^(q-p)+q(q-1)D. Since C<0, G' has one positive zero, with sign changing from negative to positive. Also G(b₋)>0>G(b₊). Thus G has exactly one simple zero bₘ in the positive-energy interval. Since L'=bE' with b>0, a unique positive-energy minimum with positive curvature exists exactly for L(b₋)<Λ<L(bₘ). The lower endpoint is a positive-curvature Minkowski minimum. The upper endpoint has positive energy and V'''=E''(bₘ)/bₘ<0, so it is a stationary inflection.
 
 ## Periodic massive spectrum
 
