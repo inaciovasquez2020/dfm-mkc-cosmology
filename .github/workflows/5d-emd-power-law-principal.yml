@@ -1,0 +1,19 @@
+name: Exact 5D power-law EMD constraints
+on:
+  pull_request:
+    paths:
+      - 'research/5d/emd_power_law_principal_audit.py'
+      - 'research/5d/EMD_POWER_LAW_PRINCIPAL_STATUS.md'
+      - '.github/workflows/5d-emd-power-law-principal.yml'
+permissions:
+  contents: read
+jobs:
+  exact-emd-principal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - run: python3 -m pip install sympy==1.14.0
+      - run: python3 -B research/5d/emd_power_law_principal_audit.py

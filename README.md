@@ -45,6 +45,8 @@ This repository is a registered module of the Vasquez Index. Stable references, 
 
 **COMPUTATION_PASS — archival [PR #363](https://github.com/inaciovasquez2020/dfm-mkc-cosmology/pull/363), unmerged at this dated checkpoint.** Five original SymPy scripts passed fresh Mac replay at `29bced530707d042d559586f3fdd55b0cb7b9ac1` (Python 3.9.6, SymPy 1.14.0). Restricted results: positive temporal Maxwell Schur complement, rank-one principal gravitational scalar-shift Hessian with a null momentum constraint, geometric null projection, Maxwell normal momentum source and necessary lapse reconstruction under stated Fourier/Codazzi conventions. Eleven archival files were preserved without production solver changes. Full ADM second variation, Hamiltonian and complementary shift reduction, physical kinetic/gradient/mass matrices, complete 5D stability and observational validation remain OPEN. Lean replay of this archival package NOT_RUN; no physical-model validation or novelty claim.
 
+**PROVED_SCOPED / COMPUTATION_PASS — [electric power-law EMD principal constraints](research/5d/EMD_POWER_LAW_PRINCIPAL_STATUS.md).** The nonzero-momentum auxiliary block is invertible in the stated gauge. All nine physical polarizations have positive kinetic coefficients and luminal principal gradients. The separate fixed-flux homogeneous diagonal modes are bounded forward from positive initial time. Lower-order coupled spectra and all-sector stability remain open.
+
 ## Technical Notes
 * **Integration:** This module is designed to interface with `urf-core` and `urf-axioms`.
 * **Reproducibility:** See [Python dependencies](requirements.txt) and the [cosmology CI workflow](.github/workflows/cosmology-check.yml).
