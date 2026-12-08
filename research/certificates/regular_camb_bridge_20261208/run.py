@@ -81,7 +81,7 @@ def run(kind,n,accuracy,score):
         a=np.exp(np.linspace(-math.log(1e8),0,n)); a[-1]=1.
         w=de(np.log(a))[1]
         require(np.isfinite(w).all() and np.all(w>=-1),"nonphantom table")
-        p.set_dark_energy_w_a(a,w,dark_energy_model="fluid")
+        p.set_dark_energy_w_a(a,w,dark_energy_model="ppf")
     else:p.set_dark_energy(w=-1,dark_energy_model="fluid")
     p.set_cosmology(H0=h0,ombh2=OB,omch2=wm-OB,mnu=0,num_massive_neutrinos=0,nnu=NEFF,TCMB=2.7255,omk=0,tau=.0544,YHe=.2454)
     p.InitPower.set_params(As=2.1e-9,ns=.965)
@@ -129,7 +129,7 @@ def main():
     a,b=results["scalar"],results["lcdm"]
     cs,ls,ps=arrays["scalar"];cl,ll,pl=arrays["lcdm"]
     ratios={"sigma8":a["sigma8"]/b["sigma8"],"S8":a["S8"]/b["S8"],"P0_ratio_endpoints":[float(ps[0,i]/pl[0,i]) for i in (0,-1)],"relative_growth_ratio_endpoints":[float((ps[0,i]/ps[1,i])/(pl[0,i]/pl[1,i])) for i in (0,-1)],"TT_ratio_l":[[i,float(cs[i,0]/cl[i,0])] for i in (2,30,200,1000,2000)],"SN_delta":a["SN"]-b["SN"],"BAO_absolute_delta":a["BAO_absolute"]-b["BAO_absolute"]}
-    rec={"status":"COMPUTATION_PASS_FROZEN_LINEAR_SPECTRUM_DIAGNOSTIC","camb":camb.__version__,"numpy":np.__version__,"models":results,"ratios":ratios,"primordial":{"As":2.1e-9,"ns":.965,"tau":.0544,"YHe":.2454,"massive_neutrinos":0},"CMB_likelihood":"NOT_RUN","lensing_likelihood":"NOT_RUN","holdout":"NOT_RUN"}
+    rec={"status":"COMPUTATION_PASS_PPF_APPROXIMATION_ONLY","camb":camb.__version__,"numpy":np.__version__,"models":results,"ratios":ratios,"primordial":{"As":2.1e-9,"ns":.965,"tau":.0544,"YHe":.2454,"massive_neutrinos":0},"CMB_likelihood":"NOT_RUN","lensing_likelihood":"NOT_RUN","holdout":"NOT_RUN"}
     (OUT/"receipt.json").write_text(json.dumps(rec,indent=2)+"\n")
     print("AUDIT_RESULT "+json.dumps(rec,sort_keys=True),flush=True)
 if __name__=="__main__":main()

@@ -1,7 +1,7 @@
-name: Regular canonical CAMB spectrum diagnostic
+name: Regular CAMB PPF approximation diagnostic
 on:
   push:
-    branches: [research/regular-camb-bridge-20261208]
+    branches: [research/regular-camb-ppf-diagnostic-20261208]
 permissions:
   contents: read
 jobs:
