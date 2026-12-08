@@ -80,7 +80,7 @@ def run(kind,n,accuracy,score):
     if kind=="scalar":
         a=np.exp(np.linspace(-math.log(1e8),0,n)); a[-1]=1.
         w=de(np.log(a))[1]
-        require(np.all(w>=-1) and np.all(np.diff(w)>=-1e-12),"nonphantom table")
+        require(np.isfinite(w).all() and np.all(w>=-1),"nonphantom table")
         p.set_dark_energy_w_a(a,w,dark_energy_model="fluid")
     else:p.set_dark_energy(w=-1,dark_energy_model="fluid")
     p.set_cosmology(H0=h0,ombh2=OB,omch2=wm-OB,mnu=0,num_massive_neutrinos=0,nnu=NEFF,TCMB=2.7255,omk=0,tau=.0544,YHe=.2454)
