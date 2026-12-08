@@ -48,6 +48,19 @@ jobs:
           cd upstream-camb
           git apply --check "$RUNNER_TEMP/dfm-patch/candidate.diff"
           git apply "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("fortran/DarkEnergyQuintessence.f90")
+          original=p.read_text()
+          fixed=original
+          for old,new in [("TDFM_SelfPointer","TDFMQuadratic_SelfPointer"),("TDFM_PythonClass","TDFMQuadratic_PythonClass")]:
+              assert fixed.count(old)==3 and new not in fixed
+              fixed=fixed.replace(old,new)
+          assert fixed.replace("TDFMQuadratic_SelfPointer","TDFM_SelfPointer").replace("TDFMQuadratic_PythonClass","TDFM_PythonClass")==original
+          p.write_text(fixed)
+          print("REGISTRATION_SYMBOL_REPAIR_ONLY")
+          PY
+          git diff > "$RUNNER_TEMP/dfm-receipts/applied.diff"
           git diff --check
           git diff --stat
           git diff --name-only | sort > "$RUNNER_TEMP/dfm-receipts/changed.txt"
