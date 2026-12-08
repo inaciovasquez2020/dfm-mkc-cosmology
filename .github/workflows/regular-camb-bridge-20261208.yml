@@ -17,7 +17,7 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: '3.11'
-      - run: python -m pip install --disable-pip-version-check --timeout 15 --retries 1 numpy==2.2.6 scipy==1.15.3 sympy==1.14.0 camb==1.6.5 --only-binary=:all:
+      - run: 'python -m pip install --disable-pip-version-check --timeout 15 --retries 1 numpy==2.2.6 scipy==1.15.3 sympy==1.14.0 camb==1.6.5 --only-binary=:all:'
       - run: python research/certificates/regular_camb_bridge_20261208/run.py
       - uses: actions/upload-artifact@v4
         if: success()
