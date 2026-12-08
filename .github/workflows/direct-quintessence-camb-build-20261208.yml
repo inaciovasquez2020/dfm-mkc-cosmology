@@ -1,0 +1,80 @@
+name: Direct quintessence CAMB source build
+on:
+  push:
+    branches: [research/direct-quintessence-camb-build-20261208]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '2'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/checkout@v4
+        with:
+          repository: cmbant/CAMB
+          ref: 53c1f1c0208f75223cf3da2b163187deb7310f42
+          path: upstream-camb
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Verify pins and exact candidate
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream-camb rev-parse HEAD)" = 53c1f1c0208f75223cf3da2b163187deb7310f42
+          test "$(git -C upstream-camb/forutils rev-parse HEAD)" = 841f06d5356877e90437f94b2d976dd98f7f923c
+          test -z "$(git -C upstream-camb status --porcelain)"
+          mkdir "$RUNNER_TEMP/dfm-source" "$RUNNER_TEMP/dfm-receipts"
+          echo '5610e5c8e6b1994b933f4ff9a37571146c5cbd29fe372b2bd67bb6f152913b03  research/certificates/direct_quintessence_camb_build_20261208/candidate.tgz' | sha256sum -c -
+          tar -xzf research/certificates/direct_quintessence_camb_build_20261208/candidate.tgz -C "$RUNNER_TEMP/dfm-source"
+          cd "$RUNNER_TEMP/dfm-source"
+          for f in kernel.f90 camb_type.inc camb_methods.inc camb_python.inc prepare_patch.py run_bridge.py receipt.json; do
+            grep "  $f$" SHA256SUMS | sha256sum -c -
+          done
+      - run: python -m pip install --disable-pip-version-check --timeout 15 --retries 1 numpy==2.2.6 scipy==1.15.3 sympy==1.14.0 packaging==25.0 setuptools==80.9.0 wheel==0.45.1
+      - name: Prepare and apply exact patch in disposable upstream checkout
+        shell: bash
+        run: |
+          set -euo pipefail
+          python "$RUNNER_TEMP/dfm-source/prepare_patch.py" "$GITHUB_WORKSPACE/upstream-camb" "$RUNNER_TEMP/dfm-patch"
+          cp "$RUNNER_TEMP/dfm-patch/candidate.diff" "$RUNNER_TEMP/dfm-receipts/"
+          cd upstream-camb
+          git apply --check "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          git apply "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          git diff --check
+          git diff --stat
+          git diff --name-only | sort > "$RUNNER_TEMP/dfm-receipts/changed.txt"
+          printf '%s\n' camb/dark_energy.py fortran/DarkEnergyQuintessence.f90 | diff - "$RUNNER_TEMP/dfm-receipts/changed.txt"
+          gfortran --version
+          git submodule status
+      - name: Compile actual upstream CAMB
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream-camb
+          export MAKEFLAGS=-j2
+          python setup.py make 2>&1 | tee "$RUNNER_TEMP/dfm-receipts/build.log"
+          test -s camb/camblib.so
+          sha256sum camb/camblib.so | tee "$RUNNER_TEMP/dfm-receipts/library.sha256"
+          PYTHONPATH="$PWD" python -c 'import camb; from camb.dark_energy import DFMQuadratic; print(camb.__version__, camb.__file__); print(DFMQuadratic())'
+      - name: Direct-field spectrum verification
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/upstream-camb"
+          python "$RUNNER_TEMP/dfm-source/run_bridge.py" "$RUNNER_TEMP/dfm-receipts/spectra" 2>&1 | tee "$RUNNER_TEMP/dfm-receipts/spectrum.log"
+          test -s "$RUNNER_TEMP/dfm-receipts/spectra/receipt.json"
+          cat "$RUNNER_TEMP/dfm-receipts/spectra/receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: direct-quintessence-build-receipts
+          path: ${{ runner.temp }}/dfm-receipts/
+          retention-days: 14
