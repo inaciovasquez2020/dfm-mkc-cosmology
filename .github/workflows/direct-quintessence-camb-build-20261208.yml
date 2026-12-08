@@ -59,7 +59,7 @@ jobs:
         run: |
           set -euo pipefail
           cd upstream-camb
-          export MAKEFLAGS=-j2
+          export MAKEFLAGS=-j1
           python setup.py make 2>&1 | tee "$RUNNER_TEMP/dfm-receipts/build.log"
           test -s camb/camblib.so
           sha256sum camb/camblib.so | tee "$RUNNER_TEMP/dfm-receipts/library.sha256"
