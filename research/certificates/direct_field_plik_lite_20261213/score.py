@@ -87,7 +87,7 @@ def run(kind,nt,accuracy,astart):
  return rec,cls
 results={}
 for kind in ("lcdm","scalar","matched_lcdm"):
- lo,c0=run(kind,6001,1,1e-13);hi,c1=run(kind,12001,1.5,1e-14)
+ lo,c0=run(kind,12001,2,1e-14);hi,c1=run(kind,24001,3,1e-15)
  conv=max(float(np.max(np.abs(c1[30:,j]/c0[30:,j]-1))) for j in (0,1))
  delta=abs(hi["plik_highl_TTTEEE"]-lo["plik_highl_TTTEEE"])
  print("REFINEMENT "+json.dumps({"model":kind,"TT_EE_max":conv,"plik_abs_change":delta}),flush=True)
