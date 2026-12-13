@@ -16,8 +16,8 @@ from run import make_config, FROZEN, replace_once
 REFERENCE={"lcdm":-14606.6568992022,"scalar_fixed_mass":-14613.60581885223}
 SECTIONS={"bias_lens","mag_alpha_lens","shear_calibration_parameters",
           "intrinsic_alignment_parameters","source_photoz_u","lens_photoz_u"}
-MAX_EVALS=2000
-MAX_SECONDS=1800
+MAX_EVALS=1500
+MAX_SECONDS=3600
 class Budget(Exception):
     pass
 
@@ -108,7 +108,23 @@ def execute(model,out):
     control=np.clip(u0+np.where(np.arange(len(u0))%2==0,.007,-.009),.001,.999)
     match(point(control),point(control,cold=True))
     print("DES_NUISANCE_CACHE_AUDIT_PASS",model,len(names),flush=True)
-    best=initial
+    parent=json.loads((ROOT/"budget_checkpoint.json").read_text())
+    assert parent["source_head"]=="afd5f3096eec9ce49547756684687af7ba038cb6"
+    checkpoint=parent["models"][model]["receipt"]
+    assert checkpoint["status"]=="INCOMPLETE" and checkpoint["cold_endpoint"]=="PASS"
+    assert checkpoint["parameter_order"]==[list(x) for x in names]
+    assert checkpoint["bounds"]==np.column_stack([lo,hi]).tolist()
+    warm=np.asarray(checkpoint["endpoint"]["u"],float)
+    assert np.all(warm>0) and np.all(warm<1)
+    assert np.allclose(physical(warm),checkpoint["endpoint"]["parameters"],rtol=0,atol=1e-12)
+    warm_cached=point(warm)
+    warm_cold=point(warm,cold=True)
+    match(warm_cached,warm_cold)
+    assert abs(warm_cold[0]["objective"]-checkpoint["endpoint"]["objective"])<1e-5
+    best=warm_cold[0]
+    warm_objective=best["objective"]
+    (out/"best.json").write_text(json.dumps(best,indent=2)+"\n")
+    print("DES_NUISANCE_WARM_REPLAY_PASS",model,warm_objective,flush=True)
     def objective(u):
         nonlocal best
         row,_=point(u)
@@ -133,10 +149,30 @@ def execute(model,out):
     reason=""
     projected=None
     result=None
+    scale=None
+    curvature=None
     try:
-        result=minimize(objective,u0,jac=grad,method="L-BFGS-B",
-                        bounds=[(0.,1.)]*len(u0),callback=callback,
-                        options={"maxiter":60,"maxfun":MAX_EVALS,"ftol":1e-10,"gtol":.1,"maxls":20})
+        # Diagonal curvature preconditioning changes coordinates only.
+        # Negative or nearly flat curvatures use a positive floor.
+        step=1e-3
+        base=objective(warm)
+        curvature=np.empty_like(warm)
+        for i in range(len(warm)):
+            a=warm.copy(); z=warm.copy()
+            h=min(step,warm[i]/2,(1-warm[i])/2)
+            a[i]-=h; z[i]+=h
+            curvature[i]=(objective(z)+objective(a)-2*base)/(h*h)
+        assert np.isfinite(curvature).all()
+        scale=np.clip(np.sqrt(100/np.clip(curvature,100,1e8)),.001,1.)
+        print("DES_NUISANCE_CURVATURE_SCALE",model,scale.tolist(),flush=True)
+        def to_u(v):
+            return np.clip(warm+scale*np.asarray(v),0,1)
+        result=minimize(lambda v:objective(to_u(v)),np.zeros_like(warm),
+                        jac=lambda v:scale*grad(to_u(v)),method="L-BFGS-B",
+                        bounds=list(zip(-warm/scale,(1-warm)/scale)),callback=callback,
+                        options={"maxiter":60,"maxfun":MAX_EVALS,"ftol":1e-13,
+                                 "gtol":.2*float(scale.min()),"maxls":20})
+        result.x=to_u(result.x)
         reason=str(result.message)
         if result.success:
             # Independent, symmetric derivative check of the projected KKT residual.
@@ -167,13 +203,16 @@ def execute(model,out):
     cold=point(u,cold=True,guard=False)
     match(cached,cold)
     final,block=cold
-    assert final["objective"]<=initial["objective"]+1e-6
+    assert final["objective"]<=warm_objective+1e-6
     np.savez_compressed(out/"profile_endpoint.npz",
         theory=block["data_vector","2pt_theory"],data=block["data_vector","2pt_data"],
         precision=block["data_vector","2pt_inverse_covariance"])
     receipt={"status":status,"reason":reason,"model":model,"parameter_order":names,
              "bounds":np.column_stack([lo,hi]).tolist(),"prior_at_start":prior0,
-             "initial":initial,"endpoint":final,"best_evaluated":best,
+             "initial":initial,"warm_checkpoint_objective":warm_objective,
+             "warm_replay":"PASS","endpoint":final,"best_evaluated":best,
+             "curvature_diagonal":None if curvature is None else curvature.tolist(),
+             "coordinate_scale":None if scale is None else scale.tolist(),
              "projected_gradient_inf_norm":projected,"evaluation_count":neval,
              "elapsed_seconds":time.monotonic()-clock,
              "cache_control":"PASS","cold_endpoint":"PASS",
