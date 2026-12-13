@@ -32,7 +32,10 @@ def inputs():
     windows = np.loadtxt(io.BytesIO(fetch(ACT_ROOT+"windows/kk_window_functions.txt",824999,"7e5502aad1b862b2e43ee4c845e43094c7f59013")))
     table = np.loadtxt(io.BytesIO(fetch(DES_URL,26011,"1b917e06e7220ab3ab9208b85e408d5e13c886d3")),delimiter=",",skiprows=1)
     assert b.shape == (10,) and cov.shape == (10,10) and np.array_equal(cov,cov.T)
-    assert windows.shape == (3000,11) and np.array_equal(windows[:,0],np.arange(2,3002))
+    # Pinned release repeats the final multipole with zero weights.
+    assert windows.shape == (3000,11)
+    assert np.array_equal(windows[:-1,0],np.arange(2,3001))
+    assert windows[-1,0]==3000 and np.all(windows[-2:,1:]==0)
     assert np.all(windows[:,1:] >= 0) and np.allclose(windows[:,1:].sum(axis=0),1,rtol=0,atol=1e-12)
     active = np.any(windows[:,1:] != 0,axis=1)
     ell = windows[active,0].astype(int)
