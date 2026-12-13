@@ -1,0 +1,91 @@
+name: Frozen DES BAO and high-accuracy ACT lensing audit
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/dfm_frozen_observations_20261213/**'
+      - '.github/workflows/dfm-frozen-observations-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  act-des:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cmbant/CAMB
+          ref: 53c1f1c0208f75223cf3da2b163187deb7310f42
+          path: upstream-camb
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Pinned numerical environment
+        run: python -m pip install --disable-pip-version-check --timeout 15 --retries 1 numpy==2.2.6 scipy==1.15.3 sympy==1.14.0 packaging==25.0 setuptools==80.9.0 wheel==0.45.1
+      - name: Frozen likelihood replay
+        shell: bash
+        run: |
+          set -euo pipefail
+          mkdir "$RUNNER_TEMP/dfm-observation-receipts"
+          python -m py_compile research/certificates/dfm_frozen_observations_20261213/verify.py
+          python research/certificates/dfm_frozen_observations_20261213/verify.py --output "$RUNNER_TEMP/dfm-observation-receipts/frozen.json"
+      - name: Recover exact archived CAMB patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream-camb rev-parse HEAD)" = 53c1f1c0208f75223cf3da2b163187deb7310f42
+          test "$(git -C upstream-camb/forutils rev-parse HEAD)" = 841f06d5356877e90437f94b2d976dd98f7f923c
+          test -z "$(git -C upstream-camb status --porcelain)"
+          echo '5610e5c8e6b1994b933f4ff9a37571146c5cbd29fe372b2bd67bb6f152913b03  research/certificates/dfm_frozen_observations_20261213/parent/candidate.tgz' | sha256sum -c -
+          mkdir "$RUNNER_TEMP/dfm-source"
+          tar -xzf research/certificates/dfm_frozen_observations_20261213/parent/candidate.tgz -C "$RUNNER_TEMP/dfm-source"
+          (cd "$RUNNER_TEMP/dfm-source"; for f in kernel.f90 camb_type.inc camb_methods.inc camb_python.inc prepare_patch.py run_bridge.py receipt.json; do grep "  $f$" SHA256SUMS | sha256sum -c -; done)
+          python "$RUNNER_TEMP/dfm-source/prepare_patch.py" "$GITHUB_WORKSPACE/upstream-camb" "$RUNNER_TEMP/dfm-patch"
+          cd upstream-camb
+          git apply --check "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          git apply "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("fortran/DarkEnergyQuintessence.f90")
+          original=p.read_text()
+          fixed=original
+          for old,new in [("TDFM_SelfPointer","TDFMQuadratic_SelfPointer"),("TDFM_PythonClass","TDFMQuadratic_PythonClass")]:
+              assert fixed.count(old)==3 and new not in fixed
+              fixed=fixed.replace(old,new)
+          assert fixed.replace("TDFMQuadratic_SelfPointer","TDFM_SelfPointer").replace("TDFMQuadratic_PythonClass","TDFM_PythonClass")==original
+          p.write_text(fixed)
+          PY
+          python "$GITHUB_WORKSPACE/research/certificates/dfm_frozen_observations_20261213/parent/patch_effective.py" fortran/DarkEnergyQuintessence.f90
+          git diff > "$RUNNER_TEMP/dfm-observation-receipts/applied.diff"
+          echo "c5062674f76ca2975aa9e6a1f5a11f6603bea26cd358079bcb4ff1f4857a4370  $RUNNER_TEMP/dfm-observation-receipts/applied.diff" | sha256sum -c -
+          git diff --check
+      - name: Compile pinned CAMB
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream-camb
+          export MAKEFLAGS=-j1
+          python setup.py make 2>&1 | tee "$RUNNER_TEMP/dfm-observation-receipts/build.log"
+          test -s camb/camblib.so
+          sha256sum camb/camblib.so | tee "$RUNNER_TEMP/dfm-observation-receipts/library.sha256"
+      - name: Bounded ACT refinement and HMCode sensitivity
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/upstream-camb"
+          timeout --signal=TERM --kill-after=30s 1200s python research/certificates/dfm_frozen_observations_20261213/verify.py --rebuild --output "$RUNNER_TEMP/dfm-observation-receipts/rebuild.json" 2>&1 | tee "$RUNNER_TEMP/dfm-observation-receipts/rebuild.log"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["ACT_rebuild"]=="PASS_BOUNDED_REFINEMENT"' "$RUNNER_TEMP/dfm-observation-receipts/rebuild.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dfm-frozen-observation-receipts
+          path: ${{ runner.temp }}/dfm-observation-receipts/
