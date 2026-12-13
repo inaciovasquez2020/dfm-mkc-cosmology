@@ -1,0 +1,139 @@
+{
+  "calibration_nuisance": 1,
+  "lensing_likelihood": "NOT_RUN",
+  "low_ell_likelihood": "NOT_RUN",
+  "model_selection": "NOT_RUN",
+  "models": {
+    "lcdm": {
+      "TT_EE_max": 0.000493720447914181,
+      "coarse": {
+        "BAO_absolute": 16.011180033959832,
+        "BAO_profiled": 11.255328389581363,
+        "H0": 68.08407557707486,
+        "S8": 0.8301144197149625,
+        "SN": 1634.0727024302034,
+        "accuracy": 2,
+        "diagnostic_sum": 2238.6216844093833,
+        "kind": "lcdm",
+        "omega_m": 0.305773294715705,
+        "omega_m_h2": 0.1417394173190115,
+        "physical_error": 0,
+        "plik_highl_TTTEEE": 588.5378019452198,
+        "rdrag": 147.2764200853336,
+        "sigma8": 0.8222403948690175,
+        "thetastar": 1.041138517736133
+      },
+      "fine": {
+        "BAO_absolute": 16.011180033959832,
+        "BAO_profiled": 11.255328389581363,
+        "H0": 68.08407557707486,
+        "S8": 0.8300859779325316,
+        "SN": 1634.0727024302034,
+        "accuracy": 3,
+        "diagnostic_sum": 2238.596025861644,
+        "kind": "lcdm",
+        "omega_m": 0.305773294715705,
+        "omega_m_h2": 0.1417394173190115,
+        "physical_error": 0,
+        "plik_highl_TTTEEE": 588.5121433974806,
+        "rdrag": 147.2764200853336,
+        "sigma8": 0.8222122228702408,
+        "thetastar": 1.0411385736577308
+      },
+      "plik_abs_change": 0.02565854773922638
+    },
+    "matched_lcdm": {
+      "TT_EE_max": 0.00046726207163105826,
+      "coarse": {
+        "BAO_absolute": 22.363012639621385,
+        "BAO_profiled": 10.591816819380659,
+        "H0": 67.57329394927054,
+        "S8": 0.8066098024939927,
+        "SN": 1634.9866270397058,
+        "accuracy": 2,
+        "diagnostic_sum": 2830.505752668401,
+        "kind": "matched_lcdm",
+        "omega_m": 0.3019619288733273,
+        "omega_m_h2": 0.13788034781795094,
+        "physical_error": 0,
+        "plik_highl_TTTEEE": 1173.1561129890738,
+        "rdrag": 148.31148082776159,
+        "sigma8": 0.8039851505172663,
+        "thetastar": 1.0354524766488227
+      },
+      "fine": {
+        "BAO_absolute": 22.363012639621385,
+        "BAO_profiled": 10.591816819380659,
+        "H0": 67.57329394927054,
+        "S8": 0.8065819691940469,
+        "SN": 1634.9866270397058,
+        "accuracy": 3,
+        "diagnostic_sum": 2830.591632537013,
+        "kind": "matched_lcdm",
+        "omega_m": 0.3019619288733273,
+        "omega_m_h2": 0.13788034781795094,
+        "physical_error": 0,
+        "plik_highl_TTTEEE": 1173.2419928576858,
+        "rdrag": 148.31148082776159,
+        "sigma8": 0.803957407784935,
+        "thetastar": 1.0354524759043184
+      },
+      "plik_abs_change": 0.0858798686119826
+    },
+    "scalar": {
+      "TT_EE_max": 0.00048571633036764705,
+      "coarse": {
+        "BAO_absolute": 10.737796916344022,
+        "BAO_profiled": 8.790300058459676,
+        "H0": 67.57329394927054,
+        "S8": 0.7941853486162886,
+        "SN": 1630.4216386586645,
+        "accuracy": 2,
+        "diagnostic_sum": 2317.6146864429024,
+        "kind": "scalar",
+        "omega_m": 0.3019619288733273,
+        "omega_m_h2": 0.13788034781795094,
+        "physical_error": 3.995137554113626e-12,
+        "plik_highl_TTTEEE": 676.455250867894,
+        "rdrag": 148.31148082255763,
+        "sigma8": 0.7916011249449572,
+        "thetastar": 1.0413573987012605
+      },
+      "fine": {
+        "BAO_absolute": 10.73779691675344,
+        "BAO_profiled": 8.790300058463032,
+        "H0": 67.57329394927054,
+        "S8": 0.7941580637581432,
+        "SN": 1630.4216386586518,
+        "accuracy": 3,
+        "diagnostic_sum": 2317.5774431440304,
+        "kind": "scalar",
+        "omega_m": 0.3019619288733273,
+        "omega_m_h2": 0.13788034781795094,
+        "physical_error": 2.4846791291111003e-13,
+        "plik_highl_TTTEEE": 676.4180075686254,
+        "rdrag": 148.31148082255763,
+        "sigma8": 0.791573928869835,
+        "thetastar": 1.0413573696135923
+      },
+      "plik_abs_change": 0.03724329926865266
+    }
+  },
+  "optimization": "NOT_RUN",
+  "planck_reference_loglike": -291.3348123541803,
+  "scalar_minus_lcdm": {
+    "BAO_absolute": -5.273383117206391,
+    "S8": -0.03592791417438834,
+    "SN": -3.6510637715516623,
+    "diagnostic_sum": 78.98141728238625,
+    "plik_highl_TTTEEE": 87.9058641711448
+  },
+  "scalar_minus_matched_lcdm": {
+    "BAO_absolute": -11.625215722867944,
+    "S8": -0.01242390543590366,
+    "SN": -4.564988381054036,
+    "diagnostic_sum": -513.0141893929826,
+    "plik_highl_TTTEEE": -496.8239852890604
+  },
+  "status": "COMPUTATION_PASS_FROZEN_HIGH_L_DIAGNOSTIC"
+}
