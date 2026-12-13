@@ -1,0 +1,112 @@
+[
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8.dataset",
+    "size": 806,
+    "sha": "3d26abe914310e047e6c8d739a50fd7257a95e8e"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_bandpowers.dat",
+    "size": 590,
+    "sha": "dfebcb1e624022372a20c942d19c34d86187a00e"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_cov.dat",
+    "size": 2061,
+    "sha": "a631344b836cebbeb728b783a431fa1debf0c2c6"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window1.dat",
+    "size": 147689,
+    "sha": "74dd31b5edc6859d2376efd6808687912e9c4869"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window2.dat",
+    "size": 147823,
+    "sha": "d776e3e6c647c7d004f346ea484f8499e20bab9b"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window3.dat",
+    "size": 147950,
+    "sha": "4f3f3428c1b5e62f133165b529de517a007b85af"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window4.dat",
+    "size": 147961,
+    "sha": "be01787685c8f6058d572b66bc4edb3e63936c77"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window5.dat",
+    "size": 147826,
+    "sha": "482e313ddfce7c45a78a36d1afbc8d9f1b815d84"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window6.dat",
+    "size": 147507,
+    "sha": "e606982de377f88e9b6833b3afdeaec853fa19ec"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window7.dat",
+    "size": 147291,
+    "sha": "ec449041db23ba0563f13a551b5774f93c37d217"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window8.dat",
+    "size": 147357,
+    "sha": "11c3e7dcb00cb67a1e8aa48cf164e403b1ec9c8c"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lens_delta_window/window9.dat",
+    "size": 147315,
+    "sha": "46bedf21c7c5c5bcc2b49539bf856f9fac496040"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_lensing_fiducial_correction.dat",
+    "size": 210,
+    "sha": "9bf07eec68b11a1868cfbe9194c24053db40a405"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window1.dat",
+    "size": 627,
+    "sha": "d7346929599528f562668f924c200c83cb73cd67"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window2.dat",
+    "size": 836,
+    "sha": "fef58b7b30f02de056f60b1e608f97890722be76"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window3.dat",
+    "size": 855,
+    "sha": "c8208bd98e8b1118980fff6bef727b5990faec53"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window4.dat",
+    "size": 855,
+    "sha": "6e3a3a14bc79d14aaf60e82de12457526e0b4d2d"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window5.dat",
+    "size": 855,
+    "sha": "dda0ce37d56a55ebd21a70294d90ae5e3e4abbac"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window6.dat",
+    "size": 855,
+    "sha": "7c824b20c7a9bf4c4c01a168b60699a4195abff8"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window7.dat",
+    "size": 855,
+    "sha": "be63ce99ad64228a539f006e67d73c8ea6a6bef5"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window8.dat",
+    "size": 855,
+    "sha": "f08b31f9bec69684edf4925812c7e471cd3f5da9"
+  },
+  {
+    "path": "lensing/2018/smicadx12_Dec5_ftl_mv2_ndclpp_p_teb_consext8_window/window9.dat",
+    "size": 874,
+    "sha": "9910e1e05121903f034f4e17a037eb9eca6ff2d2"
+  }
+]
