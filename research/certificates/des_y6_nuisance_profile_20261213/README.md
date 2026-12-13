@@ -1,0 +1,9 @@
+# DES Y6 bounded nuisance optimization
+
+Parent: merged PR #376, source 5c246f816432fc5de8937027dc95a5bf7d324e71. Its exact frozen standard-pipeline points use 602 rows and common official nuisance starts. Scalar minus LCDM -2 log likelihood = -6.948919650028984 before profiling.
+
+This candidate independently optimizes the 40 varied nuisance parameters in the official values file: five active galaxy biases, five magnification coefficients, four shear calibrations, four TATT parameters, seven source redshift modes and fifteen lens redshift modes. The archived cosmologies (including massless neutrinos and fixed helium) and official fixed baryonic feedback parameter remain fixed. Objective = -2 log likelihood + relative nuisance prior penalty. Both endpoints use identical nuisance bounds and prior treatment; separate matrix jobs avoid cross-model caches. Point-mass marginalization and log determinant remain included.
+
+The CosmoSIS shortcut begins at fits_nz, after fixed cosmology and FAST-PT; actual first-read audit and a deterministic joint nuisance perturbation compare cached and uncached results. L-BFGS-B uses finite differences in normalized coordinates; cold final evaluation, independent projected gradient gate and actual objective reduction required. This is local stationarity, not global MAP, marginal likelihood, model selection or full cosmology refit. Independent-start/global checks remain open. Budget: 2000 objective evaluations and 1800 seconds per model, plus a reserved cold endpoint check; timeout or failed gate is INCOMPLETE. Every evaluated point is logged, best point is preserved, and final vectors and likelihood decomposition are recorded. No numerical profile result exists at submission.
+
+Standard DES nonlinear/GR matter-spectrum approximations remain conditional; no model-independent Weyl/velocity likelihood or empirical superiority claim. No Mac modifications.
