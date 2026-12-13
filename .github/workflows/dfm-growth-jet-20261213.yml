@@ -1,0 +1,78 @@
+name: DFM algebraic growth-jet certificate
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/dfm_growth_jet_20261213/**'
+      - '.github/workflows/dfm-growth-jet-20261213.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/certificates/dfm_growth_jet_20261213/**'
+      - '.github/workflows/dfm-growth-jet-20261213.yml'
+permissions:
+  contents: read
+jobs:
+  growth-jet:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 'research/certificates/dfm_growth_jet_20261213'
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Replay and verify pinned standalone certificate
+        working-directory: 'research/certificates/dfm_growth_jet_20261213'
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(cat lean-toolchain)" = leanprover/lean4:v4.27.0
+          test "$(git hash-object lake-manifest.json)" = b02c07b713c7448aafd13c67fcda22dbbd155ce5
+          test "$(git hash-object GrowthJet.lean)" = 4236bc9182fc56735458846177b725089437be31
+          test "$(git hash-object parent/verify.py)" = 05a45e64ad13c970df97234029d114793ecbea95
+          test "$(git hash-object parent/parent_jet.py)" = ff99c1fe05ce8fd1def80f6a61713feb4b8d0eb2
+          test "$(git hash-object parent/replay.log)" = 803d4bc8668268b0e6018cc0524956a8eb6b8b26
+          python3 - <<'PY'
+          import json, subprocess
+          from pathlib import Path
+          for pkg in json.loads(Path("lake-manifest.json").read_text())["packages"]:
+              path = Path(".lake/packages") / pkg["name"]
+              assert subprocess.check_output(["git", "-C", str(path), "rev-parse", "HEAD"], text=True).strip() == pkg["rev"], pkg["name"]
+              assert not subprocess.check_output(["git", "-C", str(path), "status", "--porcelain", "--untracked-files=no"]), pkg["name"]
+              print(pkg["name"], pkg["rev"], "PASS")
+          PY
+          python3 -B parent/verify.py | tee "$RUNNER_TEMP/dfm-jet-replay.log"
+          cmp "$RUNNER_TEMP/dfm-jet-replay.log" parent/replay.log
+          lake env lean GrowthJet.lean 2>&1 | tee "$RUNNER_TEMP/dfm-jet-lean.log"
+          python3 - "$RUNNER_TEMP/dfm-jet-lean.log" <<'PY'
+          import re, sys
+          from pathlib import Path
+          src = Path("GrowthJet.lean").read_text()
+          log = Path(sys.argv[1]).read_text()
+          assert not re.search(r"\b(?:axiom|opaque|sorry|admit|native_decide)\b", src)
+          assert not re.search(r"sorryAx|(?:warning|error):", log)
+          expected = {"DFM.GrowthJet."+n for n in (
+              "fourth_normal_form", "second_recovery", "fourth_minor",
+              "cooperative_nonsingular", "cooperative_pressure_cap",
+              "reduced_recovery", "two_scale_recovery",
+              "cooperative_two_scale_recovery", "physical_fraction_recovery",
+              "exceptional_collision",
+          )}
+          rows = re.findall(r"'([^']+)' depends on axioms:\s*\[([^\]]*)\]", log)
+          assert len(rows) == len(expected) and {n for n,_ in rows} == expected
+          allowed = {"propext", "Classical.choice", "Quot.sound"}
+          assert all({a.strip() for a in ax.split(",") if a.strip()} <= allowed for _,ax in rows)
+          print("DFM_GROWTH_JET_AXIOM_AUDIT := PASS_10_OF_10")
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: dfm-growth-jet-receipts
+          path: |
+            ${{ runner.temp }}/dfm-jet-replay.log
+            ${{ runner.temp }}/dfm-jet-lean.log
