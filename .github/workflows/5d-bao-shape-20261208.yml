@@ -1,0 +1,13 @@
+name: Fixed 5D DESI BAO shape audit
+on:
+  push:
+    branches: [research/5d-bao-shape-audit-20261208]
+permissions:
+  contents: read
+jobs:
+  audit:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+      - run: python3 research/certificates/5d_bao_shape_20261208/verify.py
