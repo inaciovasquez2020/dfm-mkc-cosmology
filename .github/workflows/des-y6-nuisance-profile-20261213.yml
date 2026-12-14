@@ -14,7 +14,7 @@ jobs:
       matrix:
         model: [lcdm, scalar_fixed_mass]
     runs-on: ubuntu-latest
-    timeout-minutes: 70
+    timeout-minutes: 145
     env:
       OMP_NUM_THREADS: '2'
       OPENBLAS_NUM_THREADS: '1'
@@ -122,7 +122,7 @@ jobs:
           R="$RUNNER_TEMP/dfm-observation-receipts"
           python -m py_compile research/certificates/des_y6_nuisance_profile_20261213/profile.py
           python research/certificates/des_y6_3x2pt_frozen_20261213/run.py patch --library official-des --output "$R"
-          timeout --signal=TERM --kill-after=30s 3900s python -P research/certificates/des_y6_nuisance_profile_20261213/profile.py "${{ matrix.model }}" --library official-des --output "$R" 2>&1 | tee "$R/profile.log"
+          timeout --signal=TERM --kill-after=30s 7500s python -P research/certificates/des_y6_nuisance_profile_20261213/profile.py "${{ matrix.model }}" --library official-des --output "$R" 2>&1 | tee "$R/profile.log"
           python -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"]=="PASS_LOCAL_NUISANCE_STATIONARITY"' "$R/profile_receipt.json"
       - uses: actions/upload-artifact@v4
         if: always()

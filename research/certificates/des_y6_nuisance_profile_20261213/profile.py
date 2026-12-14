@@ -16,8 +16,11 @@ from run import make_config, FROZEN, replace_once
 REFERENCE={"lcdm":-14606.6568992022,"scalar_fixed_mass":-14613.60581885223}
 SECTIONS={"bias_lens","mag_alpha_lens","shear_calibration_parameters",
           "intrinsic_alignment_parameters","source_photoz_u","lens_photoz_u"}
-MAX_EVALS=1500
-MAX_SECONDS=3600
+MAX_EVALS=3000
+MAX_SECONDS=7200
+# Cumulative ceilings, including the independent audit and cold endpoint.
+PHASE_LIMITS={"optimization":(2900,6300),"audit":(2998,7080),"endpoint":(3000,7200)}
+FD_STEP=1e-6
 class Budget(Exception):
     pass
 
@@ -43,14 +46,16 @@ def execute(model,out):
     ref_score=REFERENCE[model]
     clock=time.monotonic()
     neval=0
+    phase="optimization"
     best=None
     history=out/"evaluations.jsonl"
     def physical(u):
         return np.clip(lo+width*np.asarray(u),lo,hi)
-    def point(u, cold=False, guard=True):
+    def point(u, cold=False):
         nonlocal neval
-        if guard and (neval>=MAX_EVALS or time.monotonic()-clock>MAX_SECONDS):
-            raise Budget("resource guard: incomplete")
+        max_evals,max_seconds=PHASE_LIMITS[phase]
+        if neval>=max_evals or time.monotonic()-clock>=max_seconds:
+            raise Budget("resource guard: "+phase+" incomplete")
         u=np.asarray(u,float)
         assert u.shape==u0.shape and np.all(u>=-1e-12) and np.all(u<=1+1e-12)
         p=physical(u)
@@ -108,8 +113,9 @@ def execute(model,out):
     control=np.clip(u0+np.where(np.arange(len(u0))%2==0,.007,-.009),.001,.999)
     match(point(control),point(control,cold=True))
     print("DES_NUISANCE_CACHE_AUDIT_PASS",model,len(names),flush=True)
-    parent=json.loads((ROOT/"budget_checkpoint.json").read_text())
-    assert parent["source_head"]=="afd5f3096eec9ce49547756684687af7ba038cb6"
+    parent=json.loads((ROOT/"continuation_checkpoint.json").read_text())
+    assert parent["source_head"]=="bb25ba76eb5269c94d5788eeac23c95fdea9147c"
+    assert parent["run"]==49128265716
     checkpoint=parent["models"][model]["receipt"]
     assert checkpoint["status"]=="INCOMPLETE" and checkpoint["cold_endpoint"]=="PASS"
     assert checkpoint["parameter_order"]==[list(x) for x in names]
@@ -133,7 +139,7 @@ def execute(model,out):
             (out/"best.json").write_text(json.dumps(best,indent=2)+"\n")
         return row["objective"]-initial["objective"]
     # Use absolute finite differences in normalized coordinates to avoid zero-relative steps.
-    def grad(u,step=1e-5):
+    def grad(u,step=FD_STEP):
         u=np.asarray(u,float)
         base=objective(u)
         g=np.empty_like(u)
@@ -149,61 +155,85 @@ def execute(model,out):
     reason=""
     projected=None
     result=None
-    scale=None
-    curvature=None
+    optimizer_success=False
+    budget_hit=False
+    gradient_stability={"status":"NOT_RUN"}
+    scale=np.asarray(checkpoint["coordinate_scale"],float)
+    curvature=np.asarray(checkpoint["curvature_diagonal"],float)
+    assert scale.shape==curvature.shape==warm.shape
+    assert np.isfinite(curvature).all() and np.all(scale>=.001) and np.all(scale<=1)
     try:
-        # Diagonal curvature preconditioning changes coordinates only.
-        # Negative or nearly flat curvatures use a positive floor.
-        step=1e-3
+        # Compare forward h and h/2 and centered h at the same warm point.
+        h=FD_STEP
+        assert np.all(warm>h) and np.all(warm<1-h)
         base=objective(warm)
-        curvature=np.empty_like(warm)
+        errors=[]
         for i in range(len(warm)):
-            a=warm.copy(); z=warm.copy()
-            h=min(step,warm[i]/2,(1-warm[i])/2)
-            a[i]-=h; z[i]+=h
-            curvature[i]=(objective(z)+objective(a)-2*base)/(h*h)
-        assert np.isfinite(curvature).all()
-        scale=np.clip(np.sqrt(100/np.clip(curvature,100,1e8)),.001,1.)
-        print("DES_NUISANCE_CURVATURE_SCALE",model,scale.tolist(),flush=True)
-        def to_u(v):
-            return np.clip(warm+scale*np.asarray(v),0,1)
-        result=minimize(lambda v:objective(to_u(v)),np.zeros_like(warm),
-                        jac=lambda v:scale*grad(to_u(v)),method="L-BFGS-B",
-                        bounds=list(zip(-warm/scale,(1-warm)/scale)),callback=callback,
-                        options={"maxiter":60,"maxfun":MAX_EVALS,"ftol":1e-13,
-                                 "gtol":.2*float(scale.min()),"maxls":20})
-        result.x=to_u(result.x)
-        reason=str(result.message)
-        if result.success:
-            # Independent, symmetric derivative check of the projected KKT residual.
-            u=np.clip(result.x,0,1)
-            g=np.empty_like(u)
-            for i in range(len(u)):
-                a=u.copy(); z=u.copy()
-                a[i]=max(0,u[i]-5e-5); z[i]=min(1,u[i]+5e-5)
-                g[i]=(objective(z)-objective(a))/(z[i]-a[i])
-            projected=float(np.max(np.abs(u-np.clip(u-g,0,1))))
-            # This projected gradient uses unit normalized step and a stricter
-            # direct sign-aware residual below to avoid hiding large interior slopes.
-            pg=g.copy()
-            pg[(u<=1e-7)&(g>0)]=0
-            pg[(u>=1-1e-7)&(g<0)]=0
-            kkt=float(np.max(np.abs(pg)))
-            if kkt<=.5:
-                status="PASS_LOCAL_NUISANCE_STATIONARITY"
-            else:
-                reason+="; independent projected gradient exceeds 0.5"
-            projected=kkt
+            a=warm.copy(); z=warm.copy(); half=warm.copy()
+            a[i]-=h; z[i]+=h; half[i]+=h/2
+            fa=objective(a); fz=objective(z); fh=objective(half)
+            forward=(fz-base)/h
+            half_forward=(fh-base)/(h/2)
+            centered=(fz-fa)/(2*h)
+            errors.append([abs(forward-centered),abs(forward-half_forward)])
+        err=np.max(np.asarray(errors),axis=0)
+        gradient_stability={"status":"PASS" if np.all(err<=.1) else "INCOMPLETE",
+                            "step":h,"max_forward_centered":float(err[0]),
+                            "max_step_halving":float(err[1]),"tolerance":.1}
+        print("DES_NUISANCE_GRADIENT_STABILITY",model,gradient_stability,flush=True)
+        if gradient_stability["status"]!="PASS":
+            reason="finite-difference stability check failed"
+        else:
+            def to_u(v):
+                return np.clip(warm+scale*np.asarray(v),0,1)
+            result=minimize(lambda v:objective(to_u(v)),np.zeros_like(warm),
+                            jac=lambda v:scale*grad(to_u(v)),method="L-BFGS-B",
+                            bounds=list(zip(-warm/scale,(1-warm)/scale)),callback=callback,
+                            options={"maxiter":60,"maxfun":MAX_EVALS,"ftol":1e-13,
+                                     "gtol":.2*float(scale.min()),"maxls":20})
+            result.x=to_u(result.x)
+            optimizer_success=bool(result.success)
+            reason=str(result.message)
     except Budget as err:
+        budget_hit=True
         reason=str(err)
-    # Preserve best evaluated point even when the optimizer exhausts its budget.
-    # A converged result is audited at its own endpoint rather than a trial gradient point.
-    u=np.clip(result.x,0,1) if status.startswith("PASS") else np.asarray(best["u"])
-    cached=point(u,guard=False)
-    cold=point(u,cold=True,guard=False)
+
+    # Audit the optimizer endpoint or best point after an incomplete run.
+    # An exhausted or unsuccessful optimization cannot become PASS.
+    phase="audit"
+    audited_u=np.clip(result.x,0,1) if optimizer_success else np.asarray(best["u"])
+    try:
+        g=np.empty_like(audited_u)
+        for i in range(len(audited_u)):
+            a=audited_u.copy(); z=audited_u.copy()
+            a[i]=max(0,audited_u[i]-5e-5); z[i]=min(1,audited_u[i]+5e-5)
+            fz=point(z)[0]["objective"]; fa=point(a)[0]["objective"]
+            g[i]=(fz-fa)/(z[i]-a[i])
+        assert np.isfinite(g).all()
+        pg=g.copy()
+        pg[(audited_u<=1e-7)&(g>0)]=0
+        pg[(audited_u>=1-1e-7)&(g<0)]=0
+        projected=float(np.max(np.abs(pg)))
+        if optimizer_success and not budget_hit and gradient_stability["status"]=="PASS" and projected<=.5:
+            status="PASS_LOCAL_NUISANCE_STATIONARITY"
+        elif projected>.5:
+            reason+="; independent projected gradient exceeds 0.5"
+    except Budget as err:
+        budget_hit=True
+        reason+="; "+str(err)
+
+    phase="endpoint"
+    u=audited_u if status.startswith("PASS") else np.asarray(best["u"])
+    cached=point(u)
+    cold=point(u,cold=True)
     match(cached,cold)
     final,block=cold
     assert final["objective"]<=warm_objective+1e-6
+    if time.monotonic()-clock>=MAX_SECONDS or neval>MAX_EVALS:
+        status="INCOMPLETE"
+        budget_hit=True
+        reason+="; total resource ceiling reached"
+    endpoint_projected=projected if np.array_equal(u,audited_u) else None
     np.savez_compressed(out/"profile_endpoint.npz",
         theory=block["data_vector","2pt_theory"],data=block["data_vector","2pt_data"],
         precision=block["data_vector","2pt_inverse_covariance"])
@@ -213,7 +243,11 @@ def execute(model,out):
              "warm_replay":"PASS","endpoint":final,"best_evaluated":best,
              "curvature_diagonal":None if curvature is None else curvature.tolist(),
              "coordinate_scale":None if scale is None else scale.tolist(),
-             "projected_gradient_inf_norm":projected,"evaluation_count":neval,
+             "projected_gradient_inf_norm":endpoint_projected,"evaluation_count":neval,
+             "audit_target_u":audited_u.tolist(),"audit_projected_gradient_inf_norm":projected,
+             "optimizer_success":optimizer_success,"gradient_stability":gradient_stability,
+             "budget_hit":budget_hit,"phase_limits":PHASE_LIMITS,
+             "checkpoint_source_head":parent["source_head"],
              "elapsed_seconds":time.monotonic()-clock,
              "cache_control":"PASS","cold_endpoint":"PASS",
              "global_optimality":"NOT_ESTABLISHED","cosmology_refit":"NOT_RUN",
