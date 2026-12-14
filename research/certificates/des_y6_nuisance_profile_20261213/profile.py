@@ -9,8 +9,12 @@ import time
 import numpy as np
 
 ROOT=Path(__file__).resolve().parent
-sys.path.insert(0,str(ROOT))
-from active_block import active_newton, derivatives, H
+from importlib.util import spec_from_file_location, module_from_spec
+_active_spec = spec_from_file_location("des_y6_active_block", ROOT/"active_block.py")
+assert _active_spec is not None and _active_spec.loader is not None
+_active = module_from_spec(_active_spec)
+_active_spec.loader.exec_module(_active)
+active_newton, derivatives, H = _active.active_newton, _active.derivatives, _active.H
 sys.path.insert(0,str(ROOT.parent/"des_y6_3x2pt_frozen_20261213"))
 from run import make_config, FROZEN, replace_once
 
