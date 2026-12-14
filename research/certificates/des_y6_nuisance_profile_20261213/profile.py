@@ -7,9 +7,10 @@ from pathlib import Path
 import sys
 import time
 import numpy as np
-from scipy.optimize import minimize
 
 ROOT=Path(__file__).resolve().parent
+sys.path.insert(0,str(ROOT))
+from active_block import active_newton, derivatives, H
 sys.path.insert(0,str(ROOT.parent/"des_y6_3x2pt_frozen_20261213"))
 from run import make_config, FROZEN, replace_once
 
@@ -19,8 +20,7 @@ SECTIONS={"bias_lens","mag_alpha_lens","shear_calibration_parameters",
 MAX_EVALS=3000
 MAX_SECONDS=7200
 # Cumulative ceilings, including the independent audit and cold endpoint.
-PHASE_LIMITS={"optimization":(2900,6300),"audit":(2998,7080),"endpoint":(3000,7200)}
-FD_STEP=1e-6
+PHASE_LIMITS={"optimization":(2800,6000),"audit":(2998,7080),"endpoint":(3000,7200)}
 class Budget(Exception):
     pass
 
@@ -113,9 +113,9 @@ def execute(model,out):
     control=np.clip(u0+np.where(np.arange(len(u0))%2==0,.007,-.009),.001,.999)
     match(point(control),point(control,cold=True))
     print("DES_NUISANCE_CACHE_AUDIT_PASS",model,len(names),flush=True)
-    parent=json.loads((ROOT/"continuation_checkpoint.json").read_text())
-    assert parent["source_head"]=="bb25ba76eb5269c94d5788eeac23c95fdea9147c"
-    assert parent["run"]==49128265716
+    parent=json.loads((ROOT/"active_block_checkpoint.json").read_text())
+    assert parent["source_head"]=="a51fd85de99180374c767bd9f528d4f316da0323"
+    assert parent["run"]==49357677112
     checkpoint=parent["models"][model]["receipt"]
     assert checkpoint["status"]=="INCOMPLETE" and checkpoint["cold_endpoint"]=="PASS"
     assert checkpoint["parameter_order"]==[list(x) for x in names]
@@ -138,89 +138,67 @@ def execute(model,out):
             best=row
             (out/"best.json").write_text(json.dumps(best,indent=2)+"\n")
         return row["objective"]-initial["objective"]
-    # Use absolute finite differences in normalized coordinates to avoid zero-relative steps.
-    def grad(u,step=FD_STEP):
-        u=np.asarray(u,float)
-        base=objective(u)
-        g=np.empty_like(u)
-        for i in range(len(u)):
-            v=u.copy()
-            h=step if u[i]+step<=1 else -step
-            v[i]+=h
-            g[i]=(objective(v)-base)/h
-        return g
-    def callback(u):
-        print("DES_NUISANCE_ITER",model,neval,best["objective"],flush=True)
     status="INCOMPLETE"
     reason=""
     projected=None
-    result=None
+    projected_half=None
+    full_gradient=None
+    half_gradient=None
+    audit_stability=None
     optimizer_success=False
     budget_hit=False
     gradient_stability={"status":"NOT_RUN"}
-    scale=np.asarray(checkpoint["coordinate_scale"],float)
-    curvature=np.asarray(checkpoint["curvature_diagonal"],float)
-    assert scale.shape==curvature.shape==warm.shape
-    assert np.isfinite(curvature).all() and np.all(scale>=.001) and np.all(scale<=1)
+    candidate=warm.copy()
+    iterations=[]
+    def emit(record):
+        iterations.append(record)
+        print("DES_ACTIVE_BLOCK",model,json.dumps(record,sort_keys=True),flush=True)
+    def sample(u):
+        return point(u)[0]["objective"]-initial["objective"]
     try:
-        # Compare forward h and h/2 and centered h at the same warm point.
-        h=FD_STEP
-        assert np.all(warm>h) and np.all(warm<1-h)
-        base=objective(warm)
-        errors=[]
-        for i in range(len(warm)):
-            a=warm.copy(); z=warm.copy(); half=warm.copy()
-            a[i]-=h; z[i]+=h; half[i]+=h/2
-            fa=objective(a); fz=objective(z); fh=objective(half)
-            forward=(fz-base)/h
-            half_forward=(fh-base)/(h/2)
-            centered=(fz-fa)/(2*h)
-            errors.append([abs(forward-centered),abs(forward-half_forward)])
-        err=np.max(np.asarray(errors),axis=0)
-        gradient_stability={"status":"PASS" if np.all(err<=.1) else "INCOMPLETE",
-                            "step":h,"max_forward_centered":float(err[0]),
-                            "max_step_halving":float(err[1]),"tolerance":.1}
-        print("DES_NUISANCE_GRADIENT_STABILITY",model,gradient_stability,flush=True)
+        # Replay the old centered residual and compare a second step size.
+        _,g0,_=derivatives(sample,warm,H)
+        _,g1,_=derivatives(sample,warm,H/2)
+        old_residual=float(checkpoint["projected_gradient_inf_norm"])
+        replay_error=abs(float(np.max(np.abs(g0)))-old_residual)
+        stability=float(np.max(np.abs(g0-g1)))
+        gradient_stability={"status":"PASS" if max(stability,replay_error)<=.1 else "INCOMPLETE",
+                            "steps":[H,H/2],"max_centered_step_difference":stability,
+                            "previous_residual_replay_error":replay_error,"tolerance":.1,
+                            "warm_gradient":g0.tolist(),"warm_half_gradient":g1.tolist()}
+        print("DES_ACTIVE_BLOCK_WARM_STABILITY",model,json.dumps(gradient_stability),flush=True)
         if gradient_stability["status"]!="PASS":
-            reason="finite-difference stability check failed"
+            reason="warm centered gradient replay or stability failed"
         else:
-            def to_u(v):
-                return np.clip(warm+scale*np.asarray(v),0,1)
-            result=minimize(lambda v:objective(to_u(v)),np.zeros_like(warm),
-                            jac=lambda v:scale*grad(to_u(v)),method="L-BFGS-B",
-                            bounds=list(zip(-warm/scale,(1-warm)/scale)),callback=callback,
-                            options={"maxiter":60,"maxfun":MAX_EVALS,"ftol":1e-13,
-                                     "gtol":.2*float(scale.min()),"maxls":20})
-            result.x=to_u(result.x)
-            optimizer_success=bool(result.success)
-            reason=str(result.message)
+            candidate,optimizer_success,reason=active_newton(objective,warm,emit)
     except Budget as err:
         budget_hit=True
         reason=str(err)
+    except (ValueError,np.linalg.LinAlgError) as err:
+        reason="active-block numerical/domain failure: "+str(err)
 
-    # Audit the optimizer endpoint or best point after an incomplete run.
-    # An exhausted or unsuccessful optimization cannot become PASS.
+    # Audit two independent full centered gradients without changing best.
+    # The first uses the original 5e-5 step; neither threshold is relaxed.
     phase="audit"
-    audited_u=np.clip(result.x,0,1) if optimizer_success else np.asarray(best["u"])
+    audited_u=candidate if optimizer_success else np.asarray(best["u"])
     try:
-        g=np.empty_like(audited_u)
-        for i in range(len(audited_u)):
-            a=audited_u.copy(); z=audited_u.copy()
-            a[i]=max(0,audited_u[i]-5e-5); z[i]=min(1,audited_u[i]+5e-5)
-            fz=point(z)[0]["objective"]; fa=point(a)[0]["objective"]
-            g[i]=(fz-fa)/(z[i]-a[i])
-        assert np.isfinite(g).all()
-        pg=g.copy()
-        pg[(audited_u<=1e-7)&(g>0)]=0
-        pg[(audited_u>=1-1e-7)&(g<0)]=0
-        projected=float(np.max(np.abs(pg)))
-        if optimizer_success and not budget_hit and gradient_stability["status"]=="PASS" and projected<=.5:
+        _,g,_=derivatives(sample,audited_u,H)
+        _,g_half,_=derivatives(sample,audited_u,H/2)
+        full_gradient=g.tolist()
+        half_gradient=g_half.tolist()
+        projected=float(np.max(np.abs(g)))
+        projected_half=float(np.max(np.abs(g_half)))
+        audit_stability=float(np.max(np.abs(g-g_half)))
+        if (optimizer_success and not budget_hit and gradient_stability["status"]=="PASS"
+                and projected<=.5 and projected_half<=.5 and audit_stability<=.1):
             status="PASS_LOCAL_NUISANCE_STATIONARITY"
-        elif projected>.5:
-            reason+="; independent projected gradient exceeds 0.5"
+        else:
+            reason+="; independent two-step audit not passed"
     except Budget as err:
         budget_hit=True
         reason+="; "+str(err)
+    except (ValueError,np.linalg.LinAlgError) as err:
+        reason+="; independent audit numerical/domain failure: "+str(err)
 
     phase="endpoint"
     u=audited_u if status.startswith("PASS") else np.asarray(best["u"])
@@ -241,10 +219,11 @@ def execute(model,out):
              "bounds":np.column_stack([lo,hi]).tolist(),"prior_at_start":prior0,
              "initial":initial,"warm_checkpoint_objective":warm_objective,
              "warm_replay":"PASS","endpoint":final,"best_evaluated":best,
-             "curvature_diagonal":None if curvature is None else curvature.tolist(),
-             "coordinate_scale":None if scale is None else scale.tolist(),
+             "optimizer":"active_block_newton","iterations":iterations,
              "projected_gradient_inf_norm":endpoint_projected,"evaluation_count":neval,
              "audit_target_u":audited_u.tolist(),"audit_projected_gradient_inf_norm":projected,
+             "audit_half_step_residual":projected_half,"audit_step_difference":audit_stability,
+             "audit_gradient":full_gradient,"audit_half_gradient":half_gradient,
              "optimizer_success":optimizer_success,"gradient_stability":gradient_stability,
              "budget_hit":budget_hit,"phase_limits":PHASE_LIMITS,
              "checkpoint_source_head":parent["source_head"],

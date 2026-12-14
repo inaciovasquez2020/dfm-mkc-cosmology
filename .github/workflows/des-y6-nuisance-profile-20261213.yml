@@ -69,6 +69,13 @@ jobs:
           mkdir "$RUNNER_TEMP/dfm-observation-receipts"
           python -m pip freeze > "$RUNNER_TEMP/dfm-observation-receipts/environment.txt"
           df -h .
+      - name: Compile candidate and run synthetic active-block controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=research/certificates/des_y6_nuisance_profile_20261213
+          python -m py_compile "$D/profile.py" "$D/active_block.py" "$D/test_active_block.py"
+          python "$D/test_active_block.py" | tee "$RUNNER_TEMP/dfm-observation-receipts/active-block-selftest.log"
       - name: Audit authenticated FITS data and pipeline source
         shell: bash
         run: |
