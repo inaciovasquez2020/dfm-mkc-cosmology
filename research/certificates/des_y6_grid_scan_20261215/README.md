@@ -1,0 +1,7 @@
+# DES Y6 projection-grid diagnostic (2026-12-15)
+
+Parent e338c4a760ed180fac41fc32b200f92320e589bd, PR #377. Separate diagnostic branch only. Original nuisance profile, original workflow, likelihood and all checkpoints remain unchanged. Exact pinned official DES projection files and lens NPZ authenticated by Git blob hashes. The previous physical pipeline and warm-replay controls execute unchanged, then a temporary in-memory instrumentation wrapper returns before optimization.
+
+Trace the pinned source line events for support slicing, retained CDF masks, kernel grids, Limber grid lengths, exact FFT grid sizes and alternate exact grids. Record two identical baseline traces, six centered step sizes for each of the five previously unstable coordinates. LCDM 14 traced evaluations, scalar 50. Each model bounded at 64 traced points, 1500 seconds after warm replay, and 1800-second process timeout. No changes to official source or physical parameters. Trace list order compared explicitly; differing event counts can shift indices, so first differences are diagnostics, not causal proof.
+
+DIAGNOSTIC_COMPLETE means trace collection and replay succeeded, not stationarity, global optimality, or evidence of cosmological superiority. A coincident grid transition does not prove causality; fixed-grid convergence comparison would be a separate numerical experiment. Python compilation and physical execution are pending runner verification.
