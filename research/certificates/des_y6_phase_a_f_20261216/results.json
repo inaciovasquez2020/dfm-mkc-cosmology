@@ -1,0 +1,2869 @@
+{
+ "lcdm": {
+  "historical": -14926.558595252562,
+  "historical_reference": -14926.558592649368,
+  "warm": -14926.56071432276,
+  "D": [
+   {
+    "coordinate": [
+     "bias_lens",
+     "b1"
+    ],
+    "index": 0,
+    "h": 5e-05,
+    "native": 0.74544443123159,
+    "prediction": 0.7454444339806514,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 12279.020302230492,
+    "closure": 2.7490614229463972e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b3"
+    ],
+    "index": 1,
+    "h": 5e-05,
+    "native": -0.23375881937681697,
+    "prediction": -0.23375882986812258,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 17416.680202586576,
+    "closure": 1.0491305602045031e-08
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b4"
+    ],
+    "index": 2,
+    "h": 5e-05,
+    "native": -0.13128008504281752,
+    "prediction": -0.13128008556702753,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23899.6151892934,
+    "closure": 5.242100087343715e-10
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b5"
+    ],
+    "index": 3,
+    "h": 5e-05,
+    "native": -0.12328820957918651,
+    "prediction": -0.12328821222138231,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23516.994406236336,
+    "closure": 2.642195795488078e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b6"
+    ],
+    "index": 4,
+    "h": 5e-05,
+    "native": 0.4190585241303779,
+    "prediction": 0.41905853655049696,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 22763.061861041933,
+    "closure": 1.2420119044342925e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_1"
+    ],
+    "index": 5,
+    "h": 5e-05,
+    "native": -0.3008130624948535,
+    "prediction": 5.4491530261354635,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -5.749966074404256,
+    "curvature": 80026.67527762242,
+    "closure": 1.422606121792569e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_3"
+    ],
+    "index": 6,
+    "h": 5e-05,
+    "native": -0.016247886378550902,
+    "prediction": -3.6913035526504387,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 3.6750556603237783,
+    "curvature": 20473.66797341965,
+    "closure": 5.948109560449666e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_4"
+    ],
+    "index": 7,
+    "h": 5e-05,
+    "native": -0.21100642698002048,
+    "prediction": 35.98742581256303,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -36.198432255218904,
+    "curvature": 21597.765589831397,
+    "closure": 1.5675851727792178e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_5"
+    ],
+    "index": 8,
+    "h": 5e-05,
+    "native": 0.22620626623393036,
+    "prediction": -43.03565709625888,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 43.26186335958937,
+    "curvature": 9248.40642255731,
+    "closure": 2.903441043144994e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_6"
+    ],
+    "index": 9,
+    "h": 5e-05,
+    "native": -0.23481683456338942,
+    "prediction": 244.9558018370429,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -245.19061866016045,
+    "curvature": 11769.586126320064,
+    "closure": 1.144584871326515e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m1_uncorr"
+    ],
+    "index": 10,
+    "h": 5e-05,
+    "native": 0.012118998711230233,
+    "prediction": 1.6124974865480866,
+    "precision": 0.19751846236542686,
+    "normalization": -0.02540553396102041,
+    "covariance": 0.17211292840440645,
+    "prior": -1.7724914391692437,
+    "curvature": 83.22604116983712,
+    "closure": 2.292798084724268e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m2_uncorr"
+    ],
+    "index": 11,
+    "h": 5e-05,
+    "native": 0.0017852289602160454,
+    "prediction": 2.944773328999055,
+    "precision": -0.12673861028693434,
+    "normalization": -0.0012717828212771565,
+    "covariance": -0.1280103931082115,
+    "prior": -2.8149777060093584,
+    "curvature": 85.59582056477666,
+    "closure": 9.212692830828928e-10
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m3_uncorr"
+    ],
+    "index": 12,
+    "h": 5e-05,
+    "native": 0.002232263796031475,
+    "prediction": 3.8255411795028067,
+    "precision": 0.17022059729788386,
+    "normalization": -0.21830661353305914,
+    "covariance": -0.04808601623517528,
+    "prior": -3.7752229044940577,
+    "curvature": 105.52175808697939,
+    "closure": 5.022458005043973e-09
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m4_uncorr"
+    ],
+    "index": 13,
+    "h": 5e-05,
+    "native": -0.00529395038029179,
+    "prediction": -4.237472671673931,
+    "precision": -0.2637549370883132,
+    "normalization": -0.22769401766709052,
+    "covariance": -0.49144895475540373,
+    "prior": 4.723627706084699,
+    "curvature": 120.2148268930614,
+    "closure": 3.003565574033473e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a1"
+    ],
+    "index": 14,
+    "h": 5e-05,
+    "native": -0.02141543518519029,
+    "prediction": -0.0214154438370997,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 20731.164840981364,
+    "closure": 8.651909411128145e-09
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a2"
+    ],
+    "index": 15,
+    "h": 5e-05,
+    "native": 0.2921308623626828,
+    "prediction": 0.2921308631538295,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 7799.860031809658,
+    "closure": 7.91146703704726e-10
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha1"
+    ],
+    "index": 16,
+    "h": 5e-05,
+    "native": 0.10795178241096437,
+    "prediction": 0.7736310571768854,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -0.6656792848502846,
+    "curvature": 1111.3050277344882,
+    "closure": 1.0084363566420507e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha2"
+    ],
+    "index": 17,
+    "h": 5e-05,
+    "native": -0.02681295882211998,
+    "prediction": 2.9106397478452806,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -2.9374527201753153,
+    "curvature": 258.8596544228494,
+    "closure": 1.3507914786714537e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_0_uncorr"
+    ],
+    "index": 18,
+    "h": 5e-05,
+    "native": 0.010953735909424722,
+    "prediction": 20.79697272364217,
+    "precision": -0.48455355107278464,
+    "normalization": 1.7117056449933443,
+    "covariance": 1.2271520939205596,
+    "prior": -22.013171095238704,
+    "curvature": 213.53480406105518,
+    "closure": 1.3585399472049176e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_1_uncorr"
+    ],
+    "index": 19,
+    "h": 5e-05,
+    "native": 0.006749960448360071,
+    "prediction": 19.094571056567972,
+    "precision": 0.07867213373061077,
+    "normalization": -0.19203233023290522,
+    "covariance": -0.11336019650229445,
+    "prior": -18.97446090737276,
+    "curvature": 166.0424459259957,
+    "closure": 7.755442510415378e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_2_uncorr"
+    ],
+    "index": 20,
+    "h": 5e-05,
+    "native": -0.019306662579765543,
+    "prediction": 11.87200049482432,
+    "precision": -0.8397360699160447,
+    "normalization": -0.49223068344872445,
+    "covariance": -1.3319667533647692,
+    "prior": -10.559340382485516,
+    "curvature": 134.22031770460308,
+    "closure": 2.1553800522156052e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_3_uncorr"
+    ],
+    "index": 21,
+    "h": 5e-05,
+    "native": -0.019264116417616606,
+    "prediction": 5.7740789846007985,
+    "precision": -0.18727204627962796,
+    "normalization": 0.37986546885804273,
+    "covariance": 0.19259342257841477,
+    "prior": -5.985936524268709,
+    "curvature": 107.42369340732694,
+    "closure": 6.71879440972134e-10
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_4_uncorr"
+    ],
+    "index": 22,
+    "h": 5e-05,
+    "native": -0.023552929633297026,
+    "prediction": 7.310564684909075,
+    "precision": -0.3666976248457291,
+    "normalization": 0.12636955943889916,
+    "covariance": -0.24032806540682994,
+    "prior": -7.093789562020447,
+    "curvature": 87.95323083177209,
+    "closure": 1.2884905586929563e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_5_uncorr"
+    ],
+    "index": 23,
+    "h": 5e-05,
+    "native": 0.0235914922086522,
+    "prediction": -6.938375642440631,
+    "precision": -0.05864513514890331,
+    "normalization": 0.042736610339488834,
+    "covariance": -0.015908524809414473,
+    "prior": 6.977875674181178,
+    "curvature": 81.0556230135262,
+    "closure": 1.4722480123907644e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_6_uncorr"
+    ],
+    "index": 24,
+    "h": 5e-05,
+    "native": 0.010648873285390437,
+    "prediction": 2.4467208802744986,
+    "precision": 0.18525939176097567,
+    "normalization": 0.06172000212245621,
+    "covariance": 0.24697939388343187,
+    "prior": -2.6830514084963397,
+    "curvature": 77.76252459734678,
+    "closure": 7.623799813671894e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_0"
+    ],
+    "index": 25,
+    "h": 5e-05,
+    "native": -1.3550556832342409,
+    "prediction": 11.894223047876409,
+    "precision": -0.009847675270904724,
+    "normalization": -0.03762110281968489,
+    "covariance": -0.047468778090589615,
+    "prior": -13.201809945542209,
+    "curvature": 25514.48706071824,
+    "closure": 7.4778512271223e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_1"
+    ],
+    "index": 26,
+    "h": 5e-05,
+    "native": 0.0008385541150346398,
+    "prediction": -0.7034036841594834,
+    "precision": -0.05929695109664746,
+    "normalization": -0.34554093872429803,
+    "covariance": -0.4048378898209455,
+    "prior": 1.109080127434936,
+    "curvature": 114.27619028836489,
+    "closure": 6.605276325899467e-10
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_2"
+    ],
+    "index": 27,
+    "h": 5e-05,
+    "native": -0.005797701305709779,
+    "prediction": 1.706877327339628,
+    "precision": -0.0004124133716836055,
+    "normalization": 0.025288827600888908,
+    "covariance": 0.024876414229205304,
+    "prior": -1.7375514451600793,
+    "curvature": 70.837268140167,
+    "closure": 2.2855362047380368e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_0"
+    ],
+    "index": 28,
+    "h": 5e-05,
+    "native": -0.03906616257154383,
+    "prediction": -6.431579830702823,
+    "precision": -0.17249727348303506,
+    "normalization": -0.26196150429314,
+    "covariance": -0.4344587777761751,
+    "prior": 6.826972437465884,
+    "curvature": 314.9594704154879,
+    "closure": 8.441570997774761e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_1"
+    ],
+    "index": 29,
+    "h": 5e-05,
+    "native": 0.017162637959700078,
+    "prediction": -1.181199545638,
+    "precision": 0.1732802622299381,
+    "normalization": 0.3694898259709589,
+    "covariance": 0.542770088200897,
+    "prior": 0.6555920859341313,
+    "curvature": 118.75235941261053,
+    "closure": 9.462671757276553e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "index": 30,
+    "h": 5e-05,
+    "native": -0.3205725079169497,
+    "prediction": -7.80042898971376,
+    "precision": 0.19741527549717583,
+    "normalization": 0.09530329407425597,
+    "covariance": 0.29271856957143183,
+    "prior": 7.187137896664808,
+    "curvature": 222.11461327970028,
+    "closure": 1.55605706098072e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_0"
+    ],
+    "index": 31,
+    "h": 5e-05,
+    "native": -0.037632307794410735,
+    "prediction": -2.275748742811423,
+    "precision": -0.34394654103108946,
+    "normalization": -0.10782401659525931,
+    "covariance": -0.45177055762634877,
+    "prior": 2.689886980249412,
+    "curvature": 308.42493288218975,
+    "closure": 1.2393949422317974e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_1"
+    ],
+    "index": 32,
+    "h": 5e-05,
+    "native": -0.04971043381374329,
+    "prediction": -4.023425181738773,
+    "precision": -1.2511236312524958,
+    "normalization": -0.5676216642314103,
+    "covariance": -1.818745295483906,
+    "prior": 5.792460057989501,
+    "curvature": 315.39384508505464,
+    "closure": 1.4580566087829538e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_2"
+    ],
+    "index": 33,
+    "h": 5e-05,
+    "native": -0.04365712811704725,
+    "prediction": 6.241452734535025,
+    "precision": -0.5019021975531066,
+    "normalization": -0.16285577657981776,
+    "covariance": -0.6647579741329244,
+    "prior": -5.620351883237618,
+    "curvature": 339.2051439732313,
+    "closure": 5.2815298801078825e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_0"
+    ],
+    "index": 34,
+    "h": 5e-05,
+    "native": 0.09376210073241964,
+    "prediction": -4.055440150621024,
+    "precision": 0.002254807417690366,
+    "normalization": -0.05587759005720727,
+    "covariance": -0.053622782639516905,
+    "prior": 4.202825013379652,
+    "curvature": 411.6634954698384,
+    "closure": 2.061330839353559e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "index": 35,
+    "h": 5e-05,
+    "native": -0.22785601686337031,
+    "prediction": -2.5679605997023636,
+    "precision": 0.003995632782553193,
+    "normalization": 0.4235417327436153,
+    "covariance": 0.4275373655261685,
+    "prior": 1.9125672345410294,
+    "curvature": 227.25507733412087,
+    "closure": 1.722820464067354e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_2"
+    ],
+    "index": 36,
+    "h": 5e-05,
+    "native": -0.08506340236635879,
+    "prediction": -0.25318538854655825,
+    "precision": 0.01816294674142132,
+    "normalization": -0.021766409190604463,
+    "covariance": -0.003603462449183144,
+    "prior": 0.17172545611288115,
+    "curvature": 737.1389074251056,
+    "closure": 7.48349854307051e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_0"
+    ],
+    "index": 37,
+    "h": 5e-05,
+    "native": 0.17722823031363077,
+    "prediction": 10.158249990173129,
+    "precision": -0.9768551619088457,
+    "normalization": -0.03024368197657168,
+    "covariance": -1.0070988438854174,
+    "prior": -8.973922898434239,
+    "curvature": 1132.1673810016364,
+    "closure": 1.753984157915056e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_1"
+    ],
+    "index": 38,
+    "h": 5e-05,
+    "native": 0.017448801372665912,
+    "prediction": -10.961102741883101,
+    "precision": 3.570092334143622,
+    "normalization": -0.5115548447065521,
+    "covariance": 3.05853748943707,
+    "prior": 7.920014039086709,
+    "curvature": 538.0119546316564,
+    "closure": 1.4731988073890534e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_2"
+    ],
+    "index": 39,
+    "h": 5e-05,
+    "native": 0.012972577678738162,
+    "prediction": -0.08733917077111442,
+    "precision": 1.6132100589058003,
+    "normalization": 0.10489646228961647,
+    "covariance": 1.7181065211954167,
+    "prior": -1.6177947709650198,
+    "curvature": 564.7911166306585,
+    "closure": 1.7805443786045316e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b1"
+    ],
+    "index": 0,
+    "h": 2.5e-05,
+    "native": 0.7454269507434219,
+    "prediction": 0.7454269530240936,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 12279.022485017776,
+    "closure": 2.280671651533339e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b3"
+    ],
+    "index": 1,
+    "h": 2.5e-05,
+    "native": -0.23377819161396474,
+    "prediction": -0.23377819452943527,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 17416.680930182338,
+    "closure": 2.9154705316614127e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b4"
+    ],
+    "index": 2,
+    "h": 2.5e-05,
+    "native": -0.1313059328822419,
+    "prediction": -0.1313059299283168,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23899.617372080684,
+    "closure": 2.9539251045207493e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b5"
+    ],
+    "index": 3,
+    "h": 2.5e-05,
+    "native": -0.12331482139416039,
+    "prediction": -0.12331481702142355,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23516.995133832097,
+    "closure": 4.372736839286517e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b6"
+    ],
+    "index": 4,
+    "h": 2.5e-05,
+    "native": 0.419036005041562,
+    "prediction": 0.4190360128369641,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 22763.0662266165,
+    "closure": 7.795402101606896e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_1"
+    ],
+    "index": 5,
+    "h": 2.5e-05,
+    "native": -0.3008130443049595,
+    "prediction": 5.449153029007762,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -5.749966074404256,
+    "curvature": 80026.67455002666,
+    "closure": 1.0915339743178265e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_3"
+    ],
+    "index": 6,
+    "h": 2.5e-05,
+    "native": -0.016247868188656867,
+    "prediction": -3.691303547096851,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 3.6750556603237783,
+    "curvature": 20473.67161139846,
+    "closure": 1.8584415784062003e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_4"
+    ],
+    "index": 7,
+    "h": 2.5e-05,
+    "native": -0.21100640879012644,
+    "prediction": 35.98742584813402,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -36.198432255218904,
+    "curvature": 21597.76631742716,
+    "closure": 1.7052457224053796e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_5"
+    ],
+    "index": 8,
+    "h": 2.5e-05,
+    "native": 0.2262062844238244,
+    "prediction": -43.03565710228414,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 43.26186335958937,
+    "curvature": 9248.408605344594,
+    "closure": 2.7118595369302056e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_6"
+    ],
+    "index": 9,
+    "h": 2.5e-05,
+    "native": -0.23481683456338942,
+    "prediction": 244.95580180568209,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -245.1906186610131,
+    "curvature": 11769.58903670311,
+    "closure": 2.0767629393958487e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m1_uncorr"
+    ],
+    "index": 10,
+    "h": 2.5e-05,
+    "native": 0.012118980521336198,
+    "prediction": 1.6124974698248895,
+    "precision": 0.1975184621178099,
+    "normalization": -0.02540549758123234,
+    "covariance": 0.17211296453657757,
+    "prior": -1.7724914397376779,
+    "curvature": 83.23113434016705,
+    "closure": 1.4102452983166813e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m2_uncorr"
+    ],
+    "index": 11,
+    "h": 2.5e-05,
+    "native": 0.0017852289602160454,
+    "prediction": 2.9447733601441044,
+    "precision": -0.12673861137081593,
+    "normalization": -0.001271801011171192,
+    "covariance": -0.12801041238198713,
+    "prior": -2.8149777057251413,
+    "curvature": 85.59436537325382,
+    "closure": 1.3076760119190567e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m3_uncorr"
+    ],
+    "index": 12,
+    "h": 2.5e-05,
+    "native": 0.002232300175819546,
+    "prediction": 3.825541190751526,
+    "precision": 0.1702205979843946,
+    "normalization": -0.2183065953431651,
+    "covariance": -0.048085997358770505,
+    "prior": -3.7752229042098406,
+    "curvature": 105.52175808697939,
+    "closure": 1.0992904808659887e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m4_uncorr"
+    ],
+    "index": 13,
+    "h": 2.5e-05,
+    "native": -0.005293914000503719,
+    "prediction": -4.237472673459884,
+    "precision": -0.26375493736790256,
+    "normalization": -0.22769403585698456,
+    "covariance": -0.4914489732248871,
+    "prior": 4.723627706084699,
+    "curvature": 120.21628208458424,
+    "closure": 2.6599568769825055e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a1"
+    ],
+    "index": 14,
+    "h": 2.5e-05,
+    "native": -0.02141310687875375,
+    "prediction": -0.021413113504650028,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 20731.16775136441,
+    "closure": 6.6258962760912254e-09
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a2"
+    ],
+    "index": 15,
+    "h": 2.5e-05,
+    "native": 0.2921403938671574,
+    "prediction": 0.29214041946744373,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 7799.861487001181,
+    "closure": 2.56002863352478e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha1"
+    ],
+    "index": 16,
+    "h": 2.5e-05,
+    "native": 0.10794869012897834,
+    "prediction": 0.773628006448547,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -0.6656792845660675,
+    "curvature": 1111.3035725429654,
+    "closure": 3.175350116180198e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha2"
+    ],
+    "index": 17,
+    "h": 2.5e-05,
+    "native": -0.026813504518941045,
+    "prediction": 2.910639211441513,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -2.937452719606881,
+    "curvature": 258.86110961437225,
+    "closure": 3.6464271602199005e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_0_uncorr"
+    ],
+    "index": 18,
+    "h": 2.5e-05,
+    "native": 0.010953699529636651,
+    "prediction": 20.796972719614587,
+    "precision": -0.4845535489646484,
+    "normalization": 1.7117056268034503,
+    "covariance": 1.2271520778388019,
+    "prior": -22.013171094954487,
+    "curvature": 213.53771444410086,
+    "closure": 2.96926572218581e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_1_uncorr"
+    ],
+    "index": 19,
+    "h": 2.5e-05,
+    "native": 0.006749978638254106,
+    "prediction": 19.094571062183718,
+    "precision": 0.078672134683999,
+    "normalization": -0.1920323120430112,
+    "covariance": -0.11336017735901219,
+    "prior": -18.97446090708854,
+    "curvature": 166.04317352175713,
+    "closure": 9.02090846466308e-10
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_2_uncorr"
+    ],
+    "index": 20,
+    "h": 2.5e-05,
+    "native": -0.019306644389871508,
+    "prediction": 11.8720004820894,
+    "precision": -0.8397360719994956,
+    "normalization": -0.49223068344872445,
+    "covariance": -1.33196675544822,
+    "prior": -10.559340382201299,
+    "curvature": 134.21813491731882,
+    "closure": 1.117024872598904e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_3_uncorr"
+    ],
+    "index": 21,
+    "h": 2.5e-05,
+    "native": -0.019264080037828535,
+    "prediction": 5.7740790425237165,
+    "precision": -0.1872720462440572,
+    "normalization": 0.3798654506681487,
+    "covariance": 0.1925934044240915,
+    "prior": -5.985936524552926,
+    "curvature": 107.42514859884977,
+    "closure": 2.4327100334176066e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_4_uncorr"
+    ],
+    "index": 22,
+    "h": 2.5e-05,
+    "native": -0.023552893253508955,
+    "prediction": 7.310564690521586,
+    "precision": -0.3666976243256065,
+    "normalization": 0.12636955943889916,
+    "covariance": -0.24032806488670733,
+    "prior": -7.09378956173623,
+    "curvature": 87.95468602329493,
+    "closure": 4.284784260732977e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_5_uncorr"
+    ],
+    "index": 23,
+    "h": 2.5e-05,
+    "native": 0.0235914922086522,
+    "prediction": -6.9383756639233125,
+    "precision": -0.05864513338669189,
+    "normalization": 0.042736610339488834,
+    "covariance": -0.015908523047203055,
+    "prior": 6.9778756738969605,
+    "curvature": 81.05416782200336,
+    "closure": 5.282207560242114e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_6_uncorr"
+    ],
+    "index": 24,
+    "h": 2.5e-05,
+    "native": 0.010648836905602366,
+    "prediction": 2.4467208725168645,
+    "precision": 0.1852593914389229,
+    "normalization": 0.06172002031235024,
+    "covariance": 0.24697941175127314,
+    "prior": -2.683051408780557,
+    "curvature": 77.76252459734678,
+    "closure": 3.8581978500928926e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_0"
+    ],
+    "index": 25,
+    "h": 2.5e-05,
+    "native": -1.989513220905792,
+    "prediction": 11.25722411063741,
+    "precision": -0.009320497382377202,
+    "normalization": -0.035606899473350495,
+    "covariance": -0.0449273968557277,
+    "prior": -13.201809945257992,
+    "curvature": 136.17973309010267,
+    "closure": 1.0570518682584407e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_1"
+    ],
+    "index": 26,
+    "h": 2.5e-05,
+    "native": 0.0008385177352465689,
+    "prediction": -0.7034036953564025,
+    "precision": -0.05929695423929867,
+    "normalization": -0.34554093872429803,
+    "covariance": -0.4048378929635967,
+    "prior": 1.1090801268665018,
+    "curvature": 114.27619028836489,
+    "closure": 2.0811256051800342e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_2"
+    ],
+    "index": 27,
+    "h": 2.5e-05,
+    "native": -0.005822948878630996,
+    "prediction": 1.7068520529389744,
+    "precision": -0.0004124128978010769,
+    "normalization": 0.025288827600888908,
+    "covariance": 0.02487641470308783,
+    "prior": -1.7375514454442964,
+    "curvature": 72.6024154573679,
+    "closure": 2.89236032902096e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_0"
+    ],
+    "index": 28,
+    "h": 2.5e-05,
+    "native": -0.039068218029569834,
+    "prediction": -6.431581902820323,
+    "precision": -0.1724972748748118,
+    "normalization": -0.26196150429314,
+    "covariance": -0.43445877916795184,
+    "prior": 6.826972438034318,
+    "curvature": 314.95874281972647,
+    "closure": 2.5924387081488476e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_1"
+    ],
+    "index": 29,
+    "h": 2.5e-05,
+    "native": 0.01716358383418992,
+    "prediction": -1.181198607969062,
+    "precision": 0.1732802656592378,
+    "normalization": 0.369489862350747,
+    "covariance": 0.5427701280099848,
+    "prior": 0.6555920862183484,
+    "curvature": 118.75235941261053,
+    "closure": 2.2425081347421383e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "index": 30,
+    "h": 2.5e-05,
+    "native": -0.32046697015175596,
+    "prediction": -7.8003234509781745,
+    "precision": 0.19741527414717597,
+    "normalization": 0.09530329407425597,
+    "covariance": 0.29271856822143194,
+    "prior": 7.187137896949025,
+    "curvature": 222.1117028966546,
+    "closure": 1.5655961860261414e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_0"
+    ],
+    "index": 31,
+    "h": 2.5e-05,
+    "native": -0.03762841515708715,
+    "prediction": -2.2757447907518937,
+    "precision": -0.34394654061374097,
+    "normalization": -0.10782401659525931,
+    "covariance": -0.4517705572090003,
+    "prior": 2.689886980533629,
+    "curvature": 308.42493288218975,
+    "closure": 4.772982187262187e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_1"
+    ],
+    "index": 32,
+    "h": 2.5e-05,
+    "native": -0.04964414983987808,
+    "prediction": -4.0233589371253125,
+    "precision": -1.2511236335091676,
+    "normalization": -0.5676216460415162,
+    "covariance": -1.8187452795506838,
+    "prior": 5.792460057705284,
+    "curvature": 315.39821065962315,
+    "closure": 9.130833866777266e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_2"
+    ],
+    "index": 33,
+    "h": 2.5e-05,
+    "native": -0.04354737029643729,
+    "prediction": 6.241562493137981,
+    "precision": -0.5019021925312896,
+    "normalization": -0.1628557947697118,
+    "covariance": -0.6647579873010014,
+    "prior": -5.620351883521835,
+    "curvature": 339.208054356277,
+    "closure": 7.388417877507436e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_0"
+    ],
+    "index": 34,
+    "h": 2.5e-05,
+    "native": 0.09377792594023049,
+    "prediction": -4.05542433781292,
+    "precision": 0.0022548083953424663,
+    "normalization": -0.055877571867313236,
+    "covariance": -0.05362276347197077,
+    "prior": 4.20282501352176,
+    "curvature": 411.6562195122242,
+    "closure": 1.3703361112504808e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "index": 35,
+    "h": 2.5e-05,
+    "native": -0.22788368369219825,
+    "prediction": -2.567988295988726,
+    "precision": 0.003995637233449683,
+    "normalization": 0.42354171455372125,
+    "covariance": 0.42753735178717095,
+    "prior": 1.912567234683138,
+    "curvature": 227.21069399267435,
+    "closure": 2.582621894120507e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_2"
+    ],
+    "index": 36,
+    "h": 2.5e-05,
+    "native": -0.08503262506565079,
+    "prediction": -0.2531546715891122,
+    "precision": 0.01816294935749575,
+    "normalization": -0.021766391000710428,
+    "covariance": -0.0036034416432146783,
+    "prior": 0.1717254559707726,
+    "curvature": 736.9177183136344,
+    "closure": 3.2195903498788425e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_0"
+    ],
+    "index": 37,
+    "h": 2.5e-05,
+    "native": 0.17722708435030654,
+    "prediction": 10.158248820194204,
+    "precision": -0.9768551624405668,
+    "normalization": -0.03024368197657168,
+    "covariance": -1.0070988444171385,
+    "prior": -8.97392289829213,
+    "curvature": 1132.1651982143521,
+    "closure": 6.865370494324452e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_1"
+    ],
+    "index": 38,
+    "h": 2.5e-05,
+    "native": 0.01747059286572039,
+    "prediction": -10.961080921672949,
+    "precision": 3.5700923247024443,
+    "normalization": -0.5115548628964461,
+    "covariance": 3.058537461805998,
+    "prior": 7.920014039086709,
+    "curvature": 538.0075890570879,
+    "closure": 1.3645961693953268e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_2"
+    ],
+    "index": 39,
+    "h": 2.5e-05,
+    "native": 0.01299529685638845,
+    "prediction": -0.08731643629860593,
+    "precision": 1.6132100548705997,
+    "normalization": 0.10489646228961647,
+    "covariance": 1.7181065171602161,
+    "prior": -1.6177947711071283,
+    "curvature": 564.7889338433743,
+    "closure": 1.2898093482149875e-08
+   }
+  ],
+  "D_unstable": [
+   "u_0_0"
+  ],
+  "E": [
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_0"
+    ],
+    "step": 2.4999999999997247e-05,
+    "before": -14926.56071432276,
+    "after": -14926.560764018035,
+    "improvement": 4.969527435605414e-05
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "bias_lens",
+     "b1"
+    ],
+    "step": -4.999999999999449e-05,
+    "before": -14926.560764018035,
+    "after": -14926.560785068277,
+    "improvement": 2.10502421396086e-05
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "step": 0.00019999999999997797,
+    "before": -14926.560785068277,
+    "after": -14926.560831001283,
+    "improvement": 4.5933005822007544e-05
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "step": 9.999999999998899e-05,
+    "before": -14926.560831001283,
+    "after": -14926.560852646326,
+    "improvement": 2.1645042579621077e-05
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_0"
+    ],
+    "step": -0.00019999999999997797,
+    "before": -14926.560852646326,
+    "after": -14926.560865393607,
+    "improvement": 1.274728128919378e-05
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "bias_lens",
+     "b1"
+    ],
+    "step": -6.249999999985434e-06,
+    "before": -14926.560865393607,
+    "after": -14926.560865852241,
+    "improvement": 4.586345312418416e-07
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "step": -2.5000000000052758e-05,
+    "before": -14926.560865852241,
+    "after": -14926.560872802882,
+    "improvement": 6.950640454306267e-06
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "step": 2.5000000000052758e-05,
+    "before": -14926.560872802882,
+    "after": -14926.560877838781,
+    "improvement": 5.035899448557757e-06
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_0"
+    ],
+    "step": 4.999999999999449e-05,
+    "before": -14926.560877838781,
+    "after": -14926.560878899205,
+    "improvement": 1.0604235285427421e-06
+   }
+  ],
+  "chi2": 652.6247434155975,
+  "logdet": -15594.194653993618,
+  "prior": 15.009031678815084,
+  "F": {
+   "objective": -14926.560878899205,
+   "coarse": 1.2374838297546376,
+   "fine": 1.2114802302676253,
+   "stability": 0.7121992348402273,
+   "stable_coordinates": 39,
+   "closure": 5.7730190405891335e-08,
+   "met": false,
+   "trial_coordinate": "bias_lens/b6",
+   "trial_objective": -14926.560908086978,
+   "trial_change": -2.9187773179728538e-05,
+   "cold_repeat_error": 0,
+   "records": 80,
+   "evaluations": 167,
+   "trial_step": -5e-05
+  }
+ },
+ "scalar_fixed_mass": {
+  "historical": -14928.209871777177,
+  "historical_reference": -14928.209875423925,
+  "warm": -14928.224142837322,
+  "D": [
+   {
+    "coordinate": [
+     "bias_lens",
+     "b1"
+    ],
+    "index": 0,
+    "h": 5e-05,
+    "native": -0.09485554983257316,
+    "prediction": -0.09485554376840355,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 12045.032781315967,
+    "closure": 6.064169610908721e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b3"
+    ],
+    "index": 1,
+    "h": 5e-05,
+    "native": 0.009478353604208678,
+    "prediction": 0.009478351236168692,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 17299.051978625357,
+    "closure": 2.368039986322401e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b4"
+    ],
+    "index": 2,
+    "h": 5e-05,
+    "native": 0.06565698640770279,
+    "prediction": 0.06565699329217978,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23793.7863857951,
+    "closure": 6.884476988489041e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b5"
+    ],
+    "index": 3,
+    "h": 5e-05,
+    "native": -0.44758498916053213,
+    "prediction": -0.4475849909590579,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23459.742806153372,
+    "closure": 1.7985257727559656e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b6"
+    ],
+    "index": 4,
+    "h": 5e-05,
+    "native": 0.5360237082641106,
+    "prediction": 0.5360236993805025,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 22782.265295973048,
+    "closure": 8.883608071386107e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_1"
+    ],
+    "index": 5,
+    "h": 5e-05,
+    "native": 0.1522970705991611,
+    "prediction": 5.371377387680697,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -5.219080306773094,
+    "curvature": 80026.16523299366,
+    "closure": 1.0308442099926651e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_3"
+    ],
+    "index": 6,
+    "h": 5e-05,
+    "native": -0.006052468961570412,
+    "prediction": -2.524654677169309,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 2.518602224483857,
+    "curvature": 20459.63774435222,
+    "closure": 1.627611823096231e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_4"
+    ],
+    "index": 7,
+    "h": 5e-05,
+    "native": 0.1598778908373788,
+    "prediction": 37.09890503527048,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -36.93902716406683,
+    "curvature": 21548.573567997664,
+    "closure": 1.9633731085377804e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_5"
+    ],
+    "index": 8,
+    "h": 5e-05,
+    "native": -0.08666400390211493,
+    "prediction": -40.90311801737877,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 40.81645400717093,
+    "curvature": 9144.729119725525,
+    "closure": 6.305725719357724e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_6"
+    ],
+    "index": 9,
+    "h": 5e-05,
+    "native": 0.1336366949544754,
+    "prediction": 242.09712851457465,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -241.96349183753796,
+    "curvature": 11614.361574174836,
+    "closure": 1.7917784589371877e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m1_uncorr"
+    ],
+    "index": 10,
+    "h": 5e-05,
+    "native": -0.007488524715881795,
+    "prediction": 2.3804140104850475,
+    "precision": 0.17878053795161192,
+    "normalization": -0.025317440304206684,
+    "covariance": 0.15346309764740523,
+    "prior": -2.5413656263140183,
+    "curvature": 83.00849003717303,
+    "closure": 6.5343161992359455e-09
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m2_uncorr"
+    ],
+    "index": 11,
+    "h": 5e-05,
+    "native": -0.011619376891758293,
+    "prediction": 2.731527250966618,
+    "precision": -0.12429419153141964,
+    "normalization": -0.0009619361662771553,
+    "covariance": -0.12525612769769678,
+    "prior": -2.617890516347643,
+    "curvature": 85.33097570762038,
+    "closure": 1.6186963325282022e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m3_uncorr"
+    ],
+    "index": 12,
+    "h": 5e-05,
+    "native": 0.005069759936304763,
+    "prediction": 2.6870005680599043,
+    "precision": 0.17489589364409042,
+    "normalization": -0.21579609892796725,
+    "covariance": -0.040900205283876834,
+    "prior": -2.6410305977719872,
+    "curvature": 104.82253856025636,
+    "closure": 5.067735564523446e-09
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m4_uncorr"
+    ],
+    "index": 13,
+    "h": 5e-05,
+    "native": 0.014601173461414874,
+    "prediction": -5.885415865789284,
+    "precision": -0.2291865206124613,
+    "normalization": -0.22447675291914493,
+    "covariance": -0.45366327353160624,
+    "prior": 6.353680296342645,
+    "curvature": 119.0885086543858,
+    "closure": 1.6439659411560115e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a1"
+    ],
+    "index": 14,
+    "h": 5e-05,
+    "native": -0.5557484473683871,
+    "prediction": -0.5557484416824536,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 20851.902081631124,
+    "closure": 5.685933501808904e-09
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a2"
+    ],
+    "index": 15,
+    "h": 5e-05,
+    "native": 0.37080890251672827,
+    "prediction": 0.3708088974507291,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 7852.698763599619,
+    "closure": 5.065999175712932e-09
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha1"
+    ],
+    "index": 16,
+    "h": 5e-05,
+    "native": -0.05532154318643734,
+    "prediction": 0.6342391997385164,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -0.6895607545231996,
+    "curvature": 1145.0640158727765,
+    "closure": 1.1598245919230976e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha2"
+    ],
+    "index": 17,
+    "h": 5e-05,
+    "native": 0.03101402398897335,
+    "prediction": 2.6759519923810657,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -2.6449379845416843,
+    "curvature": 284.2964022420347,
+    "closure": 1.614959188600551e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_0_uncorr"
+    ],
+    "index": 18,
+    "h": 5e-05,
+    "native": 0.02180511728511192,
+    "prediction": 17.084671290295496,
+    "precision": -0.49397670266858473,
+    "normalization": 1.692204696155386,
+    "covariance": 1.1982279934868014,
+    "prior": -18.261094181326598,
+    "curvature": 210.46653273515403,
+    "closure": 1.482941414110428e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_1_uncorr"
+    ],
+    "index": 19,
+    "h": 5e-05,
+    "native": -0.0030344745027832687,
+    "prediction": 17.922161981956098,
+    "precision": 0.082446560627598,
+    "normalization": -0.1880235504359007,
+    "covariance": -0.10557698980830268,
+    "prior": -17.819619477137394,
+    "curvature": 163.96661521866918,
+    "closure": 1.0486814971955027e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_2_uncorr"
+    ],
+    "index": 20,
+    "h": 5e-05,
+    "native": -0.013351218512980267,
+    "prediction": 13.739876643406499,
+    "precision": -0.7678993144193748,
+    "normalization": -0.4858950887864921,
+    "covariance": -1.253794403205867,
+    "prior": -12.49943346763871,
+    "curvature": 132.72438081912696,
+    "closure": 8.925097105816349e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_3_uncorr"
+    ],
+    "index": 21,
+    "h": 5e-05,
+    "native": 0.01473368683946319,
+    "prediction": 4.46930974121824,
+    "precision": -0.06954849405577412,
+    "normalization": 0.3761749030672945,
+    "covariance": 0.3066264090115204,
+    "prior": -4.761202444285573,
+    "curvature": 106.55858204700053,
+    "closure": 1.910472402499863e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_4_uncorr"
+    ],
+    "index": 22,
+    "h": 5e-05,
+    "native": 0.004073081072419882,
+    "prediction": 6.978017954523478,
+    "precision": -0.37653533897738856,
+    "normalization": 0.12535456335172057,
+    "covariance": -0.251180775625668,
+    "prior": -6.7227640944622635,
+    "curvature": 87.6520061865449,
+    "closure": 3.363126666044991e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_5_uncorr"
+    ],
+    "index": 23,
+    "h": 5e-05,
+    "native": -0.0158262082550209,
+    "prediction": -7.2439371124995455,
+    "precision": -0.04177127723662272,
+    "normalization": 0.04258563421899453,
+    "covariance": 0.0008143569823718111,
+    "prior": 7.227296551945983,
+    "curvature": 80.87008609436452,
+    "closure": 4.683830212570683e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_6_uncorr"
+    ],
+    "index": 24,
+    "h": 5e-05,
+    "native": 0.0008620190783403814,
+    "prediction": 2.6886228963483205,
+    "precision": 0.1806835306581402,
+    "normalization": 0.060443599068094045,
+    "covariance": 0.24112712972623424,
+    "prior": -2.9288880092792624,
+    "curvature": 77.66357157379389,
+    "closure": 2.283047972895247e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_0"
+    ],
+    "index": 25,
+    "h": 5e-05,
+    "native": -0.20656023480114527,
+    "prediction": 13.032656258510043,
+    "precision": 0.0004816724842573232,
+    "normalization": -0.0402624937123619,
+    "covariance": -0.03978082122810458,
+    "prior": -13.199435676654048,
+    "curvature": 44212.70787133835,
+    "closure": 4.57096405170887e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_1"
+    ],
+    "index": 26,
+    "h": 5e-05,
+    "native": 0.014605884643970057,
+    "prediction": -0.3962770976274964,
+    "precision": 0.002581726153396818,
+    "normalization": -0.3438430212554522,
+    "covariance": -0.3412612951020554,
+    "prior": 0.7521442819324875,
+    "curvature": 113.43727237544954,
+    "closure": 4.558965649437141e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_2"
+    ],
+    "index": 27,
+    "h": 5e-05,
+    "native": 0.00034617187338881195,
+    "prediction": 1.6929530353230406,
+    "precision": 1.7730838947434273e-05,
+    "normalization": 0.02523518560337834,
+    "covariance": 0.025252916442325773,
+    "prior": -1.7178597933309447,
+    "curvature": 84.71033652313054,
+    "closure": 1.343896705030545e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_0"
+    ],
+    "index": 28,
+    "h": 5e-05,
+    "native": 0.012836717360187322,
+    "prediction": -6.129070586940088,
+    "precision": -0.11113454150554491,
+    "normalization": -0.259182106674416,
+    "covariance": -0.3703166481799609,
+    "prior": 6.512223954047158,
+    "curvature": 350.40138754993677,
+    "closure": 1.5669217034997018e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_1"
+    ],
+    "index": 29,
+    "h": 5e-05,
+    "native": -0.0187265504791867,
+    "prediction": -1.1382562741437665,
+    "precision": 0.1106980767707823,
+    "normalization": 0.36595693018171005,
+    "covariance": 0.47665500695249235,
+    "prior": 0.6428747248321542,
+    "curvature": 133.10564099811018,
+    "closure": 8.12006684114408e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "index": 30,
+    "h": 5e-05,
+    "native": 0.11961275959038176,
+    "prediction": -7.288188468322399,
+    "precision": 0.11849814824394397,
+    "normalization": 0.08686378350830637,
+    "covariance": 0.20536193175225034,
+    "prior": 7.202439275744155,
+    "curvature": 4651.968629332259,
+    "closure": 2.041637614524916e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_0"
+    ],
+    "index": 31,
+    "h": 5e-05,
+    "native": 0.017464008124079555,
+    "prediction": -2.0457201636474274,
+    "precision": -0.37275572744055396,
+    "normalization": -0.10570031008683145,
+    "covariance": -0.4784560375273854,
+    "prior": 2.5416402024802665,
+    "curvature": 276.995706371963,
+    "closure": 6.8186256640956344e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_1"
+    ],
+    "index": 32,
+    "h": 5e-05,
+    "native": 0.06065645720809698,
+    "prediction": -4.1675739361040804,
+    "precision": -1.4398984168423337,
+    "normalization": -0.5918558599660173,
+    "covariance": -2.0317542768083507,
+    "prior": 6.259984686209918,
+    "curvature": 295.8797267638147,
+    "closure": 1.6089390264539816e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_2"
+    ],
+    "index": 33,
+    "h": 5e-05,
+    "native": 0.05373896783567034,
+    "prediction": 6.549128766890779,
+    "precision": -0.53997305190326,
+    "normalization": -0.15890645954641514,
+    "covariance": -0.6988795114496751,
+    "prior": -5.796510286586454,
+    "curvature": 343.59036362729967,
+    "closure": 1.018979567390943e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_0"
+    ],
+    "index": 34,
+    "h": 5e-05,
+    "native": -1.5723371325293556,
+    "prediction": -5.735602194532427,
+    "precision": 0.003139006800840437,
+    "normalization": -0.054399097280111164,
+    "covariance": -0.05126009047927073,
+    "prior": 4.214525155816773,
+    "curvature": 63658.82727550343,
+    "closure": 3.3344313976613194e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "index": 35,
+    "h": 5e-05,
+    "native": 1.629009457246866,
+    "prediction": -1.5781139126976345,
+    "precision": 0.009109829458354174,
+    "normalization": 0.533837519469671,
+    "covariance": 0.5429473489280251,
+    "prior": 2.6641760237566814,
+    "curvature": 64608.71227318421,
+    "closure": 2.740206062057382e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_2"
+    ],
+    "index": 36,
+    "h": 5e-05,
+    "native": 1.557065588713158,
+    "prediction": 1.2363459517871427,
+    "precision": 0.028406998964348062,
+    "normalization": -0.022509175323648378,
+    "covariance": 0.005897823640699684,
+    "prior": 0.31482181441333523,
+    "curvature": 62721.270660404116,
+    "closure": 1.1280196776652929e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_0"
+    ],
+    "index": 37,
+    "h": 5e-05,
+    "native": 0.07560067388112657,
+    "prediction": 10.53095912498103,
+    "precision": -0.9485739313602635,
+    "normalization": -0.03220873622922227,
+    "covariance": -0.9807826675894857,
+    "prior": -9.474575782775219,
+    "curvature": 1137.5574104022235,
+    "closure": 7.351985686909757e-10
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_1"
+    ],
+    "index": 38,
+    "h": 5e-05,
+    "native": -0.005668916855938733,
+    "prediction": -10.558356081444984,
+    "precision": 3.4543647600621625,
+    "normalization": -0.5006587343814317,
+    "covariance": 2.953706025680731,
+    "prior": 7.59898113727786,
+    "curvature": 468.1947757489979,
+    "closure": 1.6304539940392715e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_2"
+    ],
+    "index": 39,
+    "h": 5e-05,
+    "native": -0.007145827112253755,
+    "prediction": 0.4444586462791919,
+    "precision": 1.5619723919782385,
+    "normalization": 0.1054311178450007,
+    "covariance": 1.6674035098232391,
+    "prior": -2.1190079894495284,
+    "curvature": 492.32039600610733,
+    "closure": 6.234843752395136e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b1"
+    ],
+    "index": 0,
+    "h": 2.5e-05,
+    "native": -0.09487266652286053,
+    "prediction": -0.09487264982737997,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 12045.03932967782,
+    "closure": 1.6695480553607922e-08
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b3"
+    ],
+    "index": 1,
+    "h": 2.5e-05,
+    "native": 0.009459181455895305,
+    "prediction": 0.00945916564540994,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 17299.054889008403,
+    "closure": 1.5810485365364002e-08
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b4"
+    ],
+    "index": 2,
+    "h": 2.5e-05,
+    "native": 0.06563132046721876,
+    "prediction": 0.0656313083202349,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23793.79002377391,
+    "closure": 1.2146983863203786e-08
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b5"
+    ],
+    "index": 3,
+    "h": 2.5e-05,
+    "native": -0.4476114554563537,
+    "prediction": -0.44761146068162816,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 23459.74207855761,
+    "closure": 5.225274435360916e-09
+   },
+   {
+    "coordinate": [
+     "bias_lens",
+     "b6"
+    ],
+    "index": 4,
+    "h": 2.5e-05,
+    "native": 0.5360011346056126,
+    "prediction": 0.5360011436022699,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 22782.26602356881,
+    "closure": 8.99665730802468e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_1"
+    ],
+    "index": 5,
+    "h": 2.5e-05,
+    "native": 0.1522970705991611,
+    "prediction": 5.371377387519516,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -5.2190803069152025,
+    "curvature": 80026.16814337671,
+    "closure": 1.000515226223797e-08
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_3"
+    ],
+    "index": 6,
+    "h": 2.5e-05,
+    "native": -0.006052432581782341,
+    "prediction": -2.5246546653335713,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 2.518602224483857,
+    "curvature": 20459.643565118313,
+    "closure": 8.267932116723387e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_4"
+    ],
+    "index": 7,
+    "h": 2.5e-05,
+    "native": 0.1598778908373788,
+    "prediction": 37.09890504837327,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -36.93902716406683,
+    "curvature": 21548.58084395528,
+    "closure": 6.530939344884246e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_5"
+    ],
+    "index": 8,
+    "h": 2.5e-05,
+    "native": -0.08666400390211493,
+    "prediction": -40.903118003254676,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 40.81645400731304,
+    "curvature": 9144.732030108571,
+    "closure": 7.960480274959991e-09
+   },
+   {
+    "coordinate": [
+     "mag_alpha_lens",
+     "alpha_6"
+    ],
+    "index": 9,
+    "h": 2.5e-05,
+    "native": 0.13363667676458135,
+    "prediction": 242.0971284903687,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -241.9634918382485,
+    "curvature": 11614.36375696212,
+    "closure": 2.4644378981975024e-08
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m1_uncorr"
+    ],
+    "index": 10,
+    "h": 2.5e-05,
+    "native": -0.007488524715881795,
+    "prediction": 2.3804140182214404,
+    "precision": 0.1787805387913066,
+    "normalization": -0.02531745849410072,
+    "covariance": 0.15346308029720587,
+    "prior": -2.5413656263140183,
+    "curvature": 83.0070348456502,
+    "closure": 3.079490440427435e-09
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m2_uncorr"
+    ],
+    "index": 11,
+    "h": 2.5e-05,
+    "native": -0.011619413271546364,
+    "prediction": 2.731527253079566,
+    "precision": -0.12429419135361709,
+    "normalization": -0.0009619543561711907,
+    "covariance": -0.12525614570978827,
+    "prior": -2.6178905162055344,
+    "curvature": 85.33243089914322,
+    "closure": 4.435789513479449e-09
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m3_uncorr"
+    ],
+    "index": 12,
+    "h": 2.5e-05,
+    "native": 0.005069778126198798,
+    "prediction": 2.687000588628088,
+    "precision": 0.17489589265536215,
+    "normalization": -0.21579609892796725,
+    "covariance": -0.0409002062726051,
+    "prior": -2.6410305977719872,
+    "curvature": 104.82326615601778,
+    "closure": 6.4572969193932295e-09
+   },
+   {
+    "coordinate": [
+     "shear_calibration_parameters",
+     "m4_uncorr"
+    ],
+    "index": 13,
+    "h": 2.5e-05,
+    "native": 0.014601173461414874,
+    "prediction": -5.885415835863775,
+    "precision": -0.22918651988581384,
+    "normalization": -0.22447675291914493,
+    "covariance": -0.4536632728049588,
+    "prior": 6.353680296058428,
+    "curvature": 119.08705346286297,
+    "closure": 1.392827986279599e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a1"
+    ],
+    "index": 14,
+    "h": 2.5e-05,
+    "native": -0.5557461554417387,
+    "prediction": -0.5557461510861685,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 20851.90499201417,
+    "closure": 4.355570126790553e-09
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a2"
+    ],
+    "index": 15,
+    "h": 2.5e-05,
+    "native": 0.3708184522110969,
+    "prediction": 0.37081845945516534,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": 0.0,
+    "curvature": 7852.702401578426,
+    "closure": 7.244068456202513e-09
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha1"
+    ],
+    "index": 16,
+    "h": 2.5e-05,
+    "native": -0.05532467184821144,
+    "prediction": 0.6342361012776223,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -0.6895607543810911,
+    "curvature": 1145.0640158727765,
+    "closure": 1.8744742646958912e-08
+   },
+   {
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "alpha2"
+    ],
+    "index": 17,
+    "h": 2.5e-05,
+    "native": 0.031013332773000002,
+    "prediction": 2.675951357860825,
+    "precision": 0.0,
+    "normalization": 0.0,
+    "covariance": 0.0,
+    "prior": -2.6449379845416843,
+    "curvature": 284.2978574335575,
+    "closure": 4.054614066717477e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_0_uncorr"
+    ],
+    "index": 18,
+    "h": 2.5e-05,
+    "native": 0.021805099095217884,
+    "prediction": 17.084671282331364,
+    "precision": -0.4939767000220797,
+    "normalization": 1.692204677965492,
+    "covariance": 1.1982279779434122,
+    "prior": -18.261094181468707,
+    "curvature": 210.46726033091545,
+    "closure": 2.0289149915697635e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_1_uncorr"
+    ],
+    "index": 19,
+    "h": 2.5e-05,
+    "native": -0.0030345108825713396,
+    "prediction": 17.922161970910892,
+    "precision": 0.08244655998077483,
+    "normalization": -0.18802358681568876,
+    "covariance": -0.10557702683491393,
+    "prior": -17.819619476995285,
+    "curvature": 163.96516002714634,
+    "closure": 2.203673687972696e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_2_uncorr"
+    ],
+    "index": 20,
+    "h": 2.5e-05,
+    "native": -0.013351273082662374,
+    "prediction": 13.739876631595171,
+    "precision": -0.7678993159892873,
+    "normalization": -0.48589510697638616,
+    "covariance": -1.2537944229656734,
+    "prior": -12.499433467780818,
+    "curvature": 132.7221980318427,
+    "closure": 1.3931341413808696e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_3_uncorr"
+    ],
+    "index": 21,
+    "h": 2.5e-05,
+    "native": 0.014733741409145296,
+    "prediction": 4.469309776246696,
+    "precision": -0.06954849349865984,
+    "normalization": 0.3761749030672945,
+    "covariance": 0.3066264095686347,
+    "prior": -4.761202444285573,
+    "curvature": 106.56076483428478,
+    "closure": 1.206128530384376e-10
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_4_uncorr"
+    ],
+    "index": 22,
+    "h": 2.5e-05,
+    "native": 0.004073081072419882,
+    "prediction": 6.978017955441754,
+    "precision": -0.37653533905727943,
+    "normalization": 0.12535456335172057,
+    "covariance": -0.25118077570555886,
+    "prior": -6.722764094604372,
+    "curvature": 87.65491656959057,
+    "closure": 4.059402591849448e-09
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_5_uncorr"
+    ],
+    "index": 23,
+    "h": 2.5e-05,
+    "native": -0.015826190065126866,
+    "prediction": -7.243937104167156,
+    "precision": -0.04177127647865059,
+    "normalization": 0.0425856705987826,
+    "covariance": 0.0008143941201320115,
+    "prior": 7.227296551945983,
+    "curvature": 80.87081369012594,
+    "closure": 3.196408648875604e-08
+   },
+   {
+    "coordinate": [
+     "source_photoz_u",
+     "u_6_uncorr"
+    ],
+    "index": 24,
+    "h": 2.5e-05,
+    "native": 0.0008619826985523105,
+    "prediction": 2.688622889472907,
+    "precision": 0.18068353031260315,
+    "normalization": 0.060443562688305974,
+    "covariance": 0.24112709300090912,
+    "prior": -2.928888009421371,
+    "curvature": 77.66648195683956,
+    "closure": 9.646107024252615e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_0"
+    ],
+    "index": 25,
+    "h": 2.5e-05,
+    "native": -0.002013148332480341,
+    "prediction": 13.237830274123558,
+    "precision": 0.0004891929723537077,
+    "normalization": -0.04089699359610677,
+    "covariance": -0.04040780062375306,
+    "prior": -13.199435676654048,
+    "curvature": 71892.180130817,
+    "closure": 5.4821761352741305e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_1"
+    ],
+    "index": 26,
+    "h": 2.5e-05,
+    "native": 0.014605830074287951,
+    "prediction": -0.3962771237172289,
+    "precision": 0.0025817225482335773,
+    "normalization": -0.3438430212554522,
+    "covariance": -0.3412612987072186,
+    "prior": 0.7521442819324875,
+    "curvature": 113.44091035425663,
+    "closure": 2.9433752102292488e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_2"
+    ],
+    "index": 27,
+    "h": 2.5e-05,
+    "native": 0.0003487730282358825,
+    "prediction": 1.6929556616839927,
+    "precision": 1.7731626219232113e-05,
+    "normalization": 0.025235167413484305,
+    "covariance": 0.025252899039703538,
+    "prior": -1.7178597934730533,
+    "curvature": 84.61938705295324,
+    "closure": 5.777592848588142e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_0"
+    ],
+    "index": 28,
+    "h": 2.5e-05,
+    "native": 0.012836389942094684,
+    "prediction": -6.129070884723443,
+    "precision": -0.11113454338471634,
+    "normalization": -0.25918212486431,
+    "covariance": -0.37031666824902637,
+    "prior": 6.512223954189267,
+    "curvature": 350.3984771668911,
+    "closure": 1.1274702060859454e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_1"
+    ],
+    "index": 29,
+    "h": 2.5e-05,
+    "native": -0.018726132111623883,
+    "prediction": -1.1382558544941528,
+    "precision": 0.11069807963649977,
+    "normalization": 0.365956911991816,
+    "covariance": 0.4766549916283158,
+    "prior": 0.6428747249742628,
+    "curvature": 133.10927897691727,
+    "closure": 5.779950296158631e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "index": 30,
+    "h": 2.5e-05,
+    "native": 0.22822434402769431,
+    "prediction": -7.1764343448481975,
+    "precision": 0.11668477613856693,
+    "normalization": 0.08553462976124138,
+    "covariance": 0.2022194058998083,
+    "prior": 7.202439275886263,
+    "curvature": 309.39991120249033,
+    "closure": 7.089820286410031e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_0"
+    ],
+    "index": 31,
+    "h": 2.5e-05,
+    "native": 0.017462371033616364,
+    "prediction": -2.045721803822598,
+    "precision": -0.372755727280323,
+    "normalization": -0.10570031008683145,
+    "covariance": -0.4784560373671545,
+    "prior": 2.5416402024802665,
+    "curvature": 276.9986167550087,
+    "closure": 9.743102324932806e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_1"
+    ],
+    "index": 32,
+    "h": 2.5e-05,
+    "native": 0.060622442106250674,
+    "prediction": -4.167607965854538,
+    "precision": -1.4398984182392416,
+    "normalization": -0.5918558599660173,
+    "covariance": -2.031754278205259,
+    "prior": 6.259984686209918,
+    "curvature": 295.8957338705659,
+    "closure": 4.3870684862667986e-11
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_3_2"
+    ],
+    "index": 33,
+    "h": 2.5e-05,
+    "native": 0.05368881829781458,
+    "prediction": 6.549078637866233,
+    "precision": -0.5399730458625391,
+    "normalization": -0.15890647773630917,
+    "covariance": -0.6988795235988483,
+    "prior": -5.796510286586454,
+    "curvature": 343.6318365857005,
+    "closure": 9.383116506000988e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_0"
+    ],
+    "index": 34,
+    "h": 2.5e-05,
+    "native": -3.10888237436302,
+    "prediction": -7.272147469415008,
+    "precision": 0.0031390069856618414,
+    "normalization": -0.054399097280111164,
+    "covariance": -0.05126009029444932,
+    "prior": 4.214525155816773,
+    "curvature": 249786.36647574604,
+    "closure": 2.952966404734525e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "index": 35,
+    "h": 2.5e-05,
+    "native": 3.164892114000395,
+    "prediction": -0.04223131962026976,
+    "precision": 0.00910983921771557,
+    "normalization": 0.533837519469671,
+    "covariance": 0.5429473586873865,
+    "prior": 2.6641760234724643,
+    "curvature": 251869.3800084293,
+    "closure": 5.146081383244905e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_2"
+    ],
+    "index": 36,
+    "h": 2.5e-05,
+    "native": 1.5438601622008719,
+    "prediction": 1.2231405544351446,
+    "precision": 0.028407007916016917,
+    "normalization": -0.022509193513542414,
+    "covariance": 0.005897814402474503,
+    "prior": 0.31482181441333523,
+    "curvature": 124180.80295901746,
+    "closure": 2.1050082565921002e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_0"
+    ],
+    "index": 37,
+    "h": 2.5e-05,
+    "native": 0.0756003282731399,
+    "prediction": 10.530958753786924,
+    "precision": -0.948573931465318,
+    "normalization": -0.03220873622922227,
+    "covariance": -0.9807826676945403,
+    "prior": -9.47457578263311,
+    "curvature": 1137.5639587640762,
+    "closure": 2.481386651709272e-08
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_1"
+    ],
+    "index": 38,
+    "h": 2.5e-05,
+    "native": -0.00567953975405544,
+    "prediction": -10.55836667453302,
+    "precision": 3.4543647531369936,
+    "normalization": -0.5006587525713257,
+    "covariance": 2.953706000565668,
+    "prior": 7.59898113727786,
+    "curvature": 468.1933205574751,
+    "closure": 3.064564602084374e-09
+   },
+   {
+    "coordinate": [
+     "lens_photoz_u",
+     "u_5_2"
+    ],
+    "index": 39,
+    "h": 2.5e-05,
+    "native": -0.00715710484655574,
+    "prediction": 0.4444473487587487,
+    "precision": 1.561972389772806,
+    "normalization": 0.10543113603489473,
+    "covariance": 1.6674035258077007,
+    "prior": -2.1190079894495284,
+    "curvature": 492.323306389153,
+    "closure": 1.0036523168110989e-08
+   }
+  ],
+  "D_unstable": [
+   "u_0_0",
+   "u_2_2",
+   "u_4_0",
+   "u_4_1"
+  ],
+  "E": [
+   {
+    "sweep": 0,
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a2"
+    ],
+    "step": -4.999999999999449e-05,
+    "before": -14928.224142837322,
+    "after": -14928.224151561893,
+    "improvement": 8.72457167133689e-06
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a1"
+    ],
+    "step": 4.999999999999449e-05,
+    "before": -14928.224151561893,
+    "after": -14928.224181327432,
+    "improvement": 2.9765538783976808e-05
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "bias_lens",
+     "b6"
+    ],
+    "step": -2.5000000000052758e-05,
+    "before": -14928.224181327432,
+    "after": -14928.224187711625,
+    "improvement": 6.384192602126859e-06
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "step": -2.5000000000052758e-05,
+    "before": -14928.224187711625,
+    "after": -14928.224193267682,
+    "improvement": 5.55605765839573e-06
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_0_0"
+    ],
+    "step": -6.249999999985434e-06,
+    "before": -14928.224193267682,
+    "after": -14928.224198864658,
+    "improvement": 5.596975825028494e-06
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "step": -9.999999999998899e-05,
+    "before": -14928.224198864658,
+    "after": -14928.224199571938,
+    "improvement": 7.072794687701389e-07
+   },
+   {
+    "sweep": 0,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_2"
+    ],
+    "step": 4.999999999999449e-05,
+    "before": -14928.224199571938,
+    "after": -14928.224200149058,
+    "improvement": 5.771198630100116e-07
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a2"
+    ],
+    "step": -4.999999999999449e-05,
+    "before": -14928.224200149058,
+    "after": -14928.224217461991,
+    "improvement": 1.7312933778157458e-05
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "intrinsic_alignment_parameters",
+     "a1"
+    ],
+    "step": 2.4999999999997247e-05,
+    "before": -14928.224217461991,
+    "after": -14928.224226672355,
+    "improvement": 9.21036371437367e-06
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_2_2"
+    ],
+    "step": -6.249999999985434e-06,
+    "before": -14928.224226672355,
+    "after": -14928.22422803005,
+    "improvement": 1.3576955097960308e-06
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_0"
+    ],
+    "step": -4.999999999999449e-05,
+    "before": -14928.22422803005,
+    "after": -14928.224228796073,
+    "improvement": 7.660219125682488e-07
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_1"
+    ],
+    "step": -1.2499999999970868e-05,
+    "before": -14928.224228796073,
+    "after": -14928.22422881818,
+    "improvement": 2.210799721069634e-08
+   },
+   {
+    "sweep": 1,
+    "coordinate": [
+     "lens_photoz_u",
+     "u_4_2"
+    ],
+    "step": 2.5000000000052758e-05,
+    "before": -14928.22422881818,
+    "after": -14928.22422896499,
+    "improvement": 1.4680881577078253e-07
+   }
+  ],
+  "chi2": 651.8884389391013,
+  "logdet": -15594.010043561631,
+  "prior": 13.89737565754104,
+  "F": {
+   "objective": -14928.22422896499,
+   "coarse": 0.46316912630572915,
+   "fine": 0.46319564717123285,
+   "stability": 0.041277908167103305,
+   "stable_coordinates": 40,
+   "closure": 4.737600534099329e-08,
+   "met": true,
+   "trial_coordinate": "intrinsic_alignment_parameters/a2",
+   "trial_objective": -14928.22424064893,
+   "trial_change": -1.168394010164775e-05,
+   "cold_repeat_error": 0,
+   "records": 80,
+   "evaluations": 167,
+   "trial_step": -5e-05
+  }
+ }
+}
