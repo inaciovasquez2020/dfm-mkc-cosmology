@@ -1,0 +1,139 @@
+name: DES Y6 bounded nuisance profile
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/des_y6_nuisance_profile_20261213/**'
+      - '.github/workflows/des-y6-nuisance-profile-20261213.yml'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nuisance-profile:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [lcdm, scalar_fixed_mass]
+    runs-on: ubuntu-latest
+    timeout-minutes: 145
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GSL_LIB: /usr/lib/x86_64-linux-gnu
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cosmosis-developers/cosmosis-standard-library
+          ref: a51c641cbd028f6d71629bd4072d2d0f6c6901c7
+          path: official-des
+          persist-credentials: false
+          sparse-checkout: |
+            examples/desy6
+            likelihood/des-y6/3x2pt
+            utility/consistency
+            utility/bbn_consistency
+            boltzmann/camb
+            structure/fast_pt
+            number_density/load_nz_fits
+            number_density/correlated_priors
+            number_density/photoz_uz
+            intrinsic_alignments/tatt
+            structure/projection
+            structure/magnification
+            shear/add_intrinsic
+            shear/cl_to_xi_fullsky
+            shear/shear_bias
+            shear/point_mass
+            likelihood/2pt
+      - uses: actions/checkout@v4
+        with:
+          repository: cmbant/CAMB
+          ref: 53c1f1c0208f75223cf3da2b163187deb7310f42
+          path: upstream-camb
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install bounded official pipeline environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgsl-dev libfftw3-dev libopenmpi-dev openmpi-bin libopenblas-dev libcfitsio-dev swig gfortran
+          python -m pip install --timeout 20 --retries 1 numpy==2.4.0 scipy==1.17.0 sympy==1.14.0 packaging==25.0 setuptools==80.9.0 wheel==0.45.1 astropy==7.2.0 cosmosis==3.27.1 pyspk==2.0.1 "git+https://github.com/joezuntz/FAST-PT.git@0096734038f08498320e1331fa3e2438ca8b1daf"
+          mkdir "$RUNNER_TEMP/dfm-observation-receipts"
+          python -m pip freeze > "$RUNNER_TEMP/dfm-observation-receipts/environment.txt"
+          df -h .
+      - name: Compile candidate and run synthetic active-block controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=research/certificates/des_y6_nuisance_profile_20261213
+          python -m py_compile "$D/profile.py" "$D/active_block.py" "$D/test_active_block.py"
+          python "$D/test_active_block.py" | tee "$RUNNER_TEMP/dfm-observation-receipts/active-block-selftest.log"
+      - name: Audit authenticated FITS data and pipeline source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile research/certificates/des_y6_3x2pt_frozen_20261213/run.py
+          python research/certificates/des_y6_3x2pt_frozen_20261213/run.py audit --library official-des --output "$RUNNER_TEMP/dfm-observation-receipts"
+      - name: Recover exact archived CAMB patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream-camb rev-parse HEAD)" = 53c1f1c0208f75223cf3da2b163187deb7310f42
+          test "$(git -C upstream-camb/forutils rev-parse HEAD)" = 841f06d5356877e90437f94b2d976dd98f7f923c
+          test -z "$(git -C upstream-camb status --porcelain)"
+          echo '5610e5c8e6b1994b933f4ff9a37571146c5cbd29fe372b2bd67bb6f152913b03  research/certificates/dfm_frozen_observations_20261213/parent/candidate.tgz' | sha256sum -c -
+          mkdir "$RUNNER_TEMP/dfm-source"
+          tar -xzf research/certificates/dfm_frozen_observations_20261213/parent/candidate.tgz -C "$RUNNER_TEMP/dfm-source"
+          (cd "$RUNNER_TEMP/dfm-source"; for f in kernel.f90 camb_type.inc camb_methods.inc camb_python.inc prepare_patch.py run_bridge.py receipt.json; do grep "  $f$" SHA256SUMS | sha256sum -c -; done)
+          python "$RUNNER_TEMP/dfm-source/prepare_patch.py" "$GITHUB_WORKSPACE/upstream-camb" "$RUNNER_TEMP/dfm-patch"
+          cd upstream-camb
+          git apply --check "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          git apply "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("fortran/DarkEnergyQuintessence.f90")
+          original=p.read_text()
+          fixed=original
+          for old,new in [("TDFM_SelfPointer","TDFMQuadratic_SelfPointer"),("TDFM_PythonClass","TDFMQuadratic_PythonClass")]:
+              assert fixed.count(old)==3 and new not in fixed
+              fixed=fixed.replace(old,new)
+          assert fixed.replace("TDFMQuadratic_SelfPointer","TDFM_SelfPointer").replace("TDFMQuadratic_PythonClass","TDFM_PythonClass")==original
+          p.write_text(fixed)
+          PY
+          python "$GITHUB_WORKSPACE/research/certificates/dfm_frozen_observations_20261213/parent/patch_effective.py" fortran/DarkEnergyQuintessence.f90
+          git diff > "$RUNNER_TEMP/dfm-observation-receipts/applied.diff"
+          echo "c5062674f76ca2975aa9e6a1f5a11f6603bea26cd358079bcb4ff1f4857a4370  $RUNNER_TEMP/dfm-observation-receipts/applied.diff" | sha256sum -c -
+          git diff --check
+      - name: Compile pinned CAMB
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream-camb
+          export MAKEFLAGS=-j1
+          python setup.py make 2>&1 | tee "$RUNNER_TEMP/dfm-observation-receipts/build.log"
+          test -s camb/camblib.so
+          sha256sum camb/camblib.so | tee "$RUNNER_TEMP/dfm-observation-receipts/library.sha256"
+      - name: Verify and profile frozen cosmology
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/upstream-camb"
+          R="$RUNNER_TEMP/dfm-observation-receipts"
+          python -m py_compile research/certificates/des_y6_nuisance_profile_20261213/profile.py
+          python research/certificates/des_y6_3x2pt_frozen_20261213/run.py patch --library official-des --output "$R"
+          timeout --signal=TERM --kill-after=30s 7500s python -P research/certificates/des_y6_nuisance_profile_20261213/profile.py "${{ matrix.model }}" --library official-des --output "$R" 2>&1 | tee "$R/profile.log"
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"]=="PASS_LOCAL_NUISANCE_STATIONARITY"' "$R/profile_receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: des-y6-nuisance-${{ matrix.model }}
+          path: ${{ runner.temp }}/dfm-observation-receipts/
+          retention-days: 30
