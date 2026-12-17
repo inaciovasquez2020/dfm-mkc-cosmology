@@ -1,0 +1,33 @@
+name: DFM radial energy certificate
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/dfm_radial_energy_20261217/**'
+      - '.github/workflows/dfm-radial-energy-20261217.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/certificates/dfm_radial_energy_20261217/**'
+      - '.github/workflows/dfm-radial-energy-20261217.yml'
+permissions:
+  contents: read
+jobs:
+  radial-energy:
+    runs-on: ubuntu-latest
+    timeout-minutes: 40
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: 'research/certificates/dfm_radial_energy_20261217'
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+      - name: Compile and audit the certificate and both corollaries
+        working-directory: 'research/certificates/dfm_radial_energy_20261217'
+        run: |
+          git diff --exit-code -- lake-manifest.json lean-toolchain
+          python3 verify.py
