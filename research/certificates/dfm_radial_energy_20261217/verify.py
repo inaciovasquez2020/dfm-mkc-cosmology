@@ -19,20 +19,26 @@ version = subprocess.check_output(["lake", "env", "lean", "--version"], cwd=root
 print(version, flush=True)
 if "714601baf118" not in version or "4.30.0-rc1" not in version:
     raise SystemExit("Lean version mismatch")
-names = re.findall(r"^theorem (\w+)", source.read_text(), re.M)
-if len(set(names)) != 11:
-    raise SystemExit("Unexpected theorem inventory")
-result = subprocess.run(["lake", "env", "lean", "-j2", source.name], cwd=root,
-                        text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
-print(result.stdout)
-result.check_returncode()
-if "sorryAx" in result.stdout or "declaration uses" in result.stdout:
-    raise SystemExit("Incomplete declaration")
-for name in names:
-    pattern = rf"'DFMMKC\.{name}'\s+depends on axioms:\s*\[([^\]]*)\]"
-    matches = re.findall(pattern, result.stdout)
-    if len(matches) != 1 or set(map(str.strip, matches[0].split(","))) - {
-        "propext", "Classical.choice", "Quot.sound"
-    }:
-        raise SystemExit("Failed axiom audit " + name)
-print("PASS 11/11 axiom audits")
+def audit(source, count):
+    names = re.findall(r"^theorem (\w+)", source.read_text(), re.M)
+    if len(set(names)) != count:
+        raise SystemExit("Unexpected theorem inventory")
+    result = subprocess.run(["lake", "env", "lean", "-j2", source.name], cwd=root,
+                            text=True, stdout=subprocess.PIPE, stderr=subprocess.STDOUT)
+    print(result.stdout)
+    result.check_returncode()
+    if "sorryAx" in result.stdout or "declaration uses" in result.stdout:
+        raise SystemExit("Incomplete declaration")
+    for name in names:
+        pattern = rf"'DFMMKC\.{name}'\s+depends on axioms:\s*\[([^\]]*)\]"
+        matches = re.findall(pattern, result.stdout)
+        if len(matches) != 1 or set(map(str.strip, matches[0].split(","))) - {
+            "propext", "Classical.choice", "Quot.sound"
+        }:
+            raise SystemExit("Failed axiom audit " + name)
+    print(f"PASS {count}/{count} axiom audits for {source.name}", flush=True)
+
+
+audit(source, 11)
+subprocess.run(["lake", "build", "FinalAudit"], cwd=root, check=True)
+audit(root / "RadialCorollaries.lean", 2)

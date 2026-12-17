@@ -26,7 +26,7 @@ jobs:
           test: false
           lint: false
           use-mathlib-cache: true
-      - name: Compile and audit all eleven theorems
+      - name: Compile and audit the certificate and both corollaries
         working-directory: 'research/certificates/dfm_radial_energy_20261217'
         run: |
           git diff --exit-code -- lake-manifest.json lean-toolchain
