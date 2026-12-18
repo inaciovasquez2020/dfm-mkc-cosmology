@@ -1,0 +1,33 @@
+name: DFM signed-energy verification
+
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/dfm_signed_energy_20261218/**'
+      - '.github/workflows/dfm-signed-energy-20261218.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  signed-energy-verification:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+
+    defaults:
+      run:
+        working-directory: research/certificates/dfm_signed_energy_20261218
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/certificates/dfm_signed_energy_20261218
+          build: false
+          test: false
+          lint: false
+
+      - name: Compile and audit signed-energy modules
+        run: python3 verify.py
