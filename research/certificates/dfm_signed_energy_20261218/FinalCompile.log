@@ -1,0 +1,129 @@
+theorem DFMMKC.radial_signed_energy_negative_mass_nonexistence : ∀ (N M L : ℝ) (f p : ℝ → ℝ) (a : ℝ),
+  0 < a →
+    0 ≤ N →
+      M < 0 →
+        0 ≤ L →
+          (∀ (r : ℝ), 0 < r → HasDerivAt f (p r / r) r) →
+            (∀ (r : ℝ), 0 < r → HasDerivAt p (N * f r / r + M * r * f r + L * r * f r ^ 3) r) →
+              IntegrableOn (fun r => r * DFMMKC.radialSignedEnergy N M L f p r) (Ioi a) volume →
+                ∀ (r : ℝ), 0 < r → f r = 0 ∧ p r = 0 :=
+fun N M L f p a ha hN hM hL hf hp hE =>
+  have hflux := DFMMKC.radial_signed_flux_tends_zero N M L f p a ha hN hM hL hf hp hE;
+  have hquart := DFMMKC.radial_quartic_tail_integrable N M L f p a ha hN hM hL hf hp hE;
+  have hdecay := DFMMKC.radial_weighted_amplitude_decay L f p a ha hL hf hflux hquart;
+  Exists.casesOn (DFMMKC.radial_corrected_energy_eventually_coercive N M L f p a ha hM hdecay) fun R h =>
+    And.casesOn h fun hR hcoer =>
+      have hR0 := LT.lt.trans ha hR;
+      have htail := DFMMKC.radial_corrected_energy_tail_vanishing N M L f p a R ha hR0 hN hM hL hf hp hE hcoer;
+      let b := R + 1;
+      have hRb :=
+        id
+          (lt_of_not_ge fun a =>
+            Mathlib.Tactic.Linarith.lt_irrefl
+              (Eq.mp
+                (congrArg (fun _a => _a < 0)
+                  (Mathlib.Tactic.Ring.of_eq
+                    (Mathlib.Tactic.Ring.Common.add_congr
+                      (Mathlib.Tactic.Ring.Common.neg_congr
+                        (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                        (Mathlib.Tactic.Ring.Common.neg_add
+                          (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                            (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                              (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                              (Eq.refl (Int.negOfNat 1))))
+                          Mathlib.Tactic.Ring.Common.neg_zero))
+                      (Mathlib.Tactic.Ring.Common.sub_congr
+                        (Mathlib.Tactic.Ring.Common.add_congr
+                          (Mathlib.Tactic.Ring.Common.atom_pf R rfl
+                            (Eq.mpr
+                              (id
+                                (congrArg (fun _a => R ^ Nat.rawCast 1 * Nat.rawCast 1 = R ^ Nat.rawCast 1 * _a)
+                                  (Eq.symm rfl)))
+                              (Eq.refl (R ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                          (Mathlib.Tactic.Ring.cast_pos (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one))
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_gt (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_zero (R ^ Nat.rawCast 1 * Nat.rawCast 1 + 0))))
+                        (Mathlib.Tactic.Ring.Common.atom_pf R rfl
+                          (Eq.mpr
+                            (id
+                              (congrArg (fun _a => R ^ Nat.rawCast 1 * Nat.rawCast 1 = R ^ Nat.rawCast 1 * _a)
+                                (Eq.symm rfl)))
+                            (Eq.refl (R ^ Nat.rawCast 1 * Nat.rawCast 1))))
+                        (Mathlib.Tactic.Ring.Common.sub_pf
+                          (Mathlib.Tactic.Ring.Common.neg_add
+                            (Mathlib.Tactic.Ring.Common.neg_mul R (Nat.rawCast 1)
+                              (Mathlib.Meta.NormNum.IsInt.to_raw_eq
+                                (Mathlib.Meta.NormNum.isInt_neg (Eq.refl Neg.neg)
+                                  (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                  (Eq.refl (Int.negOfNat 1)))))
+                            Mathlib.Tactic.Ring.Common.neg_zero)
+                          (Mathlib.Tactic.Ring.Common.add_pf_add_lt (Nat.rawCast 1)
+                            (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                              (Mathlib.Tactic.Ring.Common.add_overlap_pf_zero R (Nat.rawCast 1)
+                                (Mathlib.Meta.NormNum.IsInt.to_isNat
+                                  (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                                    (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                                    (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1)) (Eq.refl (Int.ofNat 0)))))
+                              (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))))
+                      (Mathlib.Tactic.Ring.Common.add_pf_add_overlap_zero
+                        (Mathlib.Meta.NormNum.IsInt.to_isNat
+                          (Mathlib.Meta.NormNum.isInt_add (Eq.refl HAdd.hAdd)
+                            (Mathlib.Meta.NormNum.IsInt.of_raw ℝ (Int.negOfNat 1))
+                            (Mathlib.Meta.NormNum.IsNat.to_isInt (Mathlib.Meta.NormNum.IsNat.of_raw ℝ 1))
+                            (Eq.refl (Int.ofNat 0))))
+                        (Mathlib.Tactic.Ring.Common.add_pf_zero_add 0)))
+                    (Mathlib.Tactic.Ring.cast_zero (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero))))
+                (Mathlib.Tactic.Linarith.add_lt_of_neg_of_le (neg_neg_of_pos Mathlib.Tactic.Linarith.zero_lt_one)
+                  (Mathlib.Tactic.Linarith.sub_nonpos_of_le a))));
+      have hb := LT.lt.trans hR0 hRb;
+      And.casesOn (htail b hRb) fun left right =>
+        And.casesOn right fun hfb hpb r hr =>
+          if hrb : r ≤ b then DFMMKC.radial_zero_propagates_backward N M L f p b hb hL hf hp hfb hpb r hr hrb
+          else
+            have hbr := lt_of_not_ge hrb;
+            (htail r (LT.lt.trans hRb hbr)).right
+theorem DFMMKC.radial_signed_energy_nonexistence : ∀ (N M L : ℝ) (f p : ℝ → ℝ),
+  0 < N →
+    0 ≤ L →
+      (∀ (r : ℝ), 0 < r → HasDerivAt f (p r / r) r) →
+        (∀ (r : ℝ), 0 < r → HasDerivAt p (N * f r / r + M * r * f r + L * r * f r ^ 3) r) →
+          AEStronglyMeasurable (DFMMKC.radialLogEnergy N M L f p) volume →
+            IntegrableOn (fun r => r * DFMMKC.radialSignedEnergy N M L f p r) (Ioi 0) volume →
+              ∀ (r : ℝ), 0 < r → f r = 0 :=
+fun N M L f p hN hL hf hp hW hE =>
+  if hM : M < 0 then
+    have hsub := fun ⦃r⦄ hr =>
+      lt_trans
+        (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false))
+        hr;
+    have htail := IntegrableOn.mono_set hE hsub;
+    have hz :=
+      DFMMKC.radial_signed_energy_negative_mass_nonexistence N M L f p 1
+        (Mathlib.Meta.NormNum.isNat_lt_true (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_zero)
+          (Mathlib.Meta.NormNum.isNat_ofNat ℝ Nat.cast_one) (Eq.refl false))
+        (LT.lt.le hN) hM hL hf hp htail;
+    fun r hr => (hz r hr).left
+  else
+    have hM0 := le_of_not_gt hM;
+    have heq :=
+      funext fun r =>
+        id
+          (id
+            (of_eq_true
+              (Eq.trans
+                (congrArg
+                  (Eq (r * (p r ^ 2 / (2 * r ^ 2) + N * f r ^ 2 / (2 * r ^ 2) + M * f r ^ 2 / 2 + L * f r ^ 4 / 4)))
+                  (congrArg (HMul.hMul r)
+                    (congrFun'
+                      (congrArg HAdd.hAdd
+                        (congrArg (HAdd.hAdd (p r ^ 2 / (2 * r ^ 2) + N * f r ^ 2 / (2 * r ^ 2)))
+                          (congrFun' (congrArg HDiv.hDiv (congrFun' (congrArg HMul.hMul (abs_of_nonneg hM0)) (f r ^ 2)))
+                            2)))
+                      (L * f r ^ 4 / 4))))
+                (eq_self
+                  (r * (p r ^ 2 / (2 * r ^ 2) + N * f r ^ 2 / (2 * r ^ 2) + M * f r ^ 2 / 2 + L * f r ^ 4 / 4))))));
+    have hpositive := Eq.mpr (id (congrArg (fun _a => IntegrableOn _a (Ioi 0) volume) (Eq.symm heq))) hE;
+    DFMMKC.radial_physical_finite_energy_nonexistence N M L f p hN hL hf hp hW hpositive
+'DFMMKC.radial_signed_energy_negative_mass_nonexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
+'DFMMKC.radial_signed_energy_nonexistence' depends on axioms: [propext, Classical.choice, Quot.sound]
