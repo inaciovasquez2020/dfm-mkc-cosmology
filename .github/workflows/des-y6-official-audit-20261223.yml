@@ -1,0 +1,221 @@
+name: DES Y6 direct official nuisance audit
+on:
+  push:
+    branches:
+      - 'research/des-y6-official-audit-20261223'
+  workflow_dispatch:
+permissions:
+  contents: read
+jobs:
+  nuisance-profile:
+    strategy:
+      fail-fast: false
+      matrix:
+        model: [lcdm, scalar_fixed_mass]
+    runs-on: ubuntu-latest
+    timeout-minutes: 125
+    env:
+      OMP_NUM_THREADS: '2'
+      OPENBLAS_NUM_THREADS: '1'
+      PYTHONDONTWRITEBYTECODE: '1'
+      GSL_LIB: /usr/lib/x86_64-linux-gnu
+      PIP_DISABLE_PIP_VERSION_CHECK: '1'
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - uses: actions/checkout@v4
+        with:
+          repository: cosmosis-developers/cosmosis-standard-library
+          ref: a51c641cbd028f6d71629bd4072d2d0f6c6901c7
+          path: official-des
+          persist-credentials: false
+          sparse-checkout: |
+            examples/desy6
+            likelihood/des-y6/3x2pt
+            utility/consistency
+            utility/bbn_consistency
+            boltzmann/camb
+            structure/fast_pt
+            number_density/load_nz_fits
+            number_density/correlated_priors
+            number_density/photoz_uz
+            intrinsic_alignments/tatt
+            structure/projection
+            structure/magnification
+            shear/add_intrinsic
+            shear/cl_to_xi_fullsky
+            shear/shear_bias
+            shear/point_mass
+            likelihood/2pt
+      - uses: actions/checkout@v4
+        with:
+          repository: cmbant/CAMB
+          ref: 53c1f1c0208f75223cf3da2b163187deb7310f42
+          path: upstream-camb
+          submodules: recursive
+          persist-credentials: false
+      - uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Install bounded official pipeline environment
+        shell: bash
+        run: |
+          set -euo pipefail
+          sudo apt-get update -qq
+          sudo apt-get install -y --no-install-recommends libgsl-dev libfftw3-dev libopenmpi-dev openmpi-bin libopenblas-dev libcfitsio-dev swig gfortran
+          python -m pip install --timeout 20 --retries 1 numpy==2.4.0 scipy==1.17.0 sympy==1.14.0 packaging==25.0 setuptools==80.9.0 wheel==0.45.1 astropy==7.2.0 cosmosis==3.27.1 pyspk==2.0.1 "git+https://github.com/joezuntz/FAST-PT.git@0096734038f08498320e1331fa3e2438ca8b1daf"
+          mkdir "$RUNNER_TEMP/dfm-observation-receipts"
+          python -m pip freeze > "$RUNNER_TEMP/dfm-observation-receipts/environment.txt"
+          df -h .
+      - name: Compile candidate and run synthetic active-block controls
+        shell: bash
+        run: |
+          set -euo pipefail
+          D=research/certificates/des_y6_nuisance_profile_20261213
+          python -m py_compile "$D/profile.py" "$D/active_block.py" "$D/test_active_block.py"
+          python "$D/test_active_block.py" | tee "$RUNNER_TEMP/dfm-observation-receipts/active-block-selftest.log"
+      - name: Audit authenticated FITS data and pipeline source
+        shell: bash
+        run: |
+          set -euo pipefail
+          python -m py_compile research/certificates/des_y6_3x2pt_frozen_20261213/run.py
+          python research/certificates/des_y6_3x2pt_frozen_20261213/run.py audit --library official-des --output "$RUNNER_TEMP/dfm-observation-receipts"
+      - name: Recover exact archived CAMB patch
+        shell: bash
+        run: |
+          set -euo pipefail
+          test "$(git -C upstream-camb rev-parse HEAD)" = 53c1f1c0208f75223cf3da2b163187deb7310f42
+          test "$(git -C upstream-camb/forutils rev-parse HEAD)" = 841f06d5356877e90437f94b2d976dd98f7f923c
+          test -z "$(git -C upstream-camb status --porcelain)"
+          echo '5610e5c8e6b1994b933f4ff9a37571146c5cbd29fe372b2bd67bb6f152913b03  research/certificates/dfm_frozen_observations_20261213/parent/candidate.tgz' | sha256sum -c -
+          mkdir "$RUNNER_TEMP/dfm-source"
+          tar -xzf research/certificates/dfm_frozen_observations_20261213/parent/candidate.tgz -C "$RUNNER_TEMP/dfm-source"
+          (cd "$RUNNER_TEMP/dfm-source"; for f in kernel.f90 camb_type.inc camb_methods.inc camb_python.inc prepare_patch.py run_bridge.py receipt.json; do grep "  $f$" SHA256SUMS | sha256sum -c -; done)
+          python "$RUNNER_TEMP/dfm-source/prepare_patch.py" "$GITHUB_WORKSPACE/upstream-camb" "$RUNNER_TEMP/dfm-patch"
+          cd upstream-camb
+          git apply --check "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          git apply "$RUNNER_TEMP/dfm-patch/candidate.diff"
+          python - <<'PY'
+          from pathlib import Path
+          p=Path("fortran/DarkEnergyQuintessence.f90")
+          original=p.read_text()
+          fixed=original
+          for old,new in [("TDFM_SelfPointer","TDFMQuadratic_SelfPointer"),("TDFM_PythonClass","TDFMQuadratic_PythonClass")]:
+              assert fixed.count(old)==3 and new not in fixed
+              fixed=fixed.replace(old,new)
+          assert fixed.replace("TDFMQuadratic_SelfPointer","TDFM_SelfPointer").replace("TDFMQuadratic_PythonClass","TDFM_PythonClass")==original
+          p.write_text(fixed)
+          PY
+          python "$GITHUB_WORKSPACE/research/certificates/dfm_frozen_observations_20261213/parent/patch_effective.py" fortran/DarkEnergyQuintessence.f90
+          git diff > "$RUNNER_TEMP/dfm-observation-receipts/applied.diff"
+          echo "c5062674f76ca2975aa9e6a1f5a11f6603bea26cd358079bcb4ff1f4857a4370  $RUNNER_TEMP/dfm-observation-receipts/applied.diff" | sha256sum -c -
+          git diff --check
+      - name: Compile pinned CAMB
+        shell: bash
+        run: |
+          set -euo pipefail
+          cd upstream-camb
+          export MAKEFLAGS=-j1
+          python setup.py make 2>&1 | tee "$RUNNER_TEMP/dfm-observation-receipts/build.log"
+          test -s camb/camblib.so
+          sha256sum camb/camblib.so | tee "$RUNNER_TEMP/dfm-observation-receipts/library.sha256"
+      - name: Direct official objective optimization and independent directional audit
+        shell: bash
+        run: |
+          set -euo pipefail
+          export PYTHONPATH="$GITHUB_WORKSPACE/upstream-camb"
+          R="$RUNNER_TEMP/dfm-observation-receipts"
+          D=research/certificates/des_y6_official_audit_20261223
+          git rev-parse HEAD > "$R/audit_head.txt"
+          test "$(git rev-parse HEAD:research/certificates/des_y6_nuisance_profile_20261213/profile.py)" = be637b03f41f6dde6adfd2f32650ed08bd6339c1
+          test "$(git rev-parse HEAD:research/certificates/des_y6_coordinate_descent_20261215/local.py)" = 15387ce7dd5cf9acfacaf3810426b4758110920e
+          python -m py_compile "$D/official.py"
+          python -P "$D/official.py" --selftest | tee "$R/official-selftest.log"
+          python research/certificates/des_y6_3x2pt_frozen_20261213/run.py patch --library official-des --output "$R"
+          set +e
+          timeout --signal=TERM --kill-after=30s 5850s python -P "$D/official.py" "${{ matrix.model }}" --library official-des --output "$R" 2>&1 | tee "$R/official.log"
+          rc=${PIPESTATUS[0]}
+          set -e
+          if [ "$rc" -ne 0 ]; then
+            python - "$R/official_receipt.json" "$rc" <<'PY'
+          import json,sys
+          from pathlib import Path
+          p=Path(sys.argv[1])
+          data=json.loads(p.read_text()) if p.exists() else {}
+          data.update(status="INCOMPLETE",process_exit=int(sys.argv[2]))
+          data.setdefault("reason","official audit interrupted before receipt")
+          p.write_text(json.dumps(data,indent=2)+"\n")
+          PY
+            exit "$rc"
+          fi
+          python -c 'import json,sys; assert json.load(open(sys.argv[1]))["status"]=="PASS_OFFICIAL_FINITE_DIRECTIONAL_STATIONARITY"' "$R/official_receipt.json"
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: des-y6-official-audit-${{ matrix.model }}
+          path: ${{ runner.temp }}/dfm-observation-receipts/
+          retention-days: 30
+  comparison:
+    if: always()
+    needs: nuisance-profile
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: des-y6-official-audit-lcdm
+          path: lcdm
+      - uses: actions/download-artifact@v4
+        with:
+          name: des-y6-official-audit-scalar_fixed_mass
+          path: scalar_fixed_mass
+      - name: Fail-closed frozen-cosmology comparison
+        shell: bash
+        run: |
+          python - <<'PY'
+          import hashlib,json,math,zipfile
+          from pathlib import Path
+          output=Path("comparison.json")
+          result={"status":"INCOMPLETE","global_optimality":"NOT_ESTABLISHED",
+                  "statistical_significance":"NOT_ESTABLISHED","cosmology_refit":"NOT_RUN"}
+          try:
+              records=[]
+              for model in ("lcdm","scalar_fixed_mass"):
+                  d=Path(model)
+                  r=json.loads((d/"official_receipt.json").read_text())
+                  assert r["status"]=="PASS_OFFICIAL_FINITE_DIRECTIONAL_STATIONARITY"
+                  assert r["model"]==model
+                  assert r["reference"]=="428b9c575108bdca5a58c5d61912c7d3e1982357"
+                  assert r["history_sha256"]==hashlib.sha256((d/"official_points.jsonl").read_bytes()).hexdigest()
+                  assert float(r["max_displacement"])<=.006+1e-12
+                  assert max(r["coordinate_residual"],r["mixed_residual"])<=.5
+                  assert max(r["coordinate_stability"],r["mixed_stability"])<=.1
+                  assert r["endpoint"]["cold"]
+                  with zipfile.ZipFile(d/"official_endpoint.npz") as z:
+                      obs=hashlib.sha256(z.read("data.npy")).hexdigest()
+                  records.append((r,obs,(d/"audit_head.txt").read_text().strip()))
+              (a,obs1,head1),(b,obs2,head2)=records
+              assert obs1==obs2 and head1==head2
+              assert a["parameter_order"]==b["parameter_order"] and a["bounds"]==b["bounds"]
+              assert abs(a["prior_at_start"]-b["prior_at_start"])<=1e-7
+              x,y=a["endpoint"],b["endpoint"]
+              result.update(status="PASS_FROZEN_COSMOLOGY_FINITE_AUDIT_COMPARISON",
+                   audit_head=head1,observation_sha256=obs1,
+                   lcdm=x,scalar_fixed_mass=y,
+                   delta_objective=y["objective"]-x["objective"],
+                   delta_minus2loglike=y["minus2loglike"]-x["minus2loglike"],
+                   delta_relative_prior_penalty=y["relative_prior_penalty"]-x["relative_prior_penalty"])
+              assert math.isfinite(result["delta_objective"])
+          except Exception as err:
+              result.update(status="INCOMPLETE", reason=type(err).__name__+": "+str(err))
+          output.write_text(json.dumps(result,indent=2,allow_nan=False)+"\n")
+          print(json.dumps(result,sort_keys=True))
+          if result["status"]!="PASS_FROZEN_COSMOLOGY_FINITE_AUDIT_COMPARISON": raise SystemExit(2)
+          PY
+      - uses: actions/upload-artifact@v4
+        if: always()
+        with:
+          name: des-y6-official-audit-comparison
+          path: comparison.json
+          retention-days: 30
