@@ -1,0 +1,11 @@
+--- /Volumes/ResearchSSD/Research/5d-scalar-boolean-type-repair.fQr1WNCF/Original.py	2026-12-26 00:23:30
++++ /Volumes/ResearchSSD/Research/5d-scalar-boolean-type-repair.fQr1WNCF/verify.py	2026-12-26 00:23:30
+@@ -706,7 +706,7 @@
+                 intermediate,nv
+             )
+ 
+-            accelerating_cases+=int(accelerating)
++            accelerating_cases+=int(bool(accelerating))
+ 
+             if physical is None:
+ 

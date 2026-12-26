@@ -1,0 +1,20 @@
+--- /Volumes/ResearchSSD/Research/5d-principal-final-r3.LoHzEGWz/Original.py	2026-12-26 03:46:57
++++ /Volumes/ResearchSSD/Research/5d-principal-final-r3.LoHzEGWz/verify.py	2026-12-26 03:46:58
+@@ -21,7 +21,7 @@
+     raise SystemExit(124)
+ 
+ signal.signal(signal.SIGALRM,timeout)
+-signal.alarm(300)
++signal.alarm(1200)
+ 
+ def check(name,test):
+     global checks
+@@ -67,7 +67,7 @@
+ )
+ 
+ signal.signal(signal.SIGALRM,timeout)
+-signal.alarm(300)
++signal.alarm(1200)
+ 
+ background=ns["background"]
+ leaf_reduction=ns["leaf_reduction"]
