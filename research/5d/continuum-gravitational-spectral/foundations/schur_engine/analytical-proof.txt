@@ -1,0 +1,43 @@
+TIME-DEPENDENT SCALAR HIGH-MOMENTUM TEST
+
+The historical checksum namespace has been independently
+verified. All previous checkpoints remain unchanged.
+
+The two-metric dust backgrounds satisfy
+
+Fdot=-3HF,
+ydot=H*Y,
+Y=-3F/F_y,
+n=y+Y.
+
+The exact time derivatives of reduced scalar action
+coefficients are calculated using the chain rule and
+differentiated Schur complements.
+
+For the reduced quadratic action
+
+L=qdot^T K qdot+2*qdot^T M q+q^T P q,
+
+the equation is
+
+K qddot+(Kdot+M-M^T)qdot+(Mdot-P)q=0.
+
+The high-momentum characteristic calculation substitutes
+
+lambda=k*sigma
+
+and extracts the leading nonzero coefficient of the
+resulting rational determinant in spatial momentum k.
+
+All twelve previously computed two-metric K,M,P matrix
+configurations must replay exactly.
+
+Positive simple real principal roots are candidate
+short-wavelength instability directions.
+
+Absence of positive real roots does not prove stability:
+complex roots, alternate scaling regimes, degeneracies,
+and independent physical action verification remain.
+
+The finite backgrounds are synthetic spectral fixtures,
+not the reconstructed continuum spectral measure.

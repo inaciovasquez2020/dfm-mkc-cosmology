@@ -1,0 +1,27 @@
+{
+  "status": "VERIFIED_RESEARCH_MILESTONE",
+  "finite_principal_certificates": "3/3 PASS",
+  "structured_spatial_replay": "3/3 PASS",
+  "observed_global_correction_rank": 2,
+  "spectral_gap_atom": "CONDITIONAL_ANALYTICAL_CERTIFICATE",
+  "continuum_inverse_moments": "6/6 PASS",
+  "continuum_spatial_stability": "OPEN",
+  "joint_mass_momentum_limit": "OPEN",
+  "full_time_dependent_stability": "OPEN",
+  "nonlinear_ghost_freedom": "OPEN",
+  "physical_5d_necessity": "OPEN",
+  "independent_review": "NOT_RUN",
+  "lean_verification": "NOT_RUN",
+  "novelty": "NOT_ESTABLISHED",
+  "standalone_dependency_closure": "PENDING_AUDIT",
+  "checkpoints": {
+    "principal": "5d-principal-authenticated-final.GPca2QVe",
+    "action": "5d-spectral-scalar-principal-operator.tx87FWTa",
+    "spectral": "5d-continuum-scalar-bridge.nYOxofNK",
+    "spatial": "5d-spatial-rank-repair.lHNcW5tt",
+    "localization": "5d-negative-mode-localization.eYK1gWAJ",
+    "gap_atom": "5d-exact-gap-atom.acbLEucK",
+    "atom_enclosure": "5d-isolated-atom-enclosure.pok44YNZ",
+    "inverse_moments": "5d-continuum-inverse-moments.hFUVQKZz"
+  }
+}

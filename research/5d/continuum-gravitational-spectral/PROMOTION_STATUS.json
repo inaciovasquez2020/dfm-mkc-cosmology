@@ -1,0 +1,59 @@
+{
+  "classification": "VERIFIED_RESEARCH_CHECKPOINT",
+  "direct_checkpoint_replay": "8/8 PASS",
+  "principal_replay_mode": "RESUMED",
+  "principal_reused_metrics": [
+    4,
+    6
+  ],
+  "principal_recomputed_metrics": [
+    9
+  ],
+  "direct_replay_dependency_closure": "PASS",
+  "foundational_clean_rebuild": "NOT_RUN",
+  "historical_bindings": "NOT_AUTHENTICATED",
+  "continuum_kinetic_form_limit": "CONDITIONAL_ON_ACTION_AND_SPECTRAL_HYPOTHESES",
+  "continuum_spatial_stability": "OPEN",
+  "independent_review": "NOT_RUN",
+  "lean_verification": "NOT_RUN",
+  "novelty": "NOT_ESTABLISHED",
+  "foundations": {
+    "full_action": "5d-full-reduced-scalar-action.ZCI50L18",
+    "scalar_reduction": "5d-scalar-boolean-type-repair.fQr1WNCF",
+    "schur_engine": "5d-scalar-high-momentum-r1.8i23XXtR"
+  },
+  "bindings": {
+    "spectral": {
+      "A": "foundations/full_action",
+      "B": "foundations/scalar_reduction"
+    },
+    "action": {
+      "A": "foundations/full_action",
+      "C": "spectral",
+      "H": "foundations/schur_engine"
+    },
+    "principal": {
+      "A": "foundations/full_action",
+      "H": "foundations/schur_engine",
+      "F": "action",
+      "C": "spectral"
+    },
+    "spatial": {
+      "P": "principal",
+      "F": "action",
+      "C": "spectral"
+    },
+    "localization": {
+      "S": "spatial",
+      "C": "spectral",
+      "P": "principal",
+      "F": "action"
+    },
+    "inverse_moments": {
+      "S": "atom_enclosure"
+    }
+  },
+  "python": "3.9.6",
+  "sympy": "1.14.0",
+  "mpmath": "1.3.0"
+}
