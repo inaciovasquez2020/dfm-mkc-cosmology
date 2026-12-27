@@ -1,0 +1,21 @@
+{
+  "second-energy": {
+    "status": "COMPUTATION_PASS",
+    "certificate_identical": true,
+    "source_sha256": "db4979934f66424320096ee38eaeb245b0cbb9c264df19c79279d78ce7862a5f",
+    "bindings": {
+      "REF": "/Volumes/ResearchSSD/Research/5d-portable-energy-replay.WUkkVq2k/inputs/second",
+      "KER": "/Volumes/ResearchSSD/Research/5d-portable-energy-replay.WUkkVq2k/inputs/kernels"
+    }
+  },
+  "cutoff": {
+    "status": "COMPUTATION_PASS",
+    "certificate_identical": true,
+    "source_sha256": "28ad89e1cd32e700cfa72e6eadaaf875dde70852587df1abefd7abe6d8941740",
+    "bindings": {
+      "REF": "/Volumes/ResearchSSD/Research/5d-portable-energy-replay.WUkkVq2k/inputs/second",
+      "KER": "/Volumes/ResearchSSD/Research/5d-portable-energy-replay.WUkkVq2k/inputs/kernels",
+      "CERT": "/Volumes/ResearchSSD/Research/5d-energy-replay-r1.qB0gzZXV/second-energy"
+    }
+  }
+}

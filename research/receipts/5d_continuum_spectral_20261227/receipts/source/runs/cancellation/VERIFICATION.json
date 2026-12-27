@@ -1,0 +1,14 @@
+{
+  "physical_determinant_correspondence": "PASS",
+  "trace_velocity_identity": "PASS",
+  "trace_velocity_derivative": "PASS",
+  "compact_spatial_cancellation": "PASS",
+  "trace_denominator_identity": "PASS",
+  "expanded_c10_correspondence": "OPEN",
+  "global_spatial_assembly": "OPEN",
+  "localized_convergence": "OPEN",
+  "negative_energy_transfer": "CONDITIONAL",
+  "independent_physical_completeness": "OPEN",
+  "merge_gate": "CLOSED",
+  "repository_modification": "NONE"
+}

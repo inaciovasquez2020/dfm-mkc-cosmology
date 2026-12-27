@@ -1,0 +1,9 @@
+{
+  "background_polynomial_identity": "PASS",
+  "actual_R2_reduction": "PASS",
+  "trace_denominator_identity": "PASS",
+  "physical_leading_coefficient": "PASS",
+  "lower_order_coefficient_correspondence": "OPEN",
+  "global_domination": "OPEN",
+  "repository_modification": "NONE"
+}

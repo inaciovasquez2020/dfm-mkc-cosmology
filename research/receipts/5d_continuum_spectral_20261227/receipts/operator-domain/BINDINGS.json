@@ -1,0 +1,9 @@
+{
+  "R": "/Volumes/ResearchSSD/Research/5d-operator-domain-final.hHhHNjKl/run",
+  "REF": "/Volumes/ResearchSSD/Research/5d-operator-domain-final.hHhHNjKl/inputs/second",
+  "KER": "/Volumes/ResearchSSD/Research/5d-operator-domain-final.hHhHNjKl/inputs/kernels",
+  "CUT": "/Volumes/ResearchSSD/Research/5d-operator-domain-final.hHhHNjKl/inputs/cutoff",
+  "PRE": "/Volumes/ResearchSSD/Research/5d-operator-domain-final.hHhHNjKl/inputs/global",
+  "WIT": "/Volumes/ResearchSSD/Research/5d-operator-domain-final.hHhHNjKl/inputs/witness",
+  "PKG": "/Volumes/ResearchSSD/Research/5d-operator-domain-final.hHhHNjKl/inputs/package"
+}

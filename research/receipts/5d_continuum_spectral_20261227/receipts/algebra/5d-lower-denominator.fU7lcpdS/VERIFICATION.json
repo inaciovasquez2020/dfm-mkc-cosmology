@@ -1,0 +1,25 @@
+{
+  "checks": {
+    "LEADING_COEFFICIENT": {
+      "status": "PASS",
+      "residual": "0"
+    },
+    "CONSTANT_COEFFICIENT": {
+      "status": "PASS",
+      "residual": "0"
+    },
+    "QUADRATIC_COEFFICIENT": {
+      "status": "PASS",
+      "residual": "0"
+    },
+    "ROOT_T_SIMPLIFICATION": {
+      "status": "PASS",
+      "residual": "0"
+    }
+  },
+  "full_determinant_correspondence": "PASS",
+  "root_t_endpoint": "PASS",
+  "global_domination": "OPEN",
+  "physical_action_completeness": "OPEN",
+  "repository_modification": "NONE"
+}

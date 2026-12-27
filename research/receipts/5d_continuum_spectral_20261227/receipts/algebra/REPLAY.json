@@ -1,0 +1,32 @@
+{
+  "5d-completed-square-determinant.feSbOhcG": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "1dd9e71fb2b368d5bf2b10c8f47b53a461efbe05e5732e2cff7993cfbe1fdc6f",
+    "certificate_identical": true
+  },
+  "5d-leading-denominator.JKF7U86k": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "14c9a9053494b72ca6d16d7d4fa568ddb5e5c31de88fd2405ecc071295c91ed5",
+    "certificate_identical": true
+  },
+  "5d-lower-denominator.fU7lcpdS": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "26f3d3ec92bebdb5065310ef82090a4dd46b424fda28dcf9e8a3e0a12f070a9b",
+    "certificate_identical": true
+  },
+  "5d-primitive-growth.DwKRpmeK": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "0573a1ba62450331b88489d6218156f93df473221b91e8da1fefb01d246cbc27",
+    "certificate_identical": true
+  },
+  "5d-global-root-block.CoxmuogF": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "4fbf29232e6cc54b189a6fb84df98227d92bd5c18f988ce66f4584a601554f4b",
+    "certificate_identical": true
+  },
+  "5d-global-spatial-assembly.bCgdmd7W": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "299d85917b2dd2575503a0c13c61be1ffd731282f6e6830ee9fa604a17e9f8a6",
+    "certificate_identical": true
+  }
+}

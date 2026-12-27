@@ -1,0 +1,205 @@
+--- Original.py	2026-12-26 13:22:53
++++ verify.py	2026-12-26 13:22:53
+@@ -257,101 +257,132 @@
+ # backgrounds first to expose counterexamples
+ # before expensive unrestricted simplification.
+ 
+-c10=coefficient(
+-    "local_spatial_numerator.json",10
+-)
+ 
+-samples=[
+-    {z:q(3,4),r:q(1,2),b:q(1,3)},
+-    {z:q(4,5),r:q(2,3),b:q(3,7)},
+-    {z:q(9,10),r:q(1,4),b:q(2,5)}
+-]
++print("=== COMPACT PHYSICAL CANCELLATIONS ===",flush=True)
+ 
+-sample_results=[]
++def v(name):
++    return mapping[symbols[name]]
+ 
+-for sample in samples:
+-    mp={
+-        key:simp(value.subs(sample))
+-        for key,value in mapping.items()
+-    }
+-
+-    value=simp(c10.xreplace(mp))
+-
+-    sample_results.append({
+-        "background":str(sample),
+-        "coefficient":str(value)
+-    })
++def check(name,expr):
++    result=s.cancel(expr)
+ 
+-    print(
+-        "EXACT_SAMPLE_C10 :=",
+-        value,flush=True
++    Path(name+".txt").write_text(
++        str(result)+"\n"
+     )
+ 
+-Path("EXACT_SAMPLES.json").write_text(
+-    json.dumps(sample_results,indent=2)+"\n"
+-)
++    if result!=0:
++        print(name,":= NONZERO",flush=True)
++        print(result,flush=True)
++        raise SystemExit(2)
+ 
+-# These samples are formal backgrounds, not
+-# necessarily solutions of the full background
+-# equations. A nonzero sample is therefore
+-# an obstruction to an unrestricted identity,
+-# not yet a physical counterexample.
++    print(name,":= PASS",flush=True)
+ 
+-print("TESTING_UNRESTRICTED_C10_IDENTITY",flush=True)
++# Exact trace-velocity identity and derivative.
+ 
+-if any(row["coefficient"]!="0" for row in sample_results):
+-    status="UNRESTRICTED_IDENTITY_REFUTED"
+-else:
+-    result=physical(c10)
++check(
++    "TRACE_VELOCITY_IDENTITY",
++    v("t2")-4*v("f")/(9*v("h"))
++)
+ 
+-    Path("C10_physical.txt").write_text(
+-        str(result)+"\n"
++check(
++    "TRACE_VELOCITY_DERIVATIVE",
++    v("t2d")
++    -q(4,9)*(
++        v("fd")/v("h")
++        -v("f")*v("hd")/v("h")**2
+     )
++)
+ 
+-    status=(
+-        "IDENTITY_PASS"
+-        if result==0
+-        else "NONZERO_RATIONAL_FUNCTION"
+-    )
++# ag = ZA(k=0)/(6 Hl)
++#
++# Since e=3a/2:
++#
++# ag = 3a Hl/2 + I/(6 Hl).
++
++ag=s.cancel(
++    q(3,2)*v("a")*v("h")
++    +v("I")/(6*v("h"))
++)
++
++agd=s.cancel(
++    q(3,2)*(
++        v("ad")*v("h")
++        +v("a")*v("hd")
++    )
++    +v("Id")/(6*v("h"))
++    -v("I")*v("hd")/(6*v("h")**2)
++)
++
++U=s.cancel(
++    v("pt")
++    -q(9,2)*v("a")*v("h")**2
++    -v("t0d")/2
++)
+ 
+-print("PHYSICAL_C10 :=",status,flush=True)
++V=v("pet")
+ 
+-record={
+-    "original_time_jet":"PASS",
+-    "physical_jet_substitution":"PASS",
+-    "determinant_correspondence":"PASS",
+-    "unrestricted_c10_identity":status,
+-    "actual_background_equation_cancellation":"OPEN",
+-    "global_spatial_assembly":"OPEN",
+-    "localized_convergence":"OPEN",
+-    "negative_energy_transfer":"CONDITIONAL",
+-    "independent_physical_completeness":"OPEN",
+-    "merge_gate":"CLOSED"
+-}
++check(
++    "COMPACT_SPATIAL_CANCELLATION",
++    agd+U+V+v("pe")
++)
+ 
+-if status=="IDENTITY_PASS":
+-    d4=simp(a*w/9)
++# The leading residual trace denominator.
+ 
+-    c8=physical(
+-        coefficient(
+-            "local_spatial_numerator.json",8
+-        )
+-    )
++j=s.cancel(
++    2*v("f")/(9*v("a")*v("h"))
++)
+ 
+-    limit=simp(c8/d4**2)
++R2=s.cancel(
++    2*v("f")/9-v("t2d")/2
++)
+ 
+-    Path("LOCAL_SPATIAL_LIMIT.txt").write_text(
+-        str(limit)+"\n"
+-    )
++den=s.cancel(
++    v("w")*j*j+R2
++)
+ 
+-    record["local_spatial_limit"]="EXTRACTED"
++check(
++    "TRACE_DENOMINATOR_IDENTITY",
++    den-v("w")/9
++)
+ 
+-    print("LOCAL_SPATIAL_LIMIT := EXTRACTED",flush=True)
++# Preserve compact expressions for the
++# subsequent normalized Schur limit.
+ 
++expressions={
++    "ag":ag,
++    "ag_derivative":agd,
++    "U":U,
++    "V":V,
++    "j":j,
++    "R2":R2,
++    "den":den
++}
++
++for name,expr in expressions.items():
++    Path(name+".txt").write_text(
++        str(expr)+"\n"
++    )
++
++record={
++    "physical_determinant_correspondence":"PASS",
++    "trace_velocity_identity":"PASS",
++    "trace_velocity_derivative":"PASS",
++    "compact_spatial_cancellation":"PASS",
++    "trace_denominator_identity":"PASS",
++    "expanded_c10_correspondence":"OPEN",
++    "global_spatial_assembly":"OPEN",
++    "localized_convergence":"OPEN",
++    "negative_energy_transfer":"CONDITIONAL",
++    "independent_physical_completeness":"OPEN",
++    "merge_gate":"CLOSED",
++    "repository_modification":"NONE"
++}
++
+ Path("VERIFICATION.json").write_text(
+     json.dumps(record,indent=2)+"\n"
+ )
+ 
+ signal.alarm(0)
+ 
++print("COMPACT_CANCELLATION_PACKAGE := PASS")
+ print("MERGE_GATE := CLOSED")

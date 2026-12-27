@@ -1,0 +1,20 @@
+--- /Volumes/ResearchSSD/Research/5d-refined-rational-enclosures.OINPnC8H/background/Original.py	2026-12-26 05:43:05
++++ /Volumes/ResearchSSD/Research/5d-refined-rational-enclosures.OINPnC8H/background/verify.py	2026-12-26 05:43:05
+@@ -21,7 +21,7 @@
+     globals()
+ )
+ 
+-signal.alarm(1200)
++signal.alarm(1800)
+ 
+ print("\n=== AUTHENTICATED RATIONAL WITNESS ===")
+ 
+@@ -128,7 +128,7 @@
+ print("\n=== AUTHENTICATED INVERSE MOMENT BOUNDS ===")
+ 
+ mom = json.loads(
+-    (PKG/"inverse_moments/VERIFICATION.json")
++    (Path(os.environ["MOM"])/"VERIFICATION.json")
+     .read_text()
+ )
+ 

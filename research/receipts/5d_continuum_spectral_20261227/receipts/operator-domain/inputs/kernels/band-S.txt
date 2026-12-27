@@ -1,0 +1,1 @@
+(693*Hd_parameter*z**4 - 186*Hd_parameter*z**3 + 93*Hd_parameter*z**2)/(1262*z**3 - 693*z**2 + 31)

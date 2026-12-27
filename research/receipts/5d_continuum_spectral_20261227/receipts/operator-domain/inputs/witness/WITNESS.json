@@ -1,0 +1,11 @@
+{
+  "atom_amplitude": "1",
+  "band_variable": "critical_mass / normalized_mass",
+  "band_orders": [
+    2
+  ],
+  "band_coefficients": [
+    "-8859/2500"
+  ],
+  "classification": "EXPLICIT_RATIONAL_TRIAL_FUNCTION"
+}
