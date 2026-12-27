@@ -1,0 +1,15 @@
+--- /Volumes/ResearchSSD/Research/5d-spatial-rank-repair.lHNcW5tt/Original.py	2026-12-26 04:07:53
++++ /Volumes/ResearchSSD/Research/5d-spatial-rank-repair.lHNcW5tt/verify.py	2026-12-26 04:07:53
+@@ -344,9 +344,9 @@
+ 
+     assert rank <= 4
+ 
+-    local_positive = sum(int(z>0) for z in diagonal)
+-    local_zero = sum(int(z==0) for z in diagonal)
+-    local_negative = sum(int(z<0) for z in diagonal)
++    local_positive = sum(int(bool(z>0)) for z in diagonal)
++    local_zero = sum(int(bool(z==0)) for z in diagonal)
++    local_negative = sum(int(bool(z<0)) for z in diagonal)
+ 
+     print("EXACT_SPATIAL_REPLAY := PASS")
+     print("SPATIAL_SYMMETRY := PASS")

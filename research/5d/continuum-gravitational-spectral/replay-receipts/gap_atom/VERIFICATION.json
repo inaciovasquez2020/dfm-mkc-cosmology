@@ -1,0 +1,8 @@
+{
+  "jacobi_shift": "9/4",
+  "mass_threshold": "9/8",
+  "integral_lower_bound": "613/2500",
+  "stieltjes_edge_lower_bound": "517/28125",
+  "exact_rational_certificate": "PASS",
+  "isolated_gap_zero": "ANALYTICAL_UNDER_SPECTRAL_REALIZATION"
+}
