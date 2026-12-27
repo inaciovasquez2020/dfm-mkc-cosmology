@@ -1,0 +1,55 @@
+LOCAL LEAF AND ROOT SCALAR PRINCIPAL REDUCTION
+
+Retain the root lapse and longitudinal shift until
+all leaf auxiliary variables have been eliminated.
+
+Each leaf contributes an independent two-dimensional
+auxiliary block consisting of its residual trace and
+longitudinal shift.
+
+This yields a structured Schur reduction with only
+two final global root constraints, regardless of
+the number of leaves.
+
+All background time derivatives of the reduced
+quadratic action are retained using differentiated
+Schur complements.
+
+Every previously computed spectral kinetic matrix
+must replay exactly before using this method to
+evaluate a principal symbol.
+
+In the first symbolic spectrum-derived test,
+rescale leaf scalar coordinates by k^2, retaining
+the dust displacement normalization.
+
+Extract the k->infinity limits of
+
+S*K*S,
+
+S*(Kdot+M-M^T)*S/k,
+
+S*(Mdot-P)*S/k^2.
+
+When these matrices exist, the leading finite
+principal characteristic is
+
+det(sigma^2*Kprincipal+
+    sigma*Gprincipal+Cprincipal).
+
+Classify its real roots exactly. When it is even,
+reduce to a polynomial in sigma^2 and count all
+negative real roots with multiplicity.
+
+These results concern the candidate finite
+spectrum-derived scalar action. Existence of a
+finite principal operator does not establish
+a uniform continuum principal limit.
+
+The continuum spectral support is unbounded;
+interchanging the momentum and spectral limits
+requires a separate uniform operator argument.
+
+Independent physical confirmation of the scalar
+action and nonlinear Hamiltonian constraint
+closure remain necessary.

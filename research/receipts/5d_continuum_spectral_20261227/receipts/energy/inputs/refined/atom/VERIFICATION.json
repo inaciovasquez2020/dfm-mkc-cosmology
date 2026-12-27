@@ -1,0 +1,11 @@
+{
+  "atom_lower": "1107/1280",
+  "atom_upper": "7/8",
+  "spectral_edge": "9/8",
+  "interval_width": "13/1280",
+  "normalized_band_edge_lower": "562221/117200",
+  "normalized_band_edge_upper": "291522/60065",
+  "normalization": "PENDING_SOURCE_AUDIT",
+  "isolated_atom_enclosure": "PASS",
+  "continuum_spatial_stability": "OPEN"
+}

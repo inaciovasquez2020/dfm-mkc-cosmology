@@ -1,0 +1,11 @@
+{
+  "determinant_cancellation": "PASS",
+  "root_block_identity": "PASS",
+  "momentum_degree_bound": "PASS",
+  "leading_coefficient": "(A2**2*w + 16*H**2*R2*e**2)/(24*H**2*e)",
+  "actual_background_non_degeneracy": "OPEN",
+  "global_domination": "OPEN",
+  "physical_principal_limit": "OPEN",
+  "independent_physical_confirmation": "OPEN",
+  "repository_modification": "NONE"
+}

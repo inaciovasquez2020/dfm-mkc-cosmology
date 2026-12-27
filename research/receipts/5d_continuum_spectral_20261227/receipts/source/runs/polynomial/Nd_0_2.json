@@ -1,0 +1,5 @@
+{
+  "5": "-(4*f**2*h*wd - 8*f**2*hd*w + 8*f*fd*h*w - 9*f*h**2*t2*wd - 9*f*h**2*t2d*w + 9*f*h*hd*t2*w - 9*fd*h**2*t2*w)/(81*h**3)",
+  "3": "(-8*I*f*h*wd + 16*I*f*hd*w - 8*I*fd*h*w + 9*I*h**2*t2*wd + 9*I*h**2*t2d*w - 9*I*h*hd*t2*w - 8*Id*f*h*w + 9*Id*h**2*t2*w - 96*a*f*h**3*wd - 96*a*fd*h**3*w + 81*a*h**4*t2*wd + 81*a*h**4*t2d*w + 81*a*h**3*hd*t2*w + 54*a*h**3*t2d*wd + 54*a*h**3*t2dd*w - 96*ad*f*h**3*w + 81*ad*h**4*t2*w + 54*ad*h**3*t2d*w)/(108*h**3)",
+  "1": "(-I**2*h*wd + 2*I**2*hd*w - 2*I*Id*h*w - 18*I*a*h**3*wd - 18*I*ad*h**3*w - 18*Id*a*h**3*w + 81*a**2*h**5*wd + 162*a**2*h**4*hd*w + 162*a*ad*h**5*w - 36*a*h**3*pt*wd - 36*a*h**3*ptd*w + 18*a*h**3*t0d*wd + 18*a*h**3*t0dd*w - 36*ad*h**3*pt*w + 18*ad*h**3*t0d*w)/(36*h**3)"
+}

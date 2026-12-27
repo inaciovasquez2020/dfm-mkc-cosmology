@@ -1,0 +1,4 @@
+Traceback (most recent call last):
+  File "/Volumes/ResearchSSD/Research/5d-spectral-replay-final.i0ts7o1F/inverse-moments-spectral/verify.py", line 16, in <module>
+    lo = Q(previous["atom_lower"])
+KeyError: 'atom_lower'

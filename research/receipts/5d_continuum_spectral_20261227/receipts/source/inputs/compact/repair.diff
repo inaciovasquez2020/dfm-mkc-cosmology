@@ -1,0 +1,81 @@
+--- Original.py	2026-12-26 13:40:34
++++ verify.py	2026-12-26 13:40:35
+@@ -325,13 +325,75 @@
+     (0,1,0,1):-lam
+ }
+ 
+-p=s.Poly(s.expand(limit),v,E0,B,L)
+ 
+-for powers,value in expected_coefficients.items():
+-    assert s.cancel(
++# Independent compact variables.
++# Clear the single common denominator before
++# coefficient extraction.
++
++W,G,J,A,C,DEN,LAM=s.symbols(
++    "W G J A C DEN LAM"
++)
++
++assert s.cancel(
++    den-(w*j*j+R2)
++)==0
++
++compact_numerator=(
++    DEN*W*(v+G*E0-B)**2
++    -(A*v+C*E0-W*J*B)**2
++    -DEN*LAM*E0*L
++)
++
++p=s.Poly(
++    s.expand(compact_numerator),
++    v,E0,B,L
++)
++
++compact_expected={
++    (2,0,0,0):DEN*W-A*A,
++    (1,1,0,0):2*(DEN*W*G-A*C),
++    (0,2,0,0):DEN*W*G*G-C*C,
++    (1,0,1,0):-2*(DEN*W-A*W*J),
++    (0,1,1,0):-2*(DEN*W*G-C*W*J),
++    (0,0,2,0):DEN*W-(W*J)**2,
++    (0,1,0,1):-DEN*LAM
++}
++
++for powers,value in compact_expected.items():
++    assert s.expand(
+         p.coeff_monomial(powers)-value
+     )==0
+ 
++for powers,value in p.terms():
++    assert powers in compact_expected or value==0
++
++# Explicit substitution connects the compact
++# numerator to the already verified limit.
++
++bridge={
++    W:w,G:g,J:j,
++    A:av,C:ae,DEN:den,LAM:lam
++}
++
++compact_reconstructed=(
++    W*(v+G*E0-B)**2
++    -(A*v+C*E0-W*J*B)**2/DEN
++    -LAM*E0*L
++).xreplace(bridge)
++
++assert compact_reconstructed==limit or (
++    s.cancel(compact_reconstructed-limit)==0
++)
++
++Path("compact-kernel-numerator.txt").write_text(
++    str(compact_numerator)+"\\n"
++)
++
++print("COMPLETE_QUADRATIC_COEFFICIENTS := 7/7 PASS",
++      flush=True)
++print("UNEXPECTED_MONOMIALS := NONE",flush=True)
++print("COMPACT_LIMIT_BRIDGE := PASS",flush=True)
++
+ print("LOCAL_KERNEL_COEFFICIENTS := PASS",flush=True)
+ 
+ for name,expr in {

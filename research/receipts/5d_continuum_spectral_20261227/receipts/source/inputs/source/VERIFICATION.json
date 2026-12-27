@@ -1,0 +1,12 @@
+{
+  "exact_leaf_source_recovery": "PASS",
+  "exact_full_source_recovery": "PASS",
+  "source_schur_calls": "PASS",
+  "principal_statement_inventory": "PASS",
+  "exact_principal_limit_identity": "OPEN",
+  "localized_spatial_convergence": "OPEN",
+  "negative_energy_transfer": "CONDITIONAL",
+  "independent_physical_completeness": "OPEN",
+  "merge_gate": "CLOSED",
+  "repository_modification": "NONE"
+}

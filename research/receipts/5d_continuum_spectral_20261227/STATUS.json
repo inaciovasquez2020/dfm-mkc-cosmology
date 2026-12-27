@@ -1,0 +1,20 @@
+{
+  "production_base": "cef414bd1b3de28f3947be45c0ec73308818265b",
+  "classification": "CONDITIONAL_RESEARCH_MILESTONE",
+  "archived_reproduced_certificates": 18,
+  "receipt_groups": 6,
+  "energy_original_inputs": "8/8 PASS",
+  "energy_root_manifest": "NEW_ARCHIVAL_SEAL",
+  "cutoff_refinement": "COMPUTATION_PASS",
+  "operator_domain_replay": "COMPUTATION_PASS",
+  "spectral_foundation_replay": "COMPUTATION_PASS",
+  "negative_energy_upper_reported": "-0.13873945678047078",
+  "spectral_instability": "CONDITIONAL",
+  "physical_action_completeness": "OPEN",
+  "joint_mass_momentum_limit": "OPEN",
+  "standalone_full_replay": "NOT_RUN",
+  "lean_verification": "NOT_RUN",
+  "independent_review": "NOT_RUN",
+  "physical_5d_necessity": "OPEN",
+  "novelty": "NOT_ESTABLISHED"
+}

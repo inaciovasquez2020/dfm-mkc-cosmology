@@ -1,0 +1,18 @@
+SYMPY_VERSION := 1.14.0
+
+=== RECOVER EXACT ACTION DEFINITIONS ===
+EXACT_JET_CLASS := PASS
+
+=== GENERAL SCALAR SPATIAL HESSIAN ===
+
+=== GENERAL EXACT BACKGROUND TIME JETS ===
+ACTION_BACKGROUND_RECOVERY := PASS
+ACTION_TIME_DERIVATIVE_RECOVERY := PASS
+
+=== HIGH-PRECISION ACTION EVALUATION ===
+
+=== VERIFIED SPECTRAL ENGINE RECOVERY ===
+Traceback (most recent call last):
+  File "/Volumes/ResearchSSD/Research/5d-continuum-negative-witness.Mckbr8EG/verify.py", line 41, in <module>
+    assert {node.name for node in nodes} == required
+AssertionError

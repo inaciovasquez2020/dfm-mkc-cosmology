@@ -1,0 +1,11 @@
+{
+  "source_exact_normalized_action": "PASS",
+  "local_schur_limit": "PASS",
+  "local_kernel_coefficients": "PASS",
+  "global_spatial_assembly": "OPEN",
+  "localized_convergence": "OPEN",
+  "negative_energy_transfer": "CONDITIONAL",
+  "physical_completeness": "OPEN",
+  "merge_gate": "CLOSED",
+  "repository_modification": "NONE"
+}

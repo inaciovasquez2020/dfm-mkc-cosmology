@@ -1,0 +1,111 @@
+{
+  "original_source_capture": "PASS",
+  "polynomial_schur_representation": "PASS",
+  "auxiliary_denominator_degree": 4,
+  "local_spatial_denominator_degree": 8,
+  "local_spatial_numerator_degree": "10",
+  "excess_coefficients": {
+    "10": "-(-432*I*a**4*f**2*h**2*hd + 1944*I*a**4*f*h**2*hd*t2d - 2187*I*a**4*h**2*hd*t2d**2 - 96*I*a**2*f**3*h*wd + 96*I*a**2*f**3*hd*w - 96*I*a**2*f**2*fd*h*w + 216*I*a**2*f**2*h**2*t2*wd + 216*I*a**2*f**2*h**2*t2d*w - 432*I*a**2*f**2*h*hd*t2*w + 216*I*a**2*f**2*h*t2d*wd - 216*I*a**2*f**2*h*t2dd*w - 216*I*a**2*f**2*hd*t2d*w + 432*I*a**2*f*fd*h*t2d*w - 486*I*a**2*f*h**2*t2*t2d*wd + 486*I*a**2*f*h**2*t2*t2dd*w - 486*I*a**2*f*h**2*t2d**2*w + 972*I*a**2*f*h*hd*t2*t2d*w - 486*I*a**2*fd*h**2*t2*t2d*w + 192*I*a*ad*f**3*h*w - 432*I*a*ad*f**2*h**2*t2*w - 432*I*a*ad*f**2*h*t2d*w + 972*I*a*ad*f*h**2*t2*t2d*w + 48*I*f**3*t2d*w**2 - 48*I*f**2*fd*t2*w**2 + 432*Id*a**4*f**2*h**3 - 1944*Id*a**4*f*h**3*t2d + 2187*Id*a**4*h**3*t2d**2 + 96*Id*a**2*f**3*h*w + 216*Id*a**2*f**2*h**2*t2*w - 216*Id*a**2*f**2*h*t2d*w - 486*Id*a**2*f*h**2*t2*t2d*w + 48*Id*f**3*t2*w**2 - 11664*a**5*f**2*h**6 + 15552*a**5*f**2*h**4*hd + 26244*a**5*f*h**6*t2d - 52488*a**5*f*h**5*hd*t2 + 26244*a**5*f*h**5*t2dd - 43740*a**5*f*h**4*hd*t2d + 26244*a**5*fd*h**6*t2 - 26244*a**5*fd*h**5*t2d - 59049*a**5*h**6*t2*t2dd + 118098*a**5*h**5*hd*t2*t2d + 19683*a**5*h**4*hd*t2d**2 + 15552*a**4*ad*f**2*h**5 - 26244*a**4*ad*f*h**6*t2 - 43740*a**4*ad*f*h**5*t2d + 59049*a**4*ad*h**6*t2*t2d + 19683*a**4*ad*h**5*t2d**2 + 2592*a**4*f**2*h**4*pe + 2592*a**4*f**2*h**4*pet + 2592*a**4*f**2*h**4*pt - 1296*a**4*f**2*h**4*t0d - 1296*a**4*f**2*h**3*petd - 2592*a**4*f**2*h**3*ptd + 1296*a**4*f**2*h**3*t0dd + 1296*a**4*f**2*h**2*hd*pet + 2592*a**4*f**2*h**2*hd*pt - 1296*a**4*f**2*h**2*hd*t0d - 11664*a**4*f*h**4*pe*t2d - 8748*a**4*f*h**4*pet*t2d + 2916*a**4*f*h**4*petd*t2 - 5832*a**4*f*h**4*pt*t2d + 5832*a**4*f*h**4*ptd*t2 + 2916*a**4*f*h**4*t0d*t2d - 2916*a**4*f*h**4*t0dd*t2 - 2916*a**4*f*h**3*pet*t2dd + 2916*a**4*f*h**3*petd*t2d - 5832*a**4*f*h**3*pt*t2dd + 5832*a**4*f*h**3*ptd*t2d + 2916*a**4*f*h**3*t0d*t2dd - 2916*a**4*f*h**3*t0dd*t2d - 2916*a**4*f*h**2*hd*pet*t2d - 5832*a**4*f*h**2*hd*pt*t2d + 2916*a**4*f*h**2*hd*t0d*t2d - 2916*a**4*fd*h**4*pet*t2 - 5832*a**4*fd*h**4*pt*t2 + 2916*a**4*fd*h**4*t0d*t2 + 2916*a**4*fd*h**3*pet*t2d + 5832*a**4*fd*h**3*pt*t2d - 2916*a**4*fd*h**3*t0d*t2d + 13122*a**4*h**4*pe*t2d**2 + 6561*a**4*h**4*pet*t2*t2dd + 6561*a**4*h**4*pet*t2d**2 - 6561*a**4*h**4*petd*t2*t2d + 13122*a**4*h**4*pt*t2*t2dd - 13122*a**4*h**4*ptd*t2*t2d - 6561*a**4*h**4*t0d*t2*t2dd + 6561*a**4*h**4*t0dd*t2*t2d - 5184*a**3*f**3*h**4*w - 3456*a**3*f**3*h**3*wd + 10368*a**3*f**3*h**2*hd*w - 3456*a**3*f**2*fd*h**3*w + 7776*a**3*f**2*h**4*t2*wd + 7776*a**3*f**2*h**4*t2d*w - 23328*a**3*f**2*h**3*hd*t2*w + 1944*a**3*f**2*h**3*t2d*wd - 1944*a**3*f**2*h**3*t2dd*w - 5832*a**3*f**2*h**2*hd*t2d*w + 11664*a**3*f*fd*h**4*t2*w + 3888*a**3*f*fd*h**3*t2d*w - 4374*a**3*f*h**4*t2*t2d*wd + 4374*a**3*f*h**4*t2*t2dd*w - 4374*a**3*f*h**4*t2d**2*w - 4374*a**3*fd*h**4*t2*t2d*w + 10368*a**2*ad*f**3*h**3*w - 19440*a**2*ad*f**2*h**4*t2*w - 5832*a**2*ad*f**2*h**3*t2d*w + 4374*a**2*ad*f*h**4*t2*t2d*w + 1152*a**2*f**3*h**2*pe*w + 1152*a**2*f**3*h**2*pet*w + 1152*a**2*f**3*h**2*pt*w - 576*a**2*f**3*h**2*t0d*w + 288*a**2*f**3*h*pet*wd - 288*a**2*f**3*h*petd*w + 576*a**2*f**3*h*pt*wd - 576*a**2*f**3*h*ptd*w - 288*a**2*f**3*h*t0d*wd + 288*a**2*f**3*h*t0dd*w - 288*a**2*f**3*hd*pet*w - 576*a**2*f**3*hd*pt*w + 288*a**2*f**3*hd*t0d*w + 288*a**2*f**2*fd*h*pet*w + 576*a**2*f**2*fd*h*pt*w - 288*a**2*f**2*fd*h*t0d*w - 2592*a**2*f**2*h**2*pe*t2d*w - 648*a**2*f**2*h**2*pet*t2*wd - 1944*a**2*f**2*h**2*pet*t2d*w + 648*a**2*f**2*h**2*petd*t2*w - 1296*a**2*f**2*h**2*pt*t2*wd - 1296*a**2*f**2*h**2*pt*t2d*w + 1296*a**2*f**2*h**2*ptd*t2*w + 648*a**2*f**2*h**2*t0d*t2*wd + 648*a**2*f**2*h**2*t0d*t2d*w - 648*a**2*f**2*h**2*t0dd*t2*w + 1296*a**2*f**2*h*hd*pet*t2*w + 2592*a**2*f**2*h*hd*pt*t2*w - 1296*a**2*f**2*h*hd*t0d*t2*w - 1296*a**2*f*fd*h**2*pet*t2*w - 2592*a**2*f*fd*h**2*pt*t2*w + 1296*a**2*f*fd*h**2*t0d*t2*w - 576*a*ad*f**3*h*pet*w - 1152*a*ad*f**3*h*pt*w + 576*a*ad*f**3*h*t0d*w + 1296*a*ad*f**2*h**2*pet*t2*w + 2592*a*ad*f**2*h**2*pt*t2*w - 1296*a*ad*f**2*h**2*t0d*t2*w - 576*a*f**4*h**2*w**2 + 432*a*f**3*h**2*t2d*w**2 + 864*a*f**3*h*hd*t2*w**2 - 432*a*f**2*fd*h**2*t2*w**2 + 432*ad*f**3*h**2*t2*w**2 + 128*f**4*pe*w**2 + 128*f**4*pet*w**2 + 128*f**4*pt*w**2 - 64*f**4*t0d*w**2)/(52488*a**2*h**4)"
+  },
+  "background_cancellation": "REQUIRED",
+  "global_spatial_assembly": "OPEN",
+  "localized_convergence": "OPEN",
+  "negative_energy_transfer": "CONDITIONAL",
+  "physical_completeness": "OPEN",
+  "merge_gate": "CLOSED",
+  "repository_modification": "NONE",
+  "records": {
+    "determinant": {
+      "degree": "4",
+      "coefficient_count": 3
+    },
+    "determinant_derivative": {
+      "degree": "4",
+      "coefficient_count": 3
+    },
+    "N_0_0": {
+      "degree": "6",
+      "coefficient_count": 4
+    },
+    "Nd_0_0": {
+      "degree": "6",
+      "coefficient_count": 4
+    },
+    "N_0_1": {
+      "degree": "6",
+      "coefficient_count": 3
+    },
+    "Nd_0_1": {
+      "degree": "6",
+      "coefficient_count": 3
+    },
+    "N_0_2": {
+      "degree": "5",
+      "coefficient_count": 3
+    },
+    "Nd_0_2": {
+      "degree": "5",
+      "coefficient_count": 3
+    },
+    "N_0_3": {
+      "degree": "4",
+      "coefficient_count": 2
+    },
+    "Nd_0_3": {
+      "degree": "4",
+      "coefficient_count": 2
+    },
+    "N_1_1": {
+      "degree": "6",
+      "coefficient_count": 4
+    },
+    "Nd_1_1": {
+      "degree": "6",
+      "coefficient_count": 4
+    },
+    "N_1_2": {
+      "degree": "3",
+      "coefficient_count": 2
+    },
+    "Nd_1_2": {
+      "degree": "3",
+      "coefficient_count": 2
+    },
+    "N_1_3": {
+      "degree": "4",
+      "coefficient_count": 3
+    },
+    "Nd_1_3": {
+      "degree": "4",
+      "coefficient_count": 3
+    },
+    "N_2_2": {
+      "degree": "4",
+      "coefficient_count": 2
+    },
+    "Nd_2_2": {
+      "degree": "4",
+      "coefficient_count": 2
+    },
+    "N_2_3": {
+      "degree": "3",
+      "coefficient_count": 2
+    },
+    "Nd_2_3": {
+      "degree": "3",
+      "coefficient_count": 2
+    },
+    "N_3_3": {
+      "degree": "2",
+      "coefficient_count": 2
+    },
+    "Nd_3_3": {
+      "degree": "2",
+      "coefficient_count": 2
+    },
+    "local_spatial_numerator": {
+      "degree": "10",
+      "coefficient_count": 5
+    }
+  }
+}

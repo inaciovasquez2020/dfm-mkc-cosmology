@@ -1,0 +1,11 @@
+--- /Volumes/ResearchSSD/Research/5d-negative-witness-source-repair.82FFfyCy/Original.py	2026-12-26 05:15:48
++++ /Volumes/ResearchSSD/Research/5d-negative-witness-source-repair.82FFfyCy/verify.py	2026-12-26 05:15:48
+@@ -23,7 +23,7 @@
+ 
+ print("\n=== VERIFIED SPECTRAL ENGINE RECOVERY ===")
+ 
+-tree = ast.parse(source)
++tree = ast.parse((VER/"verify.py").read_text())
+ 
+ required = {
+     "density",

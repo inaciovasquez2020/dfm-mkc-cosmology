@@ -1,0 +1,5 @@
+{
+  "4": "-(36*a**3*f*h**3*lamd + 36*a**3*fd*h**3*lam - 81*a**3*h**3*lam*t2dd - 81*a**3*h**3*lamd*t2d + 36*a**2*ad*f*h**3*lam - 81*a**2*ad*h**3*lam*t2d + 8*a*f**2*h*lam*wd + 8*a*f**2*h*lamd*w - 16*a*f**2*hd*lam*w + 16*a*f*fd*h*lam*w - 8*ad*f**2*h*lam*w)/(324*a**2*h**3)",
+  "2": "-(2*I*a*f*h*lam*wd + 2*I*a*f*h*lamd*w - 4*I*a*f*hd*lam*w + 2*I*a*fd*h*lam*w - 2*I*ad*f*h*lam*w + 2*Id*a*f*h*lam*w - 27*a**3*h**3*lam*petd - 27*a**3*h**3*lamd*pet - 27*a**2*ad*h**3*lam*pet + 30*a**2*f*h**3*lam*wd + 30*a**2*f*h**3*lamd*w + 30*a**2*fd*h**3*lam*w - 27*a**2*h**3*lam*t2d*wd - 27*a**2*h**3*lam*t2dd*w - 27*a**2*h**3*lamd*t2d*w)/(108*a**2*h**3)",
+  "0": "(lam*pet*wd + lam*petd*w + lamd*pet*w)/4"
+}

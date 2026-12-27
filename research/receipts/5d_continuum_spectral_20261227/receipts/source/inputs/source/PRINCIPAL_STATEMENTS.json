@@ -1,0 +1,82 @@
+[
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 732,
+    "statement": "S=s.diag(\n    *([wave**2]*(N-1)+[1])\n)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 746,
+    "statement": "Cnorm=ms(\n    S*(\n        reduced[\"Md\"]-reduced[\"P\"]\n    )*S/wave**2\n)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 752,
+    "statement": "Kprincipal=matrix_limit(Knorm)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 754,
+    "statement": "Gprincipal=matrix_limit(Gnorm)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 756,
+    "statement": "Cprincipal=matrix_limit(Cnorm)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 788,
+    "statement": "operator=(\n    sigma*sigma*Kprincipal\n    +sigma*Gprincipal\n    +Cprincipal\n)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 917,
+    "statement": "record={\n    \"status\":status,\n    \"Kprincipal\":serialize(Kprincipal),\n    \"Gprincipal\":serialize(Gprincipal),\n    \"Cprincipal\":serialize(Cprincipal),\n    \"principal_polynomial\":str(\n        polynomial.as_expr()\n    )\n}"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py",
+    "line": 576,
+    "statement": "return {\n        \"K\":reduced[:N,:N],\n        \"M\":reduced[:N,N:],\n        \"P\":reduced[N:,N:],\n        \"Kd\":rd[:N,:N],\n        \"Md\":rd[:N,N:]\n    }"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 732,
+    "statement": "S=s.diag(\n    *([wave**2]*(N-1)+[1])\n)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 746,
+    "statement": "Cnorm=ms(\n    S*(\n        reduced[\"Md\"]-reduced[\"P\"]\n    )*S/wave**2\n)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 752,
+    "statement": "Kprincipal=matrix_limit(Knorm)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 754,
+    "statement": "Gprincipal=matrix_limit(Gnorm)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 756,
+    "statement": "Cprincipal=matrix_limit(Cnorm)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 788,
+    "statement": "operator=(\n    sigma*sigma*Kprincipal\n    +sigma*Gprincipal\n    +Cprincipal\n)"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 917,
+    "statement": "record={\n    \"status\":status,\n    \"Kprincipal\":serialize(Kprincipal),\n    \"Gprincipal\":serialize(Gprincipal),\n    \"Cprincipal\":serialize(Cprincipal),\n    \"principal_polynomial\":str(\n        polynomial.as_expr()\n    )\n}"
+  },
+  {
+    "source": "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py",
+    "line": 576,
+    "statement": "return {\n        \"K\":reduced[:N,:N],\n        \"M\":reduced[:N,N:],\n        \"P\":reduced[N:,N:],\n        \"Kd\":rd[:N,:N],\n        \"Md\":rd[:N,N:]\n    }"
+  }
+]

@@ -1,0 +1,4 @@
+{
+  "3": "-(f*h*lam*wd + f*h*lamd*w - f*hd*lam*w + fd*h*lam*w)/(9*h**2)",
+  "1": "-(I*h*lam*wd + I*h*lamd*w - I*hd*lam*w + Id*h*lam*w + 9*a*h**3*lam*wd + 9*a*h**3*lamd*w + 9*a*h**2*hd*lam*w + 9*ad*h**3*lam*w)/(12*h**2)"
+}
