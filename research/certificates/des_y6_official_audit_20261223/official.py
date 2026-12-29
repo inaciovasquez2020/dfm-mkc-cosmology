@@ -170,6 +170,76 @@ def optimize(f,confirm,start,lower,upper,knots,axes,mixed,emit):
             return u,"no accepted official-objective step"
     raise AssertionError("unreachable")
 
+# Recovery searches the low-side neighbourhood of the three archived
+# unstable directions, without altering the likelihood or final audit.
+def recover_lcdm(f, confirm, start, axes, mixed, lower, upper, knots, emit):
+    base=confirm(start)
+    away=np.zeros(len(start))
+    away[34],away[35],away[36]=1.,-1.,-1.
+    local=[(n,d) for n,d in axes+mixed
+           if any(d[i]!=0 for i in (34,35,36)) and not n.startswith("dense_")]
+    trials=[]
+    for scale in (4,8,16):
+        v=start+scale*H*away
+        if np.any(v<lower) or np.any(v>upper):
+            continue
+        value=confirm(v)
+        emit({"scale":scale,"u":v.tolist(),"cold_objective":value,
+              "checkpoint_objective":base})
+        if value<=base+EPS:
+            trials.append((value,scale,v))
+    for value,scale,v in sorted(trials,key=lambda item:item[:2]):
+        result=audit(f,v,local,lower,upper,knots)
+        emit({"scale":scale,"u":v.tolist(),"targeted_audit":result})
+        if result["status"]=="PASS" and confirm(v)<=base+EPS:
+            return v
+    raise Incomplete("bounded LCDM recovery found no objective-preserving stable candidate")
+
+def cold_jump_diagnostic(guarded, match, start, names, lower, upper, knots, out):
+    # Re-evaluate the archived three directions independently with no
+    # shortcut. Decompose chi-square changes using the actual theory and
+    # precision arrays, including possible precision changes.
+    targets=((34,-1,"u_4_0"),(35,1,"u_4_1"),(36,1,"u_4_2"))
+    cached=guarded(start); cold=guarded(start,cold=True)
+    match(cached,cold)
+    r0,b0=cold
+    obs=np.asarray(b0["data_vector","2pt_data"]).copy()
+    y0=np.asarray(b0["data_vector","2pt_theory"]).copy()
+    p0=np.asarray(b0["data_vector","2pt_inverse_covariance"]).copy()
+    z0=y0-obs
+    rows=[]
+    for i,sign,name in targets:
+        assert tuple(names[i])==("lens_photoz_u",name)
+        d=np.zeros(len(start)); d[i]=sign
+        cap,cell=ray(start,d,lower,upper,knots)
+        h=min(H,cap/3,cell/3)
+        assert h>=MIN_H
+        for j in range(3):
+            step=h/2**j
+            v=start+step*d
+            cc=guarded(v); cd=guarded(v,cold=True)
+            match(cc,cd)
+            r,b=cd
+            assert np.array_equal(obs,b["data_vector","2pt_data"])
+            y=np.asarray(b["data_vector","2pt_theory"])
+            p=np.asarray(b["data_vector","2pt_inverse_covariance"])
+            dy=y-y0; z=y-obs
+            linear=float(2*z0@p0@dy)
+            quadratic=float(dy@p0@dy)
+            precision=float(z@(p-p0)@z)
+            delta={k:r[k]-r0[k] for k in
+                   ("objective","chi2","logdet","relative_prior_penalty")}
+            error=abs(delta["chi2"]-linear-quadratic-precision)
+            replay=abs(delta["objective"]-(cc[0]["objective"]-cached[0]["objective"]))/step
+            rows.append({"parameter":name,"sign":sign,"step":step,
+                         "delta":delta,"theory_linear":linear,
+                         "theory_quadratic":quadratic,"precision_change":precision,
+                         "chi2_decomposition_error":error,"cold_secant_error":replay})
+            write(out/"lcdm_jump_diagnostic.json",{"rows":rows})
+            if error>1e-7 or replay>STABILITY:
+                raise Incomplete("cold jump diagnostic failed decomposition/replay gate")
+    return rows
+
 def run_official(point,warm,names,lo,hi,model,out,warm_objective,match,prior0):
     assert blob(LOCAL)==PIN
     spec=importlib.util.spec_from_file_location("pinned_local",LOCAL)
@@ -238,6 +308,15 @@ def run_official(point,warm,names,lo,hi,model,out,warm_objective,match,prior0):
         receipt.update(search_reason=reason,checkpoint_job=cp["job_id"],checkpoint_run=51304083337,checkpoint_history_sha256=cp["history_sha256"],checkpoint_expected_objective=cp["cold_objective"],checkpoint_source="GitHub job logs; artifact bytes not authenticated")
         phase="audit"
         assert abs(confirm(endpoint)-cp["cold_objective"])<=EPS
+        if model=="lcdm":
+            cold_jump_diagnostic(guarded,match,endpoint,names,audit_lower,audit_upper,knots,out)
+            recovery=[]
+            def record(row):
+                recovery.append(row)
+                write(out/"lcdm_recovery.json",recovery)
+            endpoint=recover_lcdm(f,confirm,endpoint,axes,mixed,lower,upper,knots,record)
+            reason="bounded cold-confirmed LCDM neighbourhood recovery"
+            receipt["search_reason"]=reason
         # Fresh evaluations; no objective caching in this audit wrapper.
         a=audit(f,endpoint,axes,audit_lower,audit_upper,knots)
         write(out/"official_coordinate_audit.json",a)
@@ -312,6 +391,21 @@ def selftest():
     # A mixed unstable discontinuity must fail, not silently become stationary.
     def jump(x): return f(x)-(1e-4 if x[0]>.5 and x[1]>.5 else 0.)
     assert audit(jump,u,mixed,lower,upper,knots)["status"]=="INCOMPLETE"
+    # Synthetic discontinuity: move away from the low-side boundary;
+    # reject all candidates if their objective increase exceeds EPS.
+    knots=[np.array([0.,1.]) for _ in u]
+    def jump_recovery(x):
+        return 1e-4*float(x[34]<.5 or x[35]>.5 or x[36]>.5)
+    assert audit(jump_recovery,u,axes,lower,upper,knots)["status"]=="INCOMPLETE"
+    v=recover_lcdm(jump_recovery,jump_recovery,u,axes,mixed,lower,upper,knots,lambda r:None)
+    assert audit(jump_recovery,v,axes,lower,upper,knots)["status"]=="PASS"
+    def costly(x): return 10000*float(np.sum((x-u)**2))
+    try:
+        recover_lcdm(costly,costly,u,axes,mixed,lower,upper,knots,lambda r:None)
+    except Incomplete:
+        pass
+    else:
+        raise AssertionError("recovery accepted excessive objective increase")
     print("OFFICIAL_AUDIT_SYNTHETIC_CONTROLS_PASS",flush=True)
 
 def main():
