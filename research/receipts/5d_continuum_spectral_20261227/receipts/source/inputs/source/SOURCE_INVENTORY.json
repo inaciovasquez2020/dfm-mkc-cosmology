@@ -1,0 +1,58 @@
+{
+  "/Volumes/ResearchSSD/Research/5d-global-root-block.CoxmuogF/original-principal.py": {
+    "sha256": "0c0dc33ed7bbde3fe21033c4b4c8431b1dc66b14835e8c6eb2f3c8f29ffa30c8",
+    "declarations": [
+      "timeout",
+      "check",
+      "simp",
+      "ms",
+      "eq",
+      "second",
+      "background",
+      "local_jet",
+      "leaf_reduction",
+      "full_reduction",
+      "at_infinity",
+      "matrix_limit",
+      "serialize",
+      "val",
+      "local",
+      "unit",
+      "add",
+      "square",
+      "cross",
+      "unit",
+      "add",
+      "square",
+      "cross"
+    ]
+  },
+  "/Volumes/ResearchSSD/Research/5d-spectral-scalar-principal-operator.tx87FWTa/verify.py": {
+    "sha256": "0c0dc33ed7bbde3fe21033c4b4c8431b1dc66b14835e8c6eb2f3c8f29ffa30c8",
+    "declarations": [
+      "timeout",
+      "check",
+      "simp",
+      "ms",
+      "eq",
+      "second",
+      "background",
+      "local_jet",
+      "leaf_reduction",
+      "full_reduction",
+      "at_infinity",
+      "matrix_limit",
+      "serialize",
+      "val",
+      "local",
+      "unit",
+      "add",
+      "square",
+      "cross",
+      "unit",
+      "add",
+      "square",
+      "cross"
+    ]
+  }
+}

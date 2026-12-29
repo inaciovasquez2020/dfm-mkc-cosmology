@@ -1,0 +1,58 @@
+FULL REDUCED QUADRATIC SCALAR ACTION
+
+Use the previously derived scalar ADM expansion.
+
+Independently assemble the complete quadratic coefficient
+matrix before auxiliary elimination.
+
+Retain physical shape and dust coordinates, their velocities,
+residual trace coordinates, trace velocities, shifts and lapses.
+
+Eliminate all lapse variables directly.
+
+Verify that residual trace velocities have vanishing quadratic
+Hessian and no remaining direct shift-velocity coupling.
+
+Integrate trace first-order terms by parts, retaining both
+the trace background coefficient derivatives and the mixed
+shape-trace coefficient derivatives.
+
+Eliminate shifts and trace coordinates by exact rational
+Schur complements.
+
+Compare sequential elimination against simultaneous
+elimination.
+
+Extract the resulting matrices K, M and P in
+
+L2 = qdot^T K qdot + 2 qdot^T M q + q^T P q.
+
+Require exact equality of K with every previous finite
+physical scalar kinetic certificate.
+
+The exact linear Euler-Lagrange equation is
+
+K qddot + (Kdot + M - M^T) qdot + (Mdot - P) q = 0.
+
+The frozen-coefficient diagnostic neglects Kdot and Mdot.
+
+For two physical scalar coordinates, its characteristic
+polynomial is
+
+det(K)*lambda^4
++(-K11*P22-K22*P11+2*K12*P12+G12^2)*lambda^2
++det(P),
+
+where G=M-M^T.
+
+Positive real lambda-squared roots indicate exponential
+solutions of the frozen system only.
+
+They are not sufficient evidence of a physical gradient
+instability in the complete time-dependent cosmology.
+
+The finite backgrounds are the previous positive spectral
+fixtures, not the reconstructed continuum measure.
+
+The complete independent physical derivation and
+high-momentum principal-symbol analysis remain open.

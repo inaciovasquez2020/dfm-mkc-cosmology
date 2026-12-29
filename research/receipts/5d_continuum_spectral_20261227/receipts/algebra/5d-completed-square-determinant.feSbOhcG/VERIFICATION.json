@@ -1,0 +1,9 @@
+{
+  "completed_square_determinant": "PASS",
+  "momentum_cancellation": "PASS",
+  "positive_coefficient_reduction": "PASS",
+  "physical_block_correspondence": "OPEN",
+  "uniform_denominator_bound": "CONDITIONAL_ON_PHYSICAL_BLOCK_CORRESPONDENCE",
+  "global_domination": "OPEN",
+  "repository_modification": "NONE"
+}

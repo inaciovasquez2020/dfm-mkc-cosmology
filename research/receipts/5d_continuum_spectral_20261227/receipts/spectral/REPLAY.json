@@ -1,0 +1,52 @@
+{
+  "status": "COMPUTATION_PASS",
+  "stages": [
+    {
+      "stage": "spectral",
+      "run": "spectral",
+      "status": "COMPUTATION_PASS",
+      "source_sha256": "3f1f4939233b740ba1b5775164ebdfd1ed0f4315bd887b145cdb557fe97938c2",
+      "mathematical_certificate_identical": true,
+      "byte_identical": false,
+      "bindings": {}
+    },
+    {
+      "stage": "gap_atom",
+      "run": "gap_atom",
+      "status": "COMPUTATION_PASS",
+      "source_sha256": "a22a632cef38880275e6104d2db48550fc356983bc46f93ce2d6819f8dd28ff2",
+      "mathematical_certificate_identical": true,
+      "byte_identical": true,
+      "bindings": {}
+    },
+    {
+      "stage": "atom_enclosure",
+      "run": "atom_enclosure",
+      "status": "COMPUTATION_PASS",
+      "source_sha256": "c312ee24edcbcd7dcf57fab81ddc2a009f9787b20c208dae395b655750f4061b",
+      "mathematical_certificate_identical": true,
+      "byte_identical": true,
+      "bindings": {}
+    },
+    {
+      "stage": "inverse_moments",
+      "run": "inverse-moments-atom_enclosure",
+      "status": "COMPUTATION_PASS",
+      "source_sha256": "3d46d9477d9705a4f7dcbdb0cd772f3b7d75f0b64630e7cff4a18ed77abb047e",
+      "mathematical_certificate_identical": true,
+      "byte_identical": true,
+      "bindings": {
+        "S": "/Volumes/ResearchSSD/Research/5d-spectral-replay-final.i0ts7o1F/inputs/atom_enclosure"
+      }
+    }
+  ],
+  "sympy": "1.14.0",
+  "mpmath": "1.3.0",
+  "runtime_metadata_excluded": [
+    "ELAPSED_SECONDS",
+    "elapsed_seconds"
+  ],
+  "physical_action_completeness": "OPEN",
+  "spectral_instability": "CONDITIONAL",
+  "merge_gate": "CLOSED"
+}

@@ -1,0 +1,57 @@
+FINITE ROOT-FLAT GAUGE SCALAR KINETIC AUDIT
+
+Use the previous plane-symmetric scalar ADM expansion.
+
+Fix the root spatial shear and root spatial curvature
+perturbations using the diagonal spatial and temporal
+scalar gauge transformations, on a background with
+nonzero root expansion rate.
+
+Retain all lapse and longitudinal shift equations.
+
+The finite backgrounds satisfy the algebraic leaf
+Friedmann relations and the common root dust evolution.
+
+After eliminating lapse variables, retain the lapse
+source times the trace velocity and all quadratic
+lapse-source terms.
+
+In root-flat gauge the residual first-order leaf trace
+term is diagonal in the trace variables.
+
+Integrate tau*trace*trace_dot by parts, retaining
+-tau_dot*trace^2/2.
+
+Likewise the shape*trace_dot coupling generates
+a term linear in the physical shape velocity.
+This term must not be discarded.
+
+The resulting quadratic expression is assembled in
+physical candidate velocities, nondynamical trace
+fields, and longitudinal shifts.
+
+Eliminate shifts by an exact Schur complement.
+
+When the residual trace block is nonsingular,
+eliminate it by a second exact Schur complement.
+
+Independently compare against simultaneous elimination
+of both auxiliary blocks.
+
+Certify inertia by exact rational congruence, retaining
+explicit witnesses for negative kinetic directions.
+
+The finite background fixture masses are selected
+from exact rational scale ratios. They are not
+quadrature nodes of the reconstructed continuum.
+
+The action assembly is a candidate scalar reduction
+requiring independent derivation and comparison with
+the complete cosmological scalar constraint system.
+
+Numerical positivity alone is not a ghost-freedom
+proof. Negative directions must be preserved for
+independent mathematical diagnosis.
+
+Singular residual blocks require constraint analysis
+rather than inversion or arbitrary regularization.

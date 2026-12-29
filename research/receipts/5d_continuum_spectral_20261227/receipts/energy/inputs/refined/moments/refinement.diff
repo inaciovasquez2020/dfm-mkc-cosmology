@@ -1,0 +1,11 @@
+--- /Volumes/ResearchSSD/Research/5d-refined-rational-enclosures.OINPnC8H/moments/Original.py	2026-12-26 05:43:05
++++ /Volumes/ResearchSSD/Research/5d-refined-rational-enclosures.OINPnC8H/moments/verify.py	2026-12-26 05:43:05
+@@ -4,7 +4,7 @@
+ import os
+ import signal
+ 
+-signal.alarm(120)
++signal.alarm(1800)
+ 
+ R = Path(os.environ["R"])
+ S = Path(os.environ["S"])

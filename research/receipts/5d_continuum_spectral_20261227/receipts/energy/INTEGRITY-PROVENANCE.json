@@ -1,0 +1,8 @@
+{
+  "original_input_manifests": "8/8 PASS",
+  "successful_energy_source_hash": "PASS",
+  "successful_energy_certificate_identical": true,
+  "historical_cutoff_attempt": "BLOCKED",
+  "cutoff_repair": "energy-refinement",
+  "root_manifest": "NEW_ARCHIVAL_SEAL"
+}

@@ -1,0 +1,36 @@
+{
+  "source": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "9f39a3cdaa69c5401ef333113d200b4dac08ec9463caf56593c14ee2079860c4",
+    "certificate_identical": true,
+    "bindings": {
+      "SRC": "root",
+      "PRINC": "principal"
+    }
+  },
+  "polynomial": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "26c056dd8e051b5384fcf8720e11fd72058e5d07d7003fefc0be241cf85b9b75",
+    "certificate_identical": true,
+    "bindings": {
+      "PRE": "source"
+    }
+  },
+  "cancellation": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "d851ed727a15b560d9cbc4545d47baf8323a9c6924830a5d2a61c9add2baa31e",
+    "certificate_identical": true,
+    "bindings": {
+      "PRE": "polynomial",
+      "SRC": "root"
+    }
+  },
+  "compact": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "158b3f27b58f496ad366987665194ea03045ded6feb06f297b7625f0cd59123d",
+    "certificate_identical": true,
+    "bindings": {
+      "PRE": "source"
+    }
+  }
+}

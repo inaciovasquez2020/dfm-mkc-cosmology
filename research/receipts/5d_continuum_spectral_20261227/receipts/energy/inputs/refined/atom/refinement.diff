@@ -1,0 +1,32 @@
+--- /Volumes/ResearchSSD/Research/5d-refined-rational-enclosures.OINPnC8H/atom/Original.py	2026-12-26 05:43:05
++++ /Volumes/ResearchSSD/Research/5d-refined-rational-enclosures.OINPnC8H/atom/verify.py	2026-12-26 05:43:05
+@@ -5,7 +5,7 @@
+ import os
+ import signal
+ 
+-signal.alarm(120)
++signal.alarm(1800)
+ 
+ R = Path(os.environ["R"])
+ 
+@@ -13,9 +13,9 @@
+ edge = Q(9,8)
+ critical_mass = Q(437283,117200)
+ 
+-GRID = 128
++GRID = 2048
+ LIMIT = Q(6)
+-SCALE = 10**14
++SCALE = 10**18
+ 
+ def floorq(x):
+     return x.numerator//x.denominator
+@@ -156,7 +156,7 @@
+ 
+ refinements = 0
+ 
+-for _ in range(8):
++for _ in range(24):
+     mid = (lo+hi)/2
+     mL,mU = stieltjes_bounds(mid)
+ 

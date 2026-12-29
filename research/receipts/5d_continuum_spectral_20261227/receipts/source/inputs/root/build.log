@@ -1,0 +1,7 @@
+EXACT_DETERMINANT_CANCELLATION := PASS
+EXACT_GLOBAL_ROOT_BLOCK := PASS
+DETERMINANT_DEGREE_BOUND := PASS
+LEADING_COEFFICIENT := (A2**2*w + 16*H**2*R2*e**2)/(24*H**2*e)
+ROOT_00 := (16*H**2*R0*e**2*k**2*w + 16*H**2*R2*e**2*k**4*w)/(A0**2*w + 2*A0*A2*k**2*w + A2**2*k**4*w + 16*H**2*R0*e**2*k**2 + 24*H**2*R0*e*w + 16*H**2*R2*e**2*k**4 + 24*H**2*R2*e*k**2*w)
+ROOT_01 := (-2*A0*H*e*k*lam*w - 2*A2*H*e*k**3*lam*w)/(A0**2*w + 2*A0*A2*k**2*w + A2**2*k**4*w + 16*H**2*R0*e**2*k**2 + 24*H**2*R0*e*w + 16*H**2*R2*e**2*k**4 + 24*H**2*R2*e*k**2*w)
+ROOT_11 := (-4*H**2*e**2*k**2*lam**2 - 6*H**2*e*lam**2*w)/(A0**2*w + 2*A0*A2*k**2*w + A2**2*k**4*w + 16*H**2*R0*e**2*k**2 + 24*H**2*R0*e*w + 16*H**2*R2*e**2*k**4 + 24*H**2*R2*e*k**2*w)

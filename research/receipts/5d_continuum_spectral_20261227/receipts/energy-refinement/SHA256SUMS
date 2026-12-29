@@ -1,0 +1,9 @@
+02ef2d2f28ca6cd6145bb0de890ced768c47c92e5bfe7628190d91d455ca65c1  ./second-energy/VERIFICATION.json
+dcafda63f6e08f5b4b21bb3e323967f04e3fb512acdd2c5c94aa56704bbe0477  ./second-energy/replay.log
+db4979934f66424320096ee38eaeb245b0cbb9c264df19c79279d78ce7862a5f  ./second-energy/verify.py
+21c9c6cb51e9408187dcfe689601ed8627cc73faf874ac5ceb44bf523962c1d6  ./second-energy/PARTIAL.json
+a461fe236c0d22bfaa3ff390e35574fa015542c95e77e34a039261bd3e8a86f2  ./REPLAY.json
+fb84c770434f488f69098e12325b16e98f362a7fa9cdc9e23d2055a5b48291f2  ./cutoff/VERIFICATION.json
+33560f8ea49f9bc9b93d3152a32eb687f0abe8d0e4069e18f5320915af648cef  ./cutoff/replay.log
+28ad89e1cd32e700cfa72e6eadaaf875dde70852587df1abefd7abe6d8941740  ./cutoff/verify.py
+1aa543d38c074d9f49a9b825705cd4e2f6fd1333895219cd6364a399646bf358  ./cutoff/PARTIAL.json

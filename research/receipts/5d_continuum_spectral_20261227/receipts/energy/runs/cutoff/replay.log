@@ -1,0 +1,8 @@
+Traceback (most recent call last):
+  File "/Volumes/ResearchSSD/Research/5d-portable-energy-replay.WUkkVq2k/runs/cutoff/verify.py", line 15, in <module>
+    exec(
+  File "/Volumes/ResearchSSD/Research/5d-portable-energy-replay.WUkkVq2k/inputs/second/energy/verify.py", line 12, in <module>
+    REF = Path(os.environ["REF"])
+  File "/Library/Developer/CommandLineTools/Library/Frameworks/Python3.framework/Versions/3.9/lib/python3.9/os.py", line 679, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'REF'

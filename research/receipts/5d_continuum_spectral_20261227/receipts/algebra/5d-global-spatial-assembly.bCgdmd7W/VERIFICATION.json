@@ -1,0 +1,12 @@
+{
+  "normalized_determinant_correspondence": "PASS",
+  "local_denominator_limit": "PASS",
+  "global_root_elimination": "PASS",
+  "global_quadratic_form_sign_audit": "4/4 PASS",
+  "local_first_derivative_transport": "PASS",
+  "localized_convergence": "ANALYTICAL_REVIEW_REQUIRED",
+  "negative_energy_transfer": "CONDITIONAL",
+  "independent_physical_completeness": "OPEN",
+  "repository_modification": "NONE",
+  "merge_gate": "CLOSED"
+}

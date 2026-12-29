@@ -1,0 +1,18 @@
+{
+  "energy": {
+    "status": "COMPUTATION_PASS",
+    "source_sha256": "db4979934f66424320096ee38eaeb245b0cbb9c264df19c79279d78ce7862a5f",
+    "certificate_identical": true,
+    "bindings": {
+      "REF": "refined",
+      "KER": "kernels"
+    }
+  },
+  "cutoff": {
+    "status": "BLOCKED",
+    "exit_code": 1,
+    "bindings": {
+      "CERT": "second/energy"
+    }
+  }
+}

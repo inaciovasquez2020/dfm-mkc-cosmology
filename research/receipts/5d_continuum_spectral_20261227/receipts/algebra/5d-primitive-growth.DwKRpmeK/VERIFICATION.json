@@ -1,0 +1,68 @@
+{
+  "primitive_polynomial_positivity": "PASS",
+  "regular_branch_assumption": "r >= 0",
+  "primitive_denominator_nonvanishing": "PROVED_ON_REGULAR_BRANCH",
+  "primitive_rational_growth": "PROVED_ON_REGULAR_BRANCH",
+  "actual_normalized_numerator_degree_audit": "OPEN",
+  "integrated_principal_limit": "OPEN",
+  "physical_action_completeness": "OPEN",
+  "repository_modification": "NONE",
+  "records": {
+    "Y": {
+      "band_roots": 0,
+      "atom_positive": true,
+      "classification": "STRICTLY_POSITIVE"
+    },
+    "P_ENDPOINT_REMOVED": {
+      "band_roots": 0,
+      "atom_positive": true,
+      "classification": "STRICTLY_POSITIVE"
+    },
+    "D": {
+      "band_roots": 0,
+      "atom_positive": true,
+      "classification": "STRICTLY_POSITIVE"
+    },
+    "J": {
+      "band_roots": 0,
+      "atom_positive": true,
+      "classification": "STRICTLY_POSITIVE"
+    },
+    "mass": {
+      "expression": "-600*y/((y - 1)*(631*y**2 - 62*y + 31))",
+      "endpoint": "oo"
+    },
+    "inverse_mass": {
+      "expression": "-(y - 1)*(631*y**2 - 62*y + 31)/(600*y)",
+      "endpoint": "0"
+    },
+    "fixed_mass_first_derivative": {
+      "expression": "y*(y - 1)*(631*y**2 - 62*y + 31)/(1262*y**3 - 693*y**2 + 31)",
+      "endpoint": "0"
+    },
+    "fixed_mass_second_derivative": {
+      "expression": "-2*y*(y - 1)**2*(631*y**3 - 31)*(631*y**2 - 62*y + 31)**2/(1262*y**3 - 693*y**2 + 31)**3",
+      "endpoint": "0"
+    },
+    "lapse": {
+      "expression": "-y*(1262*r*y**3 - 1386*r*y**2 + 186*r*y - 62*r - 1262*y**3 + 693*y**2 - 31)/(1262*y**3 - 693*y**2 + 31)",
+      "endpoint": "1"
+    },
+    "inverse_lapse": {
+      "expression": "-(1262*y**3 - 693*y**2 + 31)/(y*(1262*r*y**3 - 1386*r*y**2 + 186*r*y - 62*r - 1262*y**3 + 693*y**2 - 31))",
+      "endpoint": "1"
+    },
+    "inverse_lapse_plus_y": {
+      "expression": "-(1262*y**3 - 693*y**2 + 31)/(2*y*(631*r*y**3 - 693*r*y**2 + 93*r*y - 31*r - 1262*y**3 + 693*y**2 - 31))",
+      "endpoint": "1/2"
+    },
+    "inverse_D": {
+      "expression": "200/(1262*y**3 - 693*y**2 + 31)",
+      "endpoint": "1/3"
+    },
+    "inverse_J": {
+      "expression": "200/(231*y**2 - 62*y + 31)",
+      "endpoint": "1"
+    }
+  }
+}

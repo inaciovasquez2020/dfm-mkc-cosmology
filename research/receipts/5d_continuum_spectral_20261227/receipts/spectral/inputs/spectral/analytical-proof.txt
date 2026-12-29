@@ -1,0 +1,57 @@
+FINITE APPROXIMATION OF THE CONTINUUM SCALAR SECTOR
+
+Use the established complementary auxiliary Jacobi
+matrix indexed by j>=1:
+
+diagonal d_j=2+2*j^2,
+off-diagonal c_j=j*(j+1).
+
+The physical mass operator is
+
+U=2*T*(T-2).
+
+Its first mass moment is 24 and its second mass moment
+is 3456. These are verified exactly for every finite
+matrix used here.
+
+The auxiliary Jacobi eigensystem produces a positive
+finite atomic spectral measure.
+
+For the full root spectral measure with massless
+weight p, the Stieltjes transform is
+
+m(z)=sum_i weight_i/(mass_i-z).
+
+Its zeros interlace the spectral poles.
+
+The equivalent finite star parameters are
+
+sigma_j=1/m'(u_j),
+K_j=p*sigma_j/u_j^2,
+W_j=p*sigma_j/u_j.
+
+The reconstruction is performed at high precision
+and checked against the established star sum rules.
+
+These high-precision spectral approximations are
+converted to nearby rational scale ratios and positive
+rational kinetic weights. Exact background identities
+are then imposed on the rational fixtures.
+
+The first leaf is placed at the same previously selected
+critical scale ratio 231/631, without introducing a fitted
+parameter.
+
+All remaining scale ratios are obtained from the common
+leaf expansion relation.
+
+The previously verified complete scalar action reduction
+is reused without modification.
+
+Exact rational inertia certificates test the resulting
+finite scalar kinetic matrices.
+
+The spectral eigensolve and rational rounding are not
+rigorous interval enclosures. Therefore these results
+are finite approximant evidence, not a proof of the
+actual continuum scalar stability limit.

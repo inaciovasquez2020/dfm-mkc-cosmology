@@ -1,0 +1,4 @@
+{
+  "2": "-lam*(2*a*lamd + ad*lam)/4",
+  "0": "-lam*(lam*wd + 2*lamd*w)/4"
+}
