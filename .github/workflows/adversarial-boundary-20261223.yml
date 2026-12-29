@@ -1,0 +1,25 @@
+name: Adversarial boundary exact replay 20261223
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/adversarial_boundary_20261223/**'
+      - '.github/workflows/adversarial-boundary-20261223.yml'
+permissions:
+  contents: read
+jobs:
+  exact-replay:
+    runs-on: ubuntu-latest
+    timeout-minutes: 3
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+      - name: Exact standard-library replay
+        env:
+          PYTHONDONTWRITEBYTECODE: '1'
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 --version
+          timeout 60s python3 'research/certificates/adversarial_boundary_20261223/verify.py'
+          git diff --exit-code
