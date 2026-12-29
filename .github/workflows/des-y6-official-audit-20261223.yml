@@ -1,8 +1,8 @@
-name: DES Y6 direct official nuisance audit
+name: DES Y6 isolated LCDM recovery
 on:
   push:
     branches:
-      - 'research/des-y6-official-audit-20261223'
+      - 'research/des-y6-lcdm-recovery-20261229'
   workflow_dispatch:
 permissions:
   contents: read
