@@ -1,0 +1,21 @@
+{
+  "stage": "LB-REDUCED-FINAL",
+  "status": "PASS",
+  "audited_declarations": 101,
+  "fresh_source_rebuild": "PASS",
+  "axiom_audit": "PASS",
+  "nonnegative_deflection": "LEAN_VERIFIED",
+  "strict_nonflat_deflection": "LEAN_VERIFIED",
+  "zero_deflection_biconditional": "LEAN_VERIFIED",
+  "reduced_center_metric_extension": "LEAN_VERIFIED",
+  "minkowski_nonvacuity": "LEAN_VERIFIED",
+  "reduced_model_core": "COMPLETE",
+  "tensor_to_reduced_equations": "OPEN",
+  "geodesic_to_scattering_integral": "OPEN",
+  "smooth_manifold_center_extension": "OPEN",
+  "literature_novelty": "UNDETERMINED",
+  "independent_external_review": "PENDING",
+  "repository_mutations": 0,
+  "push": "NOT_RUN",
+  "merge": "NOT_RUN"
+}

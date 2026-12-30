@@ -1,0 +1,48 @@
+name: Light bending NEC formal verification
+
+on:
+  pull_request:
+    paths:
+      - 'research/certificates/light_bending_nec_20261230/**'
+      - '.github/workflows/light-bending-nec-20261230.yml'
+  push:
+    branches: [main]
+    paths:
+      - 'research/certificates/light_bending_nec_20261230/**'
+      - '.github/workflows/light-bending-nec-20261230.yml'
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+jobs:
+  light-bending-formal:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+
+    steps:
+      - uses: actions/checkout@v5
+        with:
+          persist-credentials: false
+
+      - name: Authenticate original package
+        working-directory: research/certificates/light_bending_nec_20261230
+        run: |
+          sha256sum -c SHA256SUMS
+          cmp lean-toolchain lean-toolchain.txt
+
+      - uses: leanprover/lean-action@v1
+        with:
+          lake-package-directory: research/certificates/light_bending_nec_20261230
+          build: false
+          test: false
+          lint: false
+          use-mathlib-cache: true
+
+      - name: Fresh rebuild and cumulative axiom audit
+        working-directory: research/certificates/light_bending_nec_20261230
+        shell: bash
+        run: bash verify.sh
+
+      - name: Dependency and source preservation
+        run: git diff --exit-code
